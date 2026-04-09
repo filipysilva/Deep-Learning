@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>M7 – Segmentação Semântica | ELE2346</title>
+	<style>
+		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
+		*{box-sizing:border-box;margin:0;padding:0;}
+		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
+		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
+		.back-btn:hover{color:var(--accent);border-color:var(--accent);}
+		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
+		.mod-header-block p{color:var(--muted);font-size:.95rem;}
+		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2.5rem 0 .9rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
+		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent);}
+		h4{font-size:.92rem;font-weight:600;color:var(--accent3);margin:1rem 0 .4rem;}
+		p{margin-bottom:.7rem;line-height:1.7;}
+		ul,ol{margin-left:1.5rem;margin-bottom:.8rem;}
+		li{margin-bottom:.3rem;line-height:1.65;}
+		.grid{display:grid;gap:1rem;}
+		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+		.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);}
+		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
+		.ai{font-size:1.1rem;flex-shrink:0;margin-top:.1rem;}
+		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
+		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
+		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
+		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
+		.ap{background:rgba(129,140,248,.08);border-color:var(--accent2);}
+		.ay{background:rgba(251,191,36,.08);border-color:var(--yellow);}
+		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
+		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin:.75rem 0;}
+		table{width:100%;border-collapse:collapse;}
+		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
+		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;line-height:1.55;}
+		tr:last-child td{border-bottom:none;}
+		tr:hover td{background:rgba(255,255,255,.02);}
+		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
+		.t-blue{background:rgba(56,189,248,.15);color:var(--accent);}
+		.t-green{background:rgba(52,211,153,.15);color:var(--accent3);}
+		.t-warn{background:rgba(251,146,60,.15);color:var(--warn);}
+		.t-red{background:rgba(248,113,113,.15);color:var(--red);}
+		.t-purple{background:rgba(129,140,248,.15);color:var(--accent2);}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+		.qa-q:hover{background:rgba(255,255,255,.03);}
+		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
+		.qa-item.open .qa-a{display:block;}
+		.qa-item.open .qa-q{color:var(--accent);}
+		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.qa-item.open .qa-toggle{transform:rotate(180deg);}
+		.summary-box{background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;}
+		.summary-box h3{color:var(--accent);margin-bottom:.85rem;}
+		.checklist{list-style:none;margin-left:0;}
+		.checklist li{display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);}
+		.checklist li:last-child{border-bottom:none;}
+		.chk{width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;}
+		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;}
+		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
+		.nav-pill:hover{border-color:var(--accent);}
+		.arch-timeline{display:flex;flex-direction:column;gap:.75rem;margin:.75rem 0;}
+		.arch-item{display:flex;gap:1rem;align-items:flex-start;}
+		.arch-year{font-size:.75rem;font-weight:700;color:var(--warn);min-width:2.5rem;padding-top:.2rem;}
+		.arch-dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex-shrink:0;margin-top:.35rem;}
+		.arch-line{width:2px;background:rgba(251,146,60,.3);flex-shrink:0;min-height:100%;}
+		.arch-body{flex:1;}
+		@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+	</style>
+</head>
+<body>
+	<div class="top-nav">
+		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
+		<span class="nav-muted">Módulo 7</span>
+	</div>
+
+	<main>
+		<div class="mod-header-block">
+			<div class="mod-badge">Módulo 7</div>
+			<h1>Segmentação Semântica</h1>
+			<p>Do FCN ao DeepLab v3+: classificação pixel a pixel, arquiteturas encoder-decoder, atrous convolution e ASPP.</p>
+		</div>
+
+		<!-- ==================== SECTION 1: CV Tasks ==================== -->
+		<div class="section-label">🎯 Tarefas de Visão Computacional – Complexidade Crescente</div>
+
+		<p>Quatro tarefas fundamentais formam uma hierarquia de granularidade:</p>
+
+		<!-- SVG: 4 tasks comparison -->
+		<div class="svg-box">
+			<svg viewBox="0 0 860 230" width="100%" style="max-width:860px;min-height:200px;">
+				<defs>
+					<marker id="arr7" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L8,3 z" fill="rgba(148,163,184,.7)"/>
+					</marker>
+				</defs>
+
+				<!-- Title -->
+				<text x="430" y="22" font-size="12" fill="rgba(148,163,184,.7)" text-anchor="middle" font-weight="600">Progressão das Tarefas de Visão Computacional</text>
+
+				<!-- Task 1: Classification -->
+				<rect x="10" y="38" width="195" height="155" rx="10" fill="rgba(248,113,113,.07)" stroke="rgba(248,113,113,.5)" stroke-width="1.5"/>
+				<text x="107" y="58" font-size="11" font-weight="700" fill="rgba(248,113,113,.95)" text-anchor="middle">🎯 Classificação</text>
+				<!-- Image representation -->
+				<rect x="30" y="68" width="155" height="80" rx="6" fill="rgba(248,113,113,.12)" stroke="rgba(248,113,113,.3)" stroke-width="1"/>
+				<!-- Cat silhouette -->
+				<ellipse cx="107" cy="100" rx="35" ry="28" fill="rgba(248,113,113,.25)"/>
+				<ellipse cx="90" cy="80" rx="8" ry="10" fill="rgba(248,113,113,.25)"/>
+				<ellipse cx="124" cy="80" rx="8" ry="10" fill="rgba(248,113,113,.25)"/>
+				<!-- Label -->
+				<rect x="65" y="158" width="85" height="18" rx="9" fill="rgba(248,113,113,.3)" stroke="rgba(248,113,113,.6)" stroke-width="1"/>
+				<text x="107" y="171" font-size="10" fill="rgba(248,113,113,.95)" text-anchor="middle" font-weight="600">🐱 Gato (97%)</text>
+				<text x="107" y="205" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">1 label por imagem</text>
+				<text x="107" y="220" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">"O que é?" </text>
+
+				<!-- Arrow -->
+				<line x1="210" y1="115" x2="228" y2="115" stroke="rgba(148,163,184,.5)" stroke-width="2" marker-end="url(#arr7)"/>
+
+				<!-- Task 2: Detection -->
+				<rect x="215" y="38" width="195" height="155" rx="10" fill="rgba(251,146,60,.07)" stroke="rgba(251,146,60,.5)" stroke-width="1.5"/>
+				<text x="312" y="58" font-size="11" font-weight="700" fill="rgba(251,146,60,.95)" text-anchor="middle">📦 Detecção</text>
+				<rect x="235" y="68" width="155" height="80" rx="6" fill="rgba(251,146,60,.07)" stroke="rgba(251,146,60,.25)" stroke-width="1"/>
+				<!-- Box 1 -->
+				<rect x="245" y="76" width="58" height="60" rx="3" fill="none" stroke="rgba(251,146,60,.8)" stroke-width="2"/>
+				<ellipse cx="274" cy="100" rx="18" ry="15" fill="rgba(251,146,60,.2)"/>
+				<text x="260" y="74" font-size="8" fill="rgba(251,146,60,.9)" font-weight="600">gato</text>
+				<!-- Box 2 -->
+				<rect x="315" y="80" width="65" height="55" rx="3" fill="none" stroke="rgba(251,146,60,.8)" stroke-width="2"/>
+				<ellipse cx="347" cy="105" rx="22" ry="17" fill="rgba(251,146,60,.15)"/>
+				<text x="320" y="78" font-size="8" fill="rgba(251,146,60,.9)" font-weight="600">cachorro</text>
+				<text x="312" y="205" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">Bounding box + label</text>
+				<text x="312" y="220" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">"Onde estão? O que são?"</text>
+
+				<!-- Arrow -->
+				<line x1="415" y1="115" x2="433" y2="115" stroke="rgba(148,163,184,.5)" stroke-width="2" marker-end="url(#arr7)"/>
+
+				<!-- Task 3: Semantic Segmentation -->
+				<rect x="420" y="38" width="195" height="155" rx="10" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+				<text x="517" y="55" font-size="10.5" font-weight="700" fill="rgba(56,189,248,.95)" text-anchor="middle">🗺️ Seg. Semântica</text>
+				<rect x="440" y="65" width="155" height="82" rx="6" fill="rgba(56,189,248,.06)" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
+				<!-- Mask with same color for both cats -->
+				<ellipse cx="480" cy="100" rx="22" ry="17" fill="rgba(56,189,248,.55)"/>
+				<ellipse cx="467" cy="84" rx="6" ry="7" fill="rgba(56,189,248,.55)"/>
+				<ellipse cx="478" cy="83" rx="5" ry="6" fill="rgba(56,189,248,.55)"/>
+				<ellipse cx="540" cy="102" rx="25" ry="18" fill="rgba(56,189,248,.55)"/>
+				<ellipse cx="528" cy="86" rx="6" ry="7" fill="rgba(56,189,248,.55)"/>
+				<ellipse cx="539" cy="85" rx="5" ry="6" fill="rgba(56,189,248,.55)"/>
+				<!-- Background -->
+				<text x="590" y="102" font-size="8" fill="rgba(148,163,184,.5)">BG</text>
+				<rect x="440" y="155" width="75" height="14" rx="7" fill="rgba(56,189,248,.25)"/>
+				<text x="477" y="165" font-size="8" fill="rgba(56,189,248,.9)" text-anchor="middle">gato (ambos iguais)</text>
+				<text x="517" y="205" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">Máscara pixel-wise</text>
+				<text x="517" y="220" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">Não distingue instâncias</text>
+
+				<!-- Arrow -->
+				<line x1="620" y1="115" x2="638" y2="115" stroke="rgba(148,163,184,.5)" stroke-width="2" marker-end="url(#arr7)"/>
+
+				<!-- Task 4: Instance Segmentation -->
+				<rect x="625" y="38" width="225" height="155" rx="10" fill="rgba(52,211,153,.07)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<text x="737" y="55" font-size="10.5" font-weight="700" fill="rgba(52,211,153,.95)" text-anchor="middle">🎭 Seg. de Instâncias</text>
+				<rect x="645" y="65" width="185" height="82" rx="6" fill="rgba(52,211,153,.05)" stroke="rgba(52,211,153,.2)" stroke-width="1"/>
+				<!-- Cat 1 - different color -->
+				<ellipse cx="690" cy="100" rx="22" ry="17" fill="rgba(56,189,248,.55)"/>
+				<ellipse cx="677" cy="84" rx="6" ry="7" fill="rgba(56,189,248,.55)"/>
+				<ellipse cx="688" cy="83" rx="5" ry="6" fill="rgba(56,189,248,.55)"/>
+				<text x="677" y="130" font-size="8" fill="rgba(56,189,248,.9)" text-anchor="middle">gato #1</text>
+				<!-- Cat 2 - different color -->
+				<ellipse cx="757" cy="102" rx="22" ry="17" fill="rgba(251,146,60,.55)"/>
+				<ellipse cx="745" cy="86" rx="5" ry="7" fill="rgba(251,146,60,.55)"/>
+				<ellipse cx="756" cy="85" rx="5" ry="6" fill="rgba(251,146,60,.55)"/>
+				<text x="757" y="130" font-size="8" fill="rgba(251,146,60,.9)" text-anchor="middle">gato #2</text>
+				<text x="737" y="205" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">Máscara pixel-wise</text>
+				<text x="737" y="220" font-size="9.5" fill="rgba(226,232,240,.6)" text-anchor="middle">Distingue cada instância</text>
+			</svg>
+		</div>
+
+		<div class="alert ab">
+			<div class="ai">📌</div>
+			<div>
+				<strong>Distinção Crucial (cai em prova):</strong> Segmentação semântica vs. instâncias. Com 2 gatos: semântica → todos os pixels "gato" recebem <em>a mesma cor</em>. Instâncias → gato #1 tem cor diferente do gato #2. Método semântico puro <strong>não sabe contar</strong> quantos objetos existem.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 2: FCN ==================== -->
+		<div class="section-label">🗺️ Fully Convolutional Networks (FCN) – 2015</div>
+
+		<p>FCN (Long et al., 2015) foi o trabalho seminal que abriu a área de segmentação semântica com redes profundas. A ideia central: <strong>substituir as camadas fully connected por convoluções</strong>.</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-left:3px solid var(--red)">
+				<h4>❌ CNN Clássica (Problema)</h4>
+				<p>Termina com camadas FC → achata o tensor → perde informação espacial → só consegue prever "um label por imagem"</p>
+				<div class="formula" style="font-size:.78rem;">H×W×C → Flatten → FC → 1000</div>
+			</div>
+			<div class="card" style="border-left:3px solid var(--accent3)">
+				<h4>✅ FCN (Solução)</h4>
+				<p>Substitui FC por convoluções 1×1 → mantém espaço → adiciona upsampling → produz máscara H×W×K</p>
+				<div class="formula" style="font-size:.78rem;">H×W×C → CONV → h×w×C' → Upsample → H×W×K</div>
+			</div>
+		</div>
+
+		<!-- FCN Encoder-Decoder SVG -->
+		<div class="svg-box">
+			<svg viewBox="0 0 820 170" width="100%" style="max-width:820px;min-height:145px;">
+				<defs>
+					<marker id="a7enc" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L8,3 z" fill="rgba(56,189,248,.8)"/>
+					</marker>
+					<marker id="a7dec" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L8,3 z" fill="rgba(52,211,153,.8)"/>
+					</marker>
+				</defs>
+
+				<!-- Input -->
+				<rect x="10" y="45" width="65" height="80" rx="7" fill="rgba(56,189,248,.12)" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+				<text x="42" y="80" font-size="10" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">H×W</text>
+				<text x="42" y="94" font-size="10" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×3</text>
+				<text x="42" y="140" font-size="9" fill="rgba(56,189,248,.8)" text-anchor="middle">Input</text>
+
+				<!-- Encoder blocks (getting smaller) -->
+				<line x1="77" y1="85" x2="108" y2="85" stroke="rgba(56,189,248,.7)" stroke-width="1.5" marker-end="url(#a7enc)"/>
+				<rect x="110" y="52" width="55" height="66" rx="6" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+				<text x="137" y="80" font-size="9" fill="rgba(56,189,248,.9)" text-anchor="middle" font-family="monospace">H/2</text>
+				<text x="137" y="93" font-size="9" fill="rgba(56,189,248,.9)" text-anchor="middle" font-family="monospace">×64</text>
+				<text x="137" y="130" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">CONV+Pool</text>
+
+				<line x1="167" y1="85" x2="198" y2="85" stroke="rgba(56,189,248,.7)" stroke-width="1.5" marker-end="url(#a7enc)"/>
+				<rect x="200" y="60" width="48" height="50" rx="6" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>
+				<text x="224" y="82" font-size="9" fill="rgba(56,189,248,.9)" text-anchor="middle" font-family="monospace">H/4</text>
+				<text x="224" y="95" font-size="9" fill="rgba(56,189,248,.9)" text-anchor="middle" font-family="monospace">×128</text>
+				<text x="224" y="130" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">CONV+Pool</text>
+
+				<line x1="250" y1="85" x2="281" y2="85" stroke="rgba(56,189,248,.7)" stroke-width="1.5" marker-end="url(#a7enc)"/>
+				<rect x="283" y="68" width="42" height="34" rx="6" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.4)" stroke-width="1.5"/>
+				<text x="304" y="82" font-size="9" fill="rgba(56,189,248,.9)" text-anchor="middle" font-family="monospace">H/8</text>
+				<text x="304" y="93" font-size="9" fill="rgba(56,189,248,.9)" text-anchor="middle" font-family="monospace">×256</text>
+				<text x="304" y="130" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">CONV+Pool</text>
+
+				<line x1="327" y1="85" x2="358" y2="85" stroke="rgba(56,189,248,.7)" stroke-width="1.5" marker-end="url(#a7enc)"/>
+				<!-- Bottleneck -->
+				<rect x="360" y="73" width="48" height="24" rx="6" fill="rgba(251,191,36,.18)" stroke="rgba(251,191,36,.7)" stroke-width="1.5"/>
+				<text x="384" y="87" font-size="9" fill="rgba(251,191,36,.95)" text-anchor="middle" font-family="monospace" font-weight="700">H/32×512</text>
+				<text x="384" y="130" font-size="9" fill="rgba(251,191,36,.8)" text-anchor="middle" font-weight="600">Bottleneck</text>
+				<text x="384" y="142" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">(mais comprimido)</text>
+
+				<!-- Decoder blocks (getting larger) -->
+				<line x1="410" y1="85" x2="441" y2="85" stroke="rgba(52,211,153,.7)" stroke-width="1.5" marker-end="url(#a7dec)"/>
+				<rect x="443" y="68" width="42" height="34" rx="6" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.4)" stroke-width="1.5"/>
+				<text x="464" y="82" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-family="monospace">H/8</text>
+				<text x="464" y="93" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-family="monospace">×256</text>
+				<text x="464" y="130" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">Upsample</text>
+
+				<line x1="487" y1="85" x2="518" y2="85" stroke="rgba(52,211,153,.7)" stroke-width="1.5" marker-end="url(#a7dec)"/>
+				<rect x="520" y="60" width="48" height="50" rx="6" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.45)" stroke-width="1.5"/>
+				<text x="544" y="82" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-family="monospace">H/4</text>
+				<text x="544" y="95" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-family="monospace">×128</text>
+				<text x="544" y="130" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">Upsample</text>
+
+				<line x1="570" y1="85" x2="601" y2="85" stroke="rgba(52,211,153,.7)" stroke-width="1.5" marker-end="url(#a7dec)"/>
+				<rect x="603" y="52" width="55" height="66" rx="6" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<text x="630" y="80" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-family="monospace">H/2</text>
+				<text x="630" y="93" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-family="monospace">×64</text>
+				<text x="630" y="130" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">Upsample</text>
+
+				<line x1="660" y1="85" x2="691" y2="85" stroke="rgba(52,211,153,.7)" stroke-width="1.5" marker-end="url(#a7dec)"/>
+				<!-- Output -->
+				<rect x="693" y="45" width="65" height="80" rx="7" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
+				<text x="725" y="80" font-size="10" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">H×W</text>
+				<text x="725" y="94" font-size="10" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×K</text>
+				<text x="725" y="140" font-size="9" fill="rgba(52,211,153,.8)" text-anchor="middle">Máscara</text>
+
+				<!-- Labels -->
+				<text x="220" y="20" font-size="10" fill="rgba(56,189,248,.7)" text-anchor="middle" font-weight="600">← ENCODER (Comprime) →</text>
+				<text x="590" y="20" font-size="10" fill="rgba(52,211,153,.7)" text-anchor="middle" font-weight="600">← DECODER (Expande) →</text>
+			</svg>
+		</div>
+
+		<div class="alert ao">
+			<div class="ai">⚠️</div>
+			<div>
+				<strong>Problema do FCN puro:</strong> O upsampling a partir de H/32 perde muitos detalhes espaciais. O output final é "borrado". FCN-32s (upsample direto ×32) é pior que FCN-16s e FCN-8s (que usam features intermediárias também).
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 3: SegNet ==================== -->
+		<div class="section-label">🔄 SegNet – Pooling Indices (2015)</div>
+
+		<p>SegNet (Badrinarayanan et al., 2015) foi desenvolvido na Universidade de Cambridge para aplicações autônomas em tempo real. Inovação central: <strong>guardar os índices do max-pooling</strong> para reutilizar no decoder.</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>💾 Pooling Indices – O que são?</h4>
+				<p>Quando max-pool seleciona o valor máximo de uma janela 2×2, ele também "lembra" <em>em qual posição</em> o máximo estava. SegNet guarda esses índices.</p>
+				<p>No decoder, ao fazer unpooling, os valores são colocados de volta <strong>exatamente nas posições de origem</strong>. O resto fica zero, depois uma CONV suaviza.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>⚖️ Vantagem vs Custo</h4>
+				<p><strong>Vantagem:</strong> Unpooling com índices preserva melhor a estrutura espacial que bilinear interpolation. Bordas ficam mais nítidas.</p>
+				<p><strong>Custo:</strong> Guardar índices aumenta uso de memória. Mas os feature maps do encoder <em>não precisam ficar na memória</em> (diferente de U-Net), tornando SegNet mais eficiente.</p>
+			</div>
+		</div>
+
+		<!-- SegNet vs FCN mini-SVG -->
+		<div class="svg-box">
+			<svg viewBox="0 0 720 150" width="100%" style="max-width:720px;min-height:130px;">
+				<!-- FCN side -->
+				<text x="170" y="18" font-size="11" fill="rgba(56,189,248,.9)" text-anchor="middle" font-weight="700">FCN Upsampling</text>
+				<rect x="30" y="28" width="30" height="90" rx="5" fill="rgba(56,189,248,.2)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+				<text x="45" y="76" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">8×8</text>
+				<text x="45" y="87" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">×512</text>
+				<!-- bilinear -->
+				<text x="100" y="70" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">bilinear</text>
+				<text x="100" y="82" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">×32 ↑</text>
+				<line x1="65" y1="73" x2="130" y2="73" stroke="rgba(56,189,248,.5)" stroke-width="1.5" stroke-dasharray="4,3"/>
+				<rect x="133" y="28" width="72" height="90" rx="5" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.35)" stroke-width="1.5"/>
+				<text x="169" y="72" font-size="8" fill="rgba(56,189,248,.8)" text-anchor="middle">256×256</text>
+				<text x="169" y="85" font-size="8" fill="rgba(56,189,248,.8)" text-anchor="middle">×K</text>
+				<text x="100" y="135" font-size="9" fill="rgba(248,113,113,.7)" text-anchor="middle">Output borrado</text>
+
+				<!-- Divider -->
+				<line x1="360" y1="15" x2="360" y2="145" stroke="rgba(51,65,85,.6)" stroke-width="1" stroke-dasharray="5,4"/>
+
+				<!-- SegNet side -->
+				<text x="545" y="18" font-size="11" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="700">SegNet Unpooling c/ Índices</text>
+				<rect x="385" y="28" width="30" height="90" rx="5" fill="rgba(129,140,248,.2)" stroke="rgba(129,140,248,.5)" stroke-width="1.5"/>
+				<text x="400" y="76" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">8×8</text>
+				<text x="400" y="87" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">×512</text>
+
+				<!-- Stored indices boxes -->
+				<rect x="425" y="35" width="45" height="20" rx="4" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.5)" stroke-width="1"/>
+				<text x="447" y="49" font-size="8" fill="rgba(251,191,36,.9)" text-anchor="middle">índices Pool 3</text>
+				<rect x="425" y="60" width="45" height="20" rx="4" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.5)" stroke-width="1"/>
+				<text x="447" y="74" font-size="8" fill="rgba(251,191,36,.9)" text-anchor="middle">índices Pool 2</text>
+				<rect x="425" y="85" width="45" height="20" rx="4" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.5)" stroke-width="1"/>
+				<text x="447" y="99" font-size="8" fill="rgba(251,191,36,.9)" text-anchor="middle">índices Pool 1</text>
+
+				<!-- Arrows from indices -->
+				<line x1="473" y1="73" x2="488" y2="73" stroke="rgba(251,191,36,.6)" stroke-width="1.5"/>
+
+				<!-- Decoder with index guidance -->
+				<rect x="490" y="28" width="38" height="90" rx="5" fill="rgba(129,140,248,.12)" stroke="rgba(129,140,248,.35)" stroke-width="1.5"/>
+				<text x="509" y="68" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">↑ unpool</text>
+				<text x="509" y="80" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">(guided)</text>
+
+				<rect x="540" y="28" width="72" height="90" rx="5" fill="rgba(129,140,248,.1)" stroke="rgba(129,140,248,.35)" stroke-width="1.5"/>
+				<text x="576" y="72" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">256×256</text>
+				<text x="576" y="85" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">×K</text>
+				<text x="545" y="135" font-size="9" fill="rgba(52,211,153,.7)" text-anchor="middle">Output mais nítido</text>
+			</svg>
+		</div>
+
+		<!-- ==================== SECTION 4: U-Net + ResUNet ==================== -->
+		<div class="section-label">🏗️ U-Net e ResUNet – Skip Connections</div>
+
+		<h3>U-Net (2015) – Skip Connections por Concatenação</h3>
+		<p>Desenvolvida por Ronneberger et al. para segmentação médica (microscopia). Tem forma de "U": encoder comprime, decoder expande, e <strong>conexões horizontais</strong> transferem features do encoder para o decoder na mesma escala.</p>
+
+		<!-- U-Net SVG -->
+		<div class="svg-box">
+			<svg viewBox="0 0 780 260" width="100%" style="max-width:780px;min-height:230px;">
+				<defs>
+					<marker id="a7u1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L7,3 z" fill="rgba(56,189,248,.8)"/>
+					</marker>
+					<marker id="a7u2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L7,3 z" fill="rgba(52,211,153,.8)"/>
+					</marker>
+					<marker id="a7skip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L7,3 z" fill="rgba(251,191,36,.8)"/>
+					</marker>
+				</defs>
+
+				<!-- Title -->
+				<text x="390" y="17" font-size="11" fill="rgba(148,163,184,.7)" text-anchor="middle" font-weight="600">Arquitetura U-Net (Forma de U)</text>
+
+				<!-- ENCODER (left side, going down = compressing) -->
+				<!-- Level 1 (full res) -->
+				<rect x="30" y="30" width="75" height="55" rx="7" fill="rgba(56,189,248,.12)" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+				<text x="67" y="52" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace" font-weight="600">572×572</text>
+				<text x="67" y="66" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×64</text>
+				<text x="67" y="100" font-size="8.5" fill="rgba(56,189,248,.8)" text-anchor="middle">CONV×2</text>
+
+				<!-- Pool down -->
+				<line x1="67" y1="87" x2="67" y2="108" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a7u1)"/>
+				<text x="80" y="103" font-size="8" fill="rgba(148,163,184,.6)">Pool↓</text>
+
+				<!-- Level 2 -->
+				<rect x="30" y="110" width="75" height="45" rx="7" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+				<text x="67" y="128" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">284×284</text>
+				<text x="67" y="141" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×128</text>
+
+				<line x1="67" y1="157" x2="67" y2="175" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a7u1)"/>
+				<text x="80" y="170" font-size="8" fill="rgba(148,163,184,.6)">Pool↓</text>
+
+				<!-- Level 3 -->
+				<rect x="30" y="177" width="75" height="38" rx="7" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.4)" stroke-width="1.5"/>
+				<text x="67" y="193" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">142×142</text>
+				<text x="67" y="206" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×256</text>
+
+				<line x1="67" y1="217" x2="67" y2="233" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a7u1)"/>
+				<text x="80" y="228" font-size="8" fill="rgba(148,163,184,.6)">Pool↓</text>
+
+				<!-- BOTTLENECK -->
+				<rect x="330" y="222" width="120" height="30" rx="7" fill="rgba(251,191,36,.18)" stroke="rgba(251,191,36,.7)" stroke-width="2"/>
+				<text x="390" y="236" font-size="9" fill="rgba(251,191,36,.95)" text-anchor="middle" font-family="monospace" font-weight="700">28×28 × 1024</text>
+				<text x="390" y="257" font-size="9" fill="rgba(251,191,36,.7)" text-anchor="middle">Bottleneck</text>
+
+				<!-- Encoder level 4 -->
+				<rect x="200" y="215" width="110" height="32" rx="7" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.35)" stroke-width="1.5"/>
+				<text x="255" y="229" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">56×56 × 512</text>
+				<text x="255" y="242" font-size="8" fill="rgba(56,189,248,.7)" text-anchor="middle">Encoder L4</text>
+
+				<!-- Arrows to bottleneck -->
+				<line x1="67" y1="237" x2="195" y2="237" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7u1)"/>
+				<line x1="313" y1="237" x2="327" y2="237" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7u1)"/>
+
+				<!-- DECODER (right side, going up = expanding) -->
+				<!-- Decode Level 4 -->
+				<rect x="450" y="215" width="110" height="32" rx="7" fill="rgba(52,211,153,.08)" stroke="rgba(52,211,153,.4)" stroke-width="1.5"/>
+				<text x="505" y="229" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">56×56 × 512</text>
+				<text x="505" y="242" font-size="8" fill="rgba(52,211,153,.7)" text-anchor="middle">Decoder L4</text>
+
+				<line x1="453" y1="237" x2="465" y2="237" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<line x1="563" y1="237" x2="670" y2="177" stroke="rgba(52,211,153,.5)" stroke-width="1.5" marker-end="url(#a7u2)"/>
+
+				<!-- Decode Level 3 -->
+				<rect x="675" y="155" width="75" height="38" rx="7" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.45)" stroke-width="1.5"/>
+				<text x="712" y="171" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">142×142</text>
+				<text x="712" y="185" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×256</text>
+
+				<line x1="712" y1="153" x2="712" y2="135" stroke="rgba(52,211,153,.6)" stroke-width="1.5" marker-end="url(#a7u2)"/>
+
+				<!-- Decode Level 2 -->
+				<rect x="675" y="88" width="75" height="45" rx="7" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<text x="712" y="108" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">284×284</text>
+				<text x="712" y="121" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×128</text>
+
+				<line x1="712" y1="86" x2="712" y2="67" stroke="rgba(52,211,153,.6)" stroke-width="1.5" marker-end="url(#a7u2)"/>
+
+				<!-- Decode Level 1 (output) -->
+				<rect x="675" y="30" width="75" height="55" rx="7" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
+				<text x="712" y="52" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace" font-weight="600">572×572</text>
+				<text x="712" y="66" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×K</text>
+				<text x="712" y="100" font-size="8.5" fill="rgba(52,211,153,.8)" text-anchor="middle">OUTPUT</text>
+
+				<!-- SKIP CONNECTIONS (horizontal arrows with labels) -->
+				<!-- Skip 1 (Level 1) -->
+				<line x1="107" y1="57" x2="673" y2="57" stroke="rgba(251,191,36,.7)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
+				<rect x="340" y="48" width="100" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
+				<text x="390" y="59" font-size="8.5" fill="rgba(251,191,36,.9)" text-anchor="middle" font-weight="600">skip concat (572×572)</text>
+
+				<!-- Skip 2 (Level 2) -->
+				<line x1="107" y1="135" x2="673" y2="113" stroke="rgba(251,191,36,.55)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
+				<rect x="340" y="106" width="100" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.35)" stroke-width="1"/>
+				<text x="390" y="117" font-size="8.5" fill="rgba(251,191,36,.75)" text-anchor="middle">skip concat (284×284)</text>
+
+				<!-- Skip 3 (Level 3) -->
+				<line x1="107" y1="197" x2="673" y2="178" stroke="rgba(251,191,36,.45)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
+				<rect x="340" y="168" width="100" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.3)" stroke-width="1"/>
+				<text x="390" y="179" font-size="8.5" fill="rgba(251,191,36,.65)" text-anchor="middle">skip concat (142×142)</text>
+
+				<!-- Skip legend -->
+				<line x1="30" y1="248" x2="55" y2="248" stroke="rgba(251,191,36,.7)" stroke-width="2" stroke-dasharray="5,3"/>
+				<text x="60" y="252" font-size="9" fill="rgba(251,191,36,.8)">Skip Connection (concatenação)</text>
+				<line x1="30" y1="262" x2="55" y2="262" stroke="rgba(56,189,248,.7)" stroke-width="2"/>
+				<text x="60" y="266" font-size="9" fill="rgba(56,189,248,.7)">Encoder path</text>
+				<line x1="200" y1="262" x2="225" y2="262" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
+				<text x="230" y="266" font-size="9" fill="rgba(52,211,153,.7)">Decoder path</text>
+			</svg>
+		</div>
+
+		<h3>ResUNet – U-Net com Blocos Residuais</h3>
+		<p>ResUNet substitui os blocos de convolução dupla do U-Net por <strong>blocos residuais</strong> (igual ao ResNet). Benefícios: treinamento mais estável em redes profundas, gradientes melhores, capacidade representacional maior.</p>
+
+		<div class="formula">
+			U-Net block:   x → CONV → BN → ReLU → CONV → BN → ReLU → y
+			ResUNet block: x → CONV → BN → ReLU → CONV → BN → (+x) → ReLU → y
+			                                                     ↑ skip residual
+		</div>
+
+		<div class="alert ag">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Resumo: U-Net vs ResUNet.</strong> U-Net: simples, eficaz, pouco dado. ResUNet: adiciona conexões residuais dentro de cada bloco, treina melhor em datasets maiores e redes mais profundas.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 5: Atrous Convolution ==================== -->
+		<div class="section-label">🔬 Atrous Convolution (Dilatada)</div>
+
+		<p>Atrous convolution (também chamada <em>dilated convolution</em>) insere "buracos" (<em>trous</em> em francês) entre os pesos do filtro, aumentando o <strong>campo receptivo sem aumentar o número de parâmetros nem perder resolução</strong>.</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--red)">
+				<h4>Convolução Normal (dilation=1)</h4>
+				<p>Filtro 3×3 cobre uma janela de 3×3 pixels. Campo receptivo pequeno. Para aumentar: empilha mais camadas ou usa pooling (perde resolução).</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent3)">
+				<h4>Atrous Conv (dilation=2)</h4>
+				<p>Filtro 3×3 com dilation=2 cobre uma janela de 5×5 pixels (mas usa apenas 9 pesos, não 25). Campo receptivo maior, resolução preservada.</p>
+			</div>
+		</div>
+
+		<!-- Atrous Convolution SVG -->
+		<div class="svg-box">
+			<svg viewBox="0 0 700 200" width="100%" style="max-width:700px;min-height:175px;">
+				<text x="350" y="17" font-size="11" fill="rgba(148,163,184,.7)" text-anchor="middle" font-weight="600">Atrous Convolution – Efeito da Dilation Rate</text>
+
+				<!-- Standard conv (dilation=1) -->
+				<text x="110" y="38" font-size="10" fill="rgba(248,113,113,.9)" text-anchor="middle" font-weight="700">dilation = 1</text>
+				<text x="110" y="52" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">(convolução normal)</text>
+
+				<!-- 5x5 grid, highlight 3x3 center -->
+				<g transform="translate(60,60)">
+					<!-- background grid 5x5 -->
+					<rect x="0" y="0" width="100" height="100" rx="3" fill="rgba(51,65,85,.3)"/>
+					<!-- cells -->
+					<rect x="2" y="2" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="22" y="2" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="42" y="2" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="62" y="2" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="82" y="2" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<!-- row 2 -->
+					<rect x="2" y="22" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="22" y="22" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="42" y="22" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="62" y="22" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="82" y="22" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<!-- row 3 -->
+					<rect x="2" y="42" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="22" y="42" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="42" y="42" width="18" height="18" rx="2" fill="rgba(248,113,113,.7)" stroke="rgba(248,113,113,.9)" stroke-width="1.5"/>
+					<text x="51" y="55" font-size="11" fill="white" text-anchor="middle" font-weight="700">×</text>
+					<rect x="62" y="42" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="82" y="42" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<!-- row 4 -->
+					<rect x="2" y="62" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="22" y="62" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="42" y="62" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="62" y="62" width="18" height="18" rx="2" fill="rgba(248,113,113,.4)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+					<rect x="82" y="62" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<!-- row 5 -->
+					<rect x="2" y="82" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="22" y="82" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="42" y="82" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="62" y="82" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<rect x="82" y="82" width="18" height="18" rx="2" fill="rgba(51,65,85,.5)"/>
+					<!-- Label -->
+					<text x="51" y="115" font-size="9" fill="rgba(248,113,113,.8)" text-anchor="middle">Campo: 3×3 = 9 px</text>
+					<text x="51" y="127" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">9 parâmetros</text>
+				</g>
+
+				<!-- Atrous dilation=2 -->
+				<text x="370" y="38" font-size="10" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="700">dilation = 2</text>
+				<text x="370" y="52" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">(atrous / dilatada)</text>
+
+				<g transform="translate(320,60)">
+					<!-- 7x7 grid representation (shows same 5x5 area) -->
+					<rect x="0" y="0" width="100" height="100" rx="3" fill="rgba(51,65,85,.3)"/>
+					<!-- Cells - sparse sampling: only corners and center highlighted (like 3x3 with gaps) -->
+					<!-- Full grid -->
+					<rect x="2" y="2" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<rect x="22" y="2" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="42" y="2" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<rect x="62" y="2" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="82" y="2" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<rect x="2" y="22" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="22" y="22" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="42" y="22" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="62" y="22" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="82" y="22" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="2" y="42" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<rect x="22" y="42" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="42" y="42" width="18" height="18" rx="2" fill="rgba(52,211,153,.9)" stroke="rgba(52,211,153,1)" stroke-width="2"/>
+					<text x="51" y="55" font-size="11" fill="white" text-anchor="middle" font-weight="700">×</text>
+					<rect x="62" y="42" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="82" y="42" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<rect x="2" y="62" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="22" y="62" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="42" y="62" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="62" y="62" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="82" y="62" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="2" y="82" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<rect x="22" y="82" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="42" y="82" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<rect x="62" y="82" width="18" height="18" rx="2" fill="rgba(51,65,85,.4)"/>
+					<rect x="82" y="82" width="18" height="18" rx="2" fill="rgba(52,211,153,.55)" stroke="rgba(52,211,153,.8)" stroke-width="1.5"/>
+					<text x="51" y="115" font-size="9" fill="rgba(52,211,153,.8)" text-anchor="middle">Campo: 5×5 = 25 px</text>
+					<text x="51" y="127" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">ainda 9 parâmetros!</text>
+				</g>
+
+				<!-- Atrous dilation=4 -->
+				<text x="620" y="38" font-size="10" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="700">dilation = 4</text>
+				<text x="620" y="52" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">(campo muito maior)</text>
+
+				<g transform="translate(570,60)">
+					<rect x="0" y="0" width="100" height="100" rx="3" fill="rgba(51,65,85,.3)"/>
+					<!-- Corners + center highlighted with large gaps -->
+					<rect x="2" y="2" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<rect x="46" y="2" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<rect x="88" y="2" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<rect x="2" y="46" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<rect x="46" y="46" width="12" height="12" rx="2" fill="rgba(129,140,248,.9)"/>
+					<text x="52" y="57" font-size="9" fill="white" text-anchor="middle" font-weight="700">×</text>
+					<rect x="88" y="46" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<rect x="2" y="88" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<rect x="46" y="88" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<rect x="88" y="88" width="12" height="12" rx="2" fill="rgba(129,140,248,.7)" stroke="rgba(129,140,248,.9)" stroke-width="1.5"/>
+					<!-- Dots for skipped positions -->
+					<circle cx="24" cy="8" r="2" fill="rgba(51,65,85,.6)"/>
+					<circle cx="8" cy="24" r="2" fill="rgba(51,65,85,.6)"/>
+					<text x="52" y="115" font-size="9" fill="rgba(129,140,248,.8)" text-anchor="middle">Campo: 9×9 = 81 px</text>
+					<text x="52" y="127" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">ainda 9 parâmetros!</text>
+				</g>
+
+				<!-- Formula at bottom -->
+				<text x="350" y="190" font-size="10" fill="rgba(251,191,36,.8)" text-anchor="middle">campo receptivo (dilation=r, kernel=k): k + (k-1)×(r-1) | ex: k=3, r=4 → campo = 9×9</text>
+			</svg>
+		</div>
+
+		<div class="alert ab">
+			<div class="ai">💡</div>
+			<div>
+				<strong>Por que atrous convolution é tão importante?</strong> CNNs que fazem pooling para aumentar campo receptivo perdem resolução. Atrous conv aumenta campo receptivo <em>mantendo a resolução espacial total</em>. Isso é essencial para segmentação pixel-wise de alta qualidade.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 6: DeepLab ==================== -->
+		<div class="section-label">🔷 DeepLab – Família de Arquiteturas (v1 → v3+)</div>
+
+		<p>A família DeepLab (Google Brain) é o estado da arte em segmentação semântica, evoluindo ao longo de 4 versões principais.</p>
+
+		<div class="arch-timeline">
+			<div class="arch-item">
+				<div>
+					<div class="arch-year">2015</div>
+					<div style="width:2px;background:rgba(251,146,60,.3);height:100%;margin:0 auto;flex:1;min-height:20px;"></div>
+				</div>
+				<div class="arch-dot" style="margin-top:.4rem;"></div>
+				<div class="arch-body">
+					<div class="card" style="border-left:3px solid var(--warn);padding:1rem;">
+						<h4 style="color:var(--warn);">DeepLab v1 – Atrous Convolution + CRF</h4>
+						<p><strong>Inovação:</strong> Usa atrous convolution (chamada "trous" na época) para manter resolução. Adiciona <strong>Dense CRF (Conditional Random Field)</strong> no pós-processamento para refinar bordas.</p>
+						<p><strong>Base:</strong> VGG16 modificada. Remove os dois últimos poolings e substitui por atrous convolutions com dilation=2 e dilation=4.</p>
+						<div class="formula" style="font-size:.8rem;">VGG → [atrous layers] → score map → Dense CRF → output refinado</div>
+						<p style="margin-top:.5rem;"><strong>Limitação:</strong> CRF é operação separada, lenta, não é aprendida como parte da rede.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="arch-item">
+				<div>
+					<div class="arch-year">2016</div>
+					<div style="width:2px;background:rgba(251,146,60,.3);height:100%;margin:0 auto;flex:1;min-height:20px;"></div>
+				</div>
+				<div class="arch-dot" style="margin-top:.4rem;"></div>
+				<div class="arch-body">
+					<div class="card" style="border-left:3px solid var(--accent);padding:1rem;">
+						<h4 style="color:var(--accent);">DeepLab v2 – ASPP + ResNet</h4>
+						<p><strong>Inovação principal:</strong> Introduz o <strong>ASPP (Atrous Spatial Pyramid Pooling)</strong>. Aplica múltiplas atrous convolutions com diferentes dilation rates em <em>paralelo</em>, capturando contexto em múltiplas escalas.</p>
+						<p><strong>Base:</strong> Troca VGG16 por ResNet-101 (muito mais profunda). Mantém Dense CRF.</p>
+						<div class="formula" style="font-size:.8rem;">ASPP: 4 branches com r=[6,12,18,24] → concatena → 1×1 conv → output</div>
+						<p style="margin-top:.5rem;"><strong>Por que multi-escala?</strong> Um objeto pode aparecer em tamanhos diferentes. r=6 captura contexto local, r=24 captura contexto global.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="arch-item">
+				<div>
+					<div class="arch-year">2017</div>
+					<div style="width:2px;background:rgba(251,146,60,.3);height:100%;margin:0 auto;flex:1;min-height:20px;"></div>
+				</div>
+				<div class="arch-dot" style="margin-top:.4rem;"></div>
+				<div class="arch-body">
+					<div class="card" style="border-left:3px solid var(--accent3);padding:1rem;">
+						<h4 style="color:var(--accent3);">DeepLab v3 – ASPP Melhorado + BatchNorm + Sem CRF</h4>
+						<p><strong>Inovação:</strong> Redesenha o ASPP: adiciona global average pooling (contexto de imagem inteira), batch normalization, e taxas de dilation maiores. <strong>Remove o Dense CRF</strong>.</p>
+						<div class="formula" style="font-size:.8rem;">ASPP v3: 1×1 conv + atrous(r=6) + atrous(r=12) + atrous(r=18) + global avgpool → concat → 1×1 → output</div>
+						<p style="margin-top:.5rem;"><strong>Resultado:</strong> Mais rápido e mais preciso que v2. O CRF era um bottleneck computacional.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="arch-item">
+				<div>
+					<div class="arch-year">2018</div>
+				</div>
+				<div class="arch-dot" style="margin-top:.4rem;"></div>
+				<div class="arch-body">
+					<div class="card" style="border-left:3px solid var(--accent2);padding:1rem;">
+						<h4 style="color:var(--accent2);">DeepLab v3+ – Encoder-Decoder + ASPP</h4>
+						<p><strong>Inovação:</strong> Combina o poder do ASPP (v3) com a estrutura encoder-decoder (U-Net style). O encoder usa ASPP para capturar contexto multi-escala. O decoder usa skip connections para recuperar detalhes espaciais.</p>
+						<p><strong>Base:</strong> Xception ou ResNet (com depthwise separable convolutions para eficiência).</p>
+						<div class="formula" style="font-size:.8rem;">Encoder [ResNet + ASPP] → output 1/16 → Decoder [skip + upsample×4] → output 1/4 → upsample×4 → output H×W</div>
+						<p style="margin-top:.5rem;"><strong>Estado da arte:</strong> DeepLab v3+ ainda é referência em benchmarks modernos. Combina o melhor dos dois mundos.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 7: ASPP Diagram ==================== -->
+		<div class="section-label">🌐 ASPP – Atrous Spatial Pyramid Pooling</div>
+
+		<p>ASPP é o coração do DeepLab v2/v3. A ideia: capturar contexto em <strong>múltiplas escalas ao mesmo tempo</strong> usando convoluções atrous em paralelo com diferentes taxas de dilatação.</p>
+
+		<!-- ASPP SVG -->
+		<div class="svg-box">
+			<svg viewBox="0 0 760 210" width="100%" style="max-width:760px;min-height:185px;">
+				<defs>
+					<marker id="a7aspp" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L7,3 z" fill="rgba(56,189,248,.8)"/>
+					</marker>
+					<marker id="a7aspp2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L7,3 z" fill="rgba(52,211,153,.8)"/>
+					</marker>
+				</defs>
+
+				<!-- Input feature map -->
+				<rect x="20" y="80" width="70" height="55" rx="7" fill="rgba(56,189,248,.12)" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+				<text x="55" y="103" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">Feature</text>
+				<text x="55" y="116" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">Map</text>
+				<text x="55" y="129" font-size="8.5" fill="rgba(56,189,248,.8)" text-anchor="middle">(Encoder)</text>
+
+				<!-- Arrows to branches -->
+				<line x1="92" y1="90" x2="170" y2="45" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7aspp)"/>
+				<line x1="92" y1="100" x2="170" y2="88" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7aspp)"/>
+				<line x1="92" y1="110" x2="170" y2="130" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7aspp)"/>
+				<line x1="92" y1="120" x2="170" y2="170" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7aspp)"/>
+				<line x1="92" y1="107" x2="132" y2="107" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+				<line x1="132" y1="107" x2="168" y2="210" stroke="rgba(56,189,248,.4)" stroke-width="1" stroke-dasharray="4,3"/>
+
+				<!-- Branch 1: 1×1 conv -->
+				<rect x="173" y="28" width="120" height="35" rx="6" fill="rgba(248,113,113,.12)" stroke="rgba(248,113,113,.5)" stroke-width="1.5"/>
+				<text x="233" y="42" font-size="9.5" fill="rgba(248,113,113,.9)" text-anchor="middle" font-weight="600">1×1 Conv</text>
+				<text x="233" y="56" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">contexto pontual</text>
+
+				<!-- Branch 2: atrous r=6 -->
+				<rect x="173" y="72" width="120" height="35" rx="6" fill="rgba(251,146,60,.12)" stroke="rgba(251,146,60,.5)" stroke-width="1.5"/>
+				<text x="233" y="86" font-size="9.5" fill="rgba(251,146,60,.9)" text-anchor="middle" font-weight="600">Atrous r=6</text>
+				<text x="233" y="100" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">contexto local</text>
+
+				<!-- Branch 3: atrous r=12 -->
+				<rect x="173" y="115" width="120" height="35" rx="6" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<text x="233" y="129" font-size="9.5" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="600">Atrous r=12</text>
+				<text x="233" y="143" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">contexto médio</text>
+
+				<!-- Branch 4: atrous r=18 -->
+				<rect x="173" y="158" width="120" height="35" rx="6" fill="rgba(56,189,248,.12)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+				<text x="233" y="172" font-size="9.5" fill="rgba(56,189,248,.9)" text-anchor="middle" font-weight="600">Atrous r=18</text>
+				<text x="233" y="186" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">contexto amplo</text>
+
+				<!-- Branch 5: global avg pool -->
+				<rect x="173" y="198" width="120" height="12" rx="5" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.5)" stroke-width="1.5"/>
+				<text x="233" y="208" font-size="8.5" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="600">Global AvgPool</text>
+
+				<!-- Arrows to concat -->
+				<line x1="295" y1="45" x2="445" y2="100" stroke="rgba(56,189,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<line x1="295" y1="89" x2="445" y2="103" stroke="rgba(251,146,60,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<line x1="295" y1="132" x2="445" y2="107" stroke="rgba(52,211,153,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<line x1="295" y1="175" x2="445" y2="110" stroke="rgba(56,189,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<line x1="295" y1="204" x2="445" y2="113" stroke="rgba(129,140,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+
+				<!-- Concat block -->
+				<rect x="448" y="80" width="75" height="55" rx="7" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.6)" stroke-width="1.5"/>
+				<text x="485" y="103" font-size="9.5" fill="rgba(251,191,36,.95)" text-anchor="middle" font-weight="700">Concat</text>
+				<text x="485" y="118" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">(5 branches)</text>
+
+				<!-- Arrow to 1x1 conv -->
+				<line x1="525" y1="107" x2="557" y2="107" stroke="rgba(52,211,153,.7)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+
+				<!-- 1×1 projection -->
+				<rect x="560" y="87" width="75" height="40" rx="7" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<text x="597" y="104" font-size="9.5" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="600">1×1 Conv</text>
+				<text x="597" y="118" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">projeção</text>
+
+				<!-- Arrow to output -->
+				<line x1="637" y1="107" x2="667" y2="107" stroke="rgba(52,211,153,.7)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+
+				<!-- Output -->
+				<rect x="670" y="82" width="75" height="50" rx="7" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
+				<text x="707" y="102" font-size="9.5" fill="rgba(226,232,240,.9)" text-anchor="middle">Feature</text>
+				<text x="707" y="115" font-size="9.5" fill="rgba(226,232,240,.9)" text-anchor="middle">Multi-escala</text>
+				<text x="707" y="145" font-size="8.5" fill="rgba(52,211,153,.7)" text-anchor="middle">Output ASPP</text>
+
+				<!-- Label -->
+				<text x="233" y="15" font-size="10" fill="rgba(148,163,184,.6)" text-anchor="middle">Parallel branches (mesma resolução)</text>
+				<text x="485" y="155" font-size="9" fill="rgba(251,191,36,.7)" text-anchor="middle">Contexto fusionado</text>
+			</svg>
+		</div>
+
+		<!-- ==================== SECTION 8: PSPNet / ParseNet ==================== -->
+		<div class="section-label">🏛️ PSPNet e ParseNet – Contexto Global</div>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h4 style="color:var(--warn);">PSPNet – Pyramid Scene Parsing (2017)</h4>
+				<p><strong>Ideia:</strong> Pooling em múltiplas escalas (pirâmide) para capturar contexto global e local.</p>
+				<p><strong>Pyramid Pooling Module:</strong> Aplica 4 poolings de tamanhos diferentes (1×1, 2×2, 3×3, 6×6) no feature map, faz conv 1×1 em cada, depois faz upsample para o tamanho original e concatena tudo.</p>
+				<div class="formula" style="font-size:.79rem;">PPM: pool(1×1) + pool(2×2) + pool(3×3) + pool(6×6) → 4× conv+upsample → concat com original → output</div>
+				<p style="margin-top:.5rem;"><strong>Por que funciona:</strong> pool(1×1) = contexto global (média de toda imagem). pool(6×6) = contexto local.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent3)">
+				<h4 style="color:var(--accent3);">ParseNet – Global Context (2015)</h4>
+				<p><strong>Ideia mais simples:</strong> Extrai um vetor de contexto global da imagem inteira (global average pooling), normaliza, replica para o tamanho do feature map, e concatena.</p>
+				<div class="formula" style="font-size:.79rem;">GAP(feature) → L2-norm → upsample → concat com feature → conv → output</div>
+				<p style="margin-top:.5rem;"><strong>Insight:</strong> Mesmo que o modelo não consiga ver toda a imagem de uma vez localmente, o contexto global pode ajudar a desambiguar. Ex: se há neve na imagem, objetos escuros provavelmente são pinguins, não corvos.</p>
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 9: Loss Functions ==================== -->
+		<div class="section-label">📉 Loss Functions para Segmentação</div>
+
+		<div class="grid g3">
+			<div class="card" style="border-top:3px solid var(--accent)">
+				<h4>Cross-Entropy Loss</h4>
+				<div class="formula" style="font-size:.78rem;">L = -Σ y_i · log(ŷ_i)</div>
+				<p>A mais simples e mais usada. Trata cada pixel independentemente. <strong>Problema:</strong> desbalanceamento de classes — se 90% dos pixels são "fundo", modelo que prediz só fundo terá perda baixa.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>Dice Loss</h4>
+				<div class="formula" style="font-size:.78rem;">L = 1 - 2|P∩GT| / (|P|+|GT|)</div>
+				<p>Baseada no coeficiente Dice (similar ao F1-score). <strong>Vantagem:</strong> lida bem com classes desbalanceadas porque otimiza diretamente a sobreposição, não conta pixels absolutos.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h4>Focal Loss</h4>
+				<div class="formula" style="font-size:.78rem;">L = -(1-p)^γ · log(p)</div>
+				<p>Down-pesa exemplos fáceis (p alto), foca no treinamento de exemplos difíceis. γ controla a força. Muito usado em detecção (RetinaNet) e também segmentação.</p>
+			</div>
+		</div>
+
+		<div class="alert ag">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Combinação comum:</strong> Na prática usa-se <code>Cross-Entropy + Dice Loss</code> juntos. Cross-entropy ajuda com classe por pixel, Dice garante que a sobreposição total seja boa. Complementam-se.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 10: Comparison Table ==================== -->
+		<div class="section-label">📊 Tabela Comparativa – FCN vs SegNet vs U-Net vs DeepLab vs PSPNet</div>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Arquitetura</th>
+						<th>Ano</th>
+						<th>Mecanismo Central</th>
+						<th>Como Expande?</th>
+						<th>Ponto Forte</th>
+						<th>Limitação</th>
+						<th>Por que cai em prova</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>FCN</strong></td>
+						<td>2015</td>
+						<td>Remove FC layers, só convoluções</td>
+						<td>Bilinear upsample (×8, ×16 ou ×32)</td>
+						<td>Seminal, simples, versátil</td>
+						<td>Output borrado por upsample grosseiro</td>
+						<td>Primeira rede fully convolutional para segmentação; conceito de substituir FC por CONV</td>
+					</tr>
+					<tr>
+						<td><strong>SegNet</strong></td>
+						<td>2015</td>
+						<td>Pooling indices para unpooling guiado</td>
+						<td>Unpooling com índices memorrizados</td>
+						<td>Eficiente em memória; bordas mais nítidas</td>
+						<td>Encoder não usa skip connections completas</td>
+						<td>Pooling indices como alternativa ao upsample genérico; eficiência computacional</td>
+					</tr>
+					<tr>
+						<td><strong>U-Net</strong></td>
+						<td>2015</td>
+						<td>Skip connections encoder→decoder por concatenação</td>
+						<td>Transposed convolution (learnable)</td>
+						<td>Excelente com poucos dados; detalhes finos</td>
+						<td>Memória alta (guarda todos os feature maps)</td>
+						<td>Skip connections por concatenação; padrão em segmentação médica</td>
+					</tr>
+					<tr>
+						<td><strong>DeepLab v2</strong></td>
+						<td>2016</td>
+						<td>ASPP (atrous conv paralelas) + CRF</td>
+						<td>Bilinear + Dense CRF</td>
+						<td>Multi-escala; ResNet backbone</td>
+						<td>CRF é lento e separado</td>
+						<td>ASPP; atrous convolution; Dense CRF como pós-processamento</td>
+					</tr>
+					<tr>
+						<td><strong>DeepLab v3+</strong></td>
+						<td>2018</td>
+						<td>ASPP melhorado + decoder estilo U-Net</td>
+						<td>Decoder com skip + bilinear ×4</td>
+						<td>Estado da arte; combina ASPP + encoder-decoder</td>
+						<td>Computacionalmente pesado</td>
+						<td>Combina vantagens ASPP e encoder-decoder; remove CRF</td>
+					</tr>
+					<tr>
+						<td><strong>PSPNet</strong></td>
+						<td>2017</td>
+						<td>Pyramid Pooling Module (4 escalas)</td>
+						<td>Bilinear após concatenação</td>
+						<td>Contexto global explícito; excelente em cenas complexas</td>
+						<td>Módulo de pooling extra tem custo computacional</td>
+						<td>Pyramid Pooling; contexto global via pooling multi-escala</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ==================== SECTION 11: O que não confundir ==================== -->
+		<div class="section-label">⚠️ O que Não Confundir – Armadilhas Comuns</div>
+
+		<div class="grid g2">
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div>
+					<strong>SegNet usa skip connections de feature maps?</strong> NÃO. SegNet usa apenas os <em>índices</em> do max-pooling, não os feature maps completos. U-Net usa feature maps completos por concatenação. SegNet é mais eficiente em memória.
+				</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div>
+					<strong>Atrous convolution aumenta o número de parâmetros?</strong> NÃO. Um filtro 3×3 com dilation=4 tem os <em>mesmos</em> 9 parâmetros que um filtro 3×3 normal. O campo receptivo aumenta, mas os parâmetros não.
+				</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div>
+					<strong>Segmentação semântica distingue instâncias?</strong> NÃO. Se há 2 gatos, ambos recebem o mesmo label "gato". Para distinguir instâncias, usa-se Instance Segmentation (Mask R-CNN, etc.).
+				</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div>
+					<strong>DeepLab v3 ainda usa Dense CRF?</strong> NÃO. CRF foi removido no v3. Apenas v1 e v2 usam CRF como pós-processamento. v3 e v3+ resolvem a questão de bordas com melhor ASPP e decoder.
+				</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div>
+					<strong>ASPP = PSPNet?</strong> NÃO. ASPP usa <em>atrous convolutions</em> paralelas com diferentes dilations (DeepLab). PSPNet usa <em>global average pooling</em> em múltiplas escalas (Pyramid Pooling Module). Objetivos similares (multi-escala), mecanismos diferentes.
+				</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div>
+					<strong>"Transposed convolution" = "Deconvolution"?</strong> São usados como sinônimos na literatura, mas "deconvolution" é tecnicamente incorreto. Transposed conv é a operação correta — aprende como expandir o feature map, sem ser a inversa exata de uma convolução.
+				</div>
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 12: Q&A ==================== -->
+		<div class="section-label">❓ Perguntas e Respostas</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que é atrous convolution e por que ela é importante para segmentação semântica?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Definição:</strong> Atrous convolution (dilatada) insere "buracos" entre os pesos do filtro, parametrizado pela dilation rate <em>r</em>. Um filtro 3×3 com r=2 cobre uma área de 5×5 pixels, com r=4 cobre 9×9.</p>
+				<p style="margin-top:.65rem;"><strong>Fórmula de campo receptivo:</strong> k + (k−1)×(r−1), onde k=kernel size, r=dilation rate.</p>
+				<p style="margin-top:.65rem;"><strong>Por que é importante:</strong> CNNs profundas com pooling aumentam o campo receptivo, mas reduzem a resolução espacial (stride). Para segmentação semântica precisamos de uma saída pixel-wise em alta resolução. Atrous conv resolve isso: aumenta o campo receptivo sem reduzir resolução, permitindo que a rede "veja" contexto amplo sem perder precisão espacial.</p>
+				<p style="margin-top:.65rem;"><strong>Número de parâmetros:</strong> Não muda! 3×3 normal = 9 pesos. 3×3 com dilation=4 = 9 pesos também. O "custo" é praticamente zero.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Explique o ASPP (Atrous Spatial Pyramid Pooling). Qual problema ele resolve?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Problema:</strong> Um objeto pode aparecer em escalas muito diferentes na imagem (ex: um carro próximo ocupa 70% da imagem, um carro distante ocupa 2%). Um único tamanho de filtro/dilation não consegue capturar bem as duas escalas.</p>
+				<p style="margin-top:.65rem;"><strong>ASPP:</strong> Aplica <em>em paralelo</em> múltiplas atrous convolutions com diferentes dilation rates. No DeepLab v2: rates r=[6,12,18,24]. No v3: rates r=[6,12,18] + 1×1 conv + global average pooling.</p>
+				<p style="margin-top:.65rem;"><strong>Funcionamento:</strong> Cada branch captura contexto em uma escala diferente. Depois, todas as saídas são concatenadas e uma conv 1×1 faz a fusão final. O resultado é um feature map com informação multi-escala.</p>
+				<p style="margin-top:.65rem;"><strong>Resultado prático:</strong> A rede consegue segmentar bem objetos pequenos (branch com r pequeno) e grandes (branch com r grande) ao mesmo tempo.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Compare FCN, SegNet e U-Net. Quais são as diferenças fundamentais no decoder?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>FCN:</strong> Decoder mais simples possível. Usa bilinear interpolation para expandir o feature map do bottleneck. FCN-8s usa features de duas camadas intermediárias (skip connections), mas de forma aditiva simples. Output pode ser borrado.</p>
+				<p style="margin-top:.65rem;"><strong>SegNet:</strong> Decoder usa unpooling guiado pelos índices do max-pooling guardados durante o encoder. Não mantém os feature maps do encoder na memória, apenas os índices. Mais eficiente em memória. Após unpooling, aplica convoluções para suavizar os zeros inseridos.</p>
+				<p style="margin-top:.65rem;"><strong>U-Net:</strong> Decoder usa transposed convolutions + concatenação com feature maps completos do encoder (skip connections). O decoder "vê" as features do encoder na mesma escala, podendo recuperar detalhes finos. Custo: memória alta (mantém todos os feature maps do encoder).</p>
+				<p style="margin-top:.65rem;"><strong>Quando usar cada um:</strong> FCN → baseline rápido. SegNet → aplicações real-time com restrição de memória. U-Net → quando precisão máxima importa, especialmente com poucos dados (imagens médicas).</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Qual a diferença entre DeepLab v2 e v3+?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>DeepLab v2 (2016):</strong> Introduz ASPP. Usa ResNet-101. Mantém Dense CRF como pós-processamento (separado da rede). Rates ASPP = [6,12,18,24]. Output é low-resolution e expandido por bilinear upsample.</p>
+				<p style="margin-top:.65rem;"><strong>DeepLab v3+ (2018):</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.4rem;">
+					<li>ASPP melhorado: adiciona global average pooling, batch normalization em cada branch, rates = [6,12,18]</li>
+					<li>Remove o Dense CRF completamente — o decoder cuida das bordas</li>
+					<li>Adiciona um decoder estilo U-Net: skip connections do encoder + upsample gradual (não direto)</li>
+					<li>Output final a 1/4 da resolução original, expandido com bilinear ×4</li>
+					<li>Backbone Xception (depthwise separable conv): mais eficiente</li>
+				</ul>
+				<p style="margin-top:.65rem;"><strong>Bottom line:</strong> v3+ = melhor ASPP + melhor decoder + sem CRF + backbone mais eficiente = estado da arte.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Por que o IoU é uma métrica melhor que pixel accuracy para segmentação?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Problema do pixel accuracy:</strong> Se uma imagem tem 90% de pixels "fundo" e 10% de "objeto", um modelo que prediz tudo como fundo tem 90% de accuracy. Parece bom, mas é terrível na prática.</p>
+				<p style="margin-top:.65rem;"><strong>IoU = (P ∩ GT) / (P ∪ GT):</strong> Mede a sobreposição como fração da área total envolvida. Se o modelo ignora a classe do objeto: ∩=0, ∪=grande área, IoU≈0. Penaliza imediatamente.</p>
+				<p style="margin-top:.65rem;"><strong>mIoU (mean IoU):</strong> Calcula IoU para cada classe separadamente, depois faz a média. Cada classe tem o mesmo peso, independente de quantos pixels ocupa. Isso força o modelo a ser bom em <em>todas</em> as classes, não só nas mais comuns.</p>
+				<p style="margin-top:.65rem;"><strong>Regra prática:</strong> mIoU > 0.9 → excelente. mIoU 0.7-0.9 → bom. mIoU abaixo de 0.5 → ruim.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que é Dense CRF e por que o DeepLab v3 o removeu?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Dense CRF (Conditional Random Field):</strong> Um modelo probabilístico que refina bordas de segmentação. Ele modela: pixels similares em cor/textura que estão próximos tendem a ser da mesma classe. Aplica-se após a CNN como um pós-processamento para "limpar" bordas borradas.</p>
+				<p style="margin-top:.65rem;"><strong>Por que era necessário no v1/v2:</strong> O upsample grosseiro (×8 ou ×16 de bilinear) produzia outputs com bordas suaves e imprecisas. O CRF corrigia esses artefatos.</p>
+				<p style="margin-top:.65rem;"><strong>Por que foi removido no v3:</strong> O CRF é computacionalmente caro (iterações de mensagens entre todos os pares de pixels), não é aprendido de forma end-to-end com a rede, e é uma etapa separada difícil de otimizar. No v3, o ASPP melhorado + BN já produz outputs de qualidade suficiente. No v3+, o decoder com skip connections melhora as bordas diretamente.</p>
+				<p style="margin-top:.65rem;"><strong>Bottom line:</strong> CRF = "band-aid" para compensar upsampling ruim. Com um decoder melhor, não precisa mais.</p>
+			</div>
+		</div>
+
+		<!-- ==================== CLOSING BLOCK ==================== -->
+		<div class="section-label">📋 Resumo do Módulo</div>
+
+		<div class="summary-box">
+			<h3>Resumo em 5 Linhas</h3>
+			<ol style="margin-left:1.2rem;line-height:2;">
+				<li>Segmentação semântica = classificar cada pixel. Semântica não distingue instâncias; instance segmentation distingue.</li>
+				<li>FCN substituiu FC layers por convoluções, permitindo saída pixel-wise. U-Net adicionou skip connections por concatenação para preservar detalhes do encoder.</li>
+				<li>SegNet usa pooling indices para unpooling eficiente em memória. ResUNet adiciona blocos residuais ao U-Net.</li>
+				<li>Atrous convolution aumenta campo receptivo sem perder resolução. ASPP (DeepLab v2+) aplica múltiplas atrous em paralelo para capturar multi-escala.</li>
+				<li>DeepLab v3+ = ASPP melhorado + decoder encoder-decoder + sem CRF. PSPNet usa Pyramid Pooling Module para contexto global explícito.</li>
+			</ol>
+		</div>
+
+		<div class="section-label">🧠 5 Perguntas Conceituais</div>
+
+		<div class="grid g2">
+			<div class="card">
+				<h4>1. Qual a diferença entre segmentação semântica e de instâncias?</h4>
+				<p>Semântica: todos objetos da mesma classe = mesma cor. Instâncias: cada objeto individual tem ID diferente. Semântica não sabe "quantos gatos há".</p>
+			</div>
+			<div class="card">
+				<h4>2. Por que atrous convolution é vantajosa sobre pooling para segmentação?</h4>
+				<p>Pooling aumenta campo receptivo mas perde resolução espacial. Atrous convolution aumenta campo receptivo mantendo a resolução, essencial para saída pixel-wise nítida.</p>
+			</div>
+			<div class="card">
+				<h4>3. Como U-Net difere de SegNet no uso do encoder?</h4>
+				<p>U-Net guarda feature maps completos do encoder e os concatena no decoder (alta memória, alta precisão). SegNet guarda apenas os índices do pooling (baixa memória, menos preciso nas features).</p>
+			</div>
+			<div class="card">
+				<h4>4. O que o ASPP faz com diferentes dilation rates?</h4>
+				<p>Aplica em paralelo atrous convolutions com r diferentes (ex: 6,12,18). Cada branch captura contexto em uma escala diferente. Concatena tudo para obter representação multi-escala.</p>
+			</div>
+		</div>
+
+		<div class="section-label">⚖️ Comparações Rápidas</div>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Aspecto</th>
+						<th>FCN</th>
+						<th>SegNet</th>
+						<th>U-Net</th>
+						<th>DeepLab v3+</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>Skip connections</strong></td>
+						<td>Adição simples (parcial)</td>
+						<td>Índices de pool apenas</td>
+						<td>Concatenação completa</td>
+						<td>Skip + decoder</td>
+					</tr>
+					<tr>
+						<td><strong>Upsampling</strong></td>
+						<td>Bilinear (fixo)</td>
+						<td>Unpooling (com índices)</td>
+						<td>Transposed conv (learnable)</td>
+						<td>Bilinear ×4 + decoder</td>
+					</tr>
+					<tr>
+						<td><strong>Contexto multi-escala</strong></td>
+						<td>Não</td>
+						<td>Não</td>
+						<td>Parcialmente (via profundidade)</td>
+						<td>Sim (ASPP)</td>
+					</tr>
+					<tr>
+						<td><strong>Uso típico</strong></td>
+						<td>Baseline</td>
+						<td>Real-time autônomo</td>
+						<td>Médico / pouco dado</td>
+						<td>State-of-the-art geral</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="section-label">🚫 Erros Clássicos</div>
+
+		<div class="grid g2">
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>Confundir SegNet com U-Net:</strong> SegNet usa índices de pool. U-Net usa feature maps completos (concatenação). São mecanismos diferentes.</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>Dizer que atrous conv tem mais parâmetros:</strong> Filtro 3×3 com qualquer dilation = 9 parâmetros. A dilation só muda o campo receptivo efetivo.</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>Dizer que DeepLab v3 usa CRF:</strong> CRF foi abandonado no v3. Apenas v1 e v2 o usam.</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>Confundir ASPP com PSPNet:</strong> ASPP = atrous convolutions paralelas. PSPNet = poolings em múltiplas escalas. Ambos capturam multi-escala, mas por mecanismos distintos.</div>
+			</div>
+		</div>
+
+		<div class="section-label">✅ Checklist do Módulo 7</div>
+
+		<ul class="checklist">
+			<li><div class="chk"></div>Sei explicar a diferença entre classificação, detecção, segmentação semântica e de instâncias</li>
+			<li><div class="chk"></div>Entendo por que FCN substitui FC layers por convoluções e o que isso permite</li>
+			<li><div class="chk"></div>Consigo explicar como SegNet usa pooling indices no decoder</li>
+			<li><div class="chk"></div>Sei diferenciar U-Net de SegNet (concatenação de features vs indices)</li>
+			<li><div class="chk"></div>Entendo o conceito de atrous convolution e como r afeta o campo receptivo</li>
+			<li><div class="chk"></div>Sei o que é ASPP e por que ele usa múltiplas dilation rates em paralelo</li>
+			<li><div class="chk"></div>Consigo descrever a evolução DeepLab v1 → v2 → v3 → v3+</li>
+			<li><div class="chk"></div>Sei o que Dense CRF faz e por que foi removido no v3</li>
+			<li><div class="chk"></div>Entendo o Pyramid Pooling Module do PSPNet</li>
+			<li><div class="chk"></div>Sei calcular IoU e explicar por que é melhor que pixel accuracy</li>
+			<li><div class="chk"></div>Conheço as diferenças entre Cross-Entropy, Dice Loss e Focal Loss</li>
+		</ul>
+
+		<!-- Navigation -->
+		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+			<div class="nav-pills">
+				<a href="dl_mod6_arquiteturas.html" class="nav-pill">← M6: Arquiteturas CNN</a>
+				<a href="dl_mod8_rnn.html" class="nav-pill">M8: RNNs →</a>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
+	</footer>
+
+	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+</body>
+</html>

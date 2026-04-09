@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>M4 – Generalização e Regularização | ELE2346</title>
+	<style>
+		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
+		*{box-sizing:border-box;margin:0;padding:0;}
+		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
+		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
+		.back-btn:hover{color:var(--red);border-color:var(--red);}
+		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
+		.mod-header-block p{color:var(--muted);font-size:.95rem;}
+		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
+		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--red);}
+		h4{font-size:.92rem;font-weight:600;color:var(--red);margin:1rem 0 .4rem;}
+		p{margin-bottom:.7rem;line-height:1.7;}
+		.grid{display:grid;gap:1rem;}
+		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);}
+		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
+		.ai{font-size:1.1rem;flex-shrink:0;}
+		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
+		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
+		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
+		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
+		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
+		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+		table{width:100%;border-collapse:collapse;}
+		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
+		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
+		tr:last-child td{border-bottom:none;}
+		tr:hover td{background:rgba(255,255,255,.02);}
+		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+		.qa-q:hover{background:rgba(255,255,255,.03);}
+		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
+		.qa-item.open .qa-a{display:block;}
+		.qa-item.open .qa-q{color:var(--red);}
+		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.qa-item.open .qa-toggle{transform:rotate(180deg);}
+		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
+		.nav-pill:hover{border-color:var(--red);}
+		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+	</style>
+</head>
+<body>
+	<div class="top-nav">
+		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
+		<span class="nav-muted">Módulo 4</span>
+	</div>
+
+	<main>
+		<div class="mod-header-block">
+			<div class="mod-badge">Módulo 4</div>
+			<h1>Generalização e Regularização</h1>
+			<p>Técnicas para melhorar a generalização do modelo em dados não vistos, reduzindo overfitting e construindo redes mais robustas.</p>
+		</div>
+
+		<!-- ==================== SECTION 1: Overfitting vs Underfitting ==================== -->
+		<div class="section-label">📉 Overfitting vs Underfitting</div>
+
+		<p>O desempenho de uma rede é medido em dois conjuntos: <strong>treino</strong> (que vemos) e <strong>validação</strong> (que não vemos). O objetivo é baixo erro em ambos.</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--red)">
+				<h3>⬆️ Underfitting</h3>
+				<p><strong>Train Loss:</strong> Alto</p>
+				<p><strong>Val Loss:</strong> Alto</p>
+				<p style="margin-top:1rem;color:var(--muted);font-size:.85rem;">A rede é <em>muito simples</em> para capturar padrões nos dados. Aumentar capacidade (mais camadas, mais parâmetros) ajuda.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent3)">
+				<h3>✓ Generalização</h3>
+				<p><strong>Train Loss:</strong> Baixo</p>
+				<p><strong>Val Loss:</strong> Baixo (próximo ao train)</p>
+				<p style="margin-top:1rem;color:var(--muted);font-size:.85rem;">A rede aprendeu padrões reais. Ambos os erros diminuem juntos e permanecem próximos.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--red)">
+				<h3>⬇️ Overfitting</h3>
+				<p><strong>Train Loss:</strong> Baixo</p>
+				<p><strong>Val Loss:</strong> Alto (bem maior)</p>
+				<p style="margin-top:1rem;color:var(--muted);font-size:.85rem;">A rede <em>memorizou</em> os dados de treino. Grande lacuna = overfitting. Regularização ajuda.</p>
+			</div>
+		</div>
+
+		<div class="alert ar">
+			<div class="ai">⚠️</div>
+			<div>
+				<strong>Diagnóstico:</strong> Plotar train loss vs val loss ao longo dos epochs. Se val loss parar de diminuir enquanto train continua caindo, é overfitting.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 2: Loss Formula ==================== -->
+		<div class="section-label">⚙️ Fórmula da Loss com Regularização</div>
+
+		<div class="formula">
+			L(W) = (1/N) Σ Lᵢ(W) + λ·R(W)
+		</div>
+
+		<p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;">
+			<strong>Lᵢ(W):</strong> loss de um exemplo | <strong>N:</strong> número de exemplos (normalização) | <strong>λ:</strong> peso de regularização (hiperparâmetro) | <strong>R(W):</strong> termo de regularização
+		</p>
+
+		<div class="grid g2">
+			<div class="card">
+				<h4>📊 Data Loss</h4>
+				<p>Mede como bem a rede se ajusta aos dados de treino. Tipicamente cross-entropy para classificação ou MSE para regressão.</p>
+			</div>
+			<div class="card">
+				<h4>🛡️ Regularization Loss</h4>
+				<p>Penaliza pesos grandes, forçando a rede a usar menos parâmetros ou distribuir mais. Previne overfitting.</p>
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 3: Regularization Techniques ==================== -->
+		<div class="section-label">🛡️ Técnicas de Regularização</div>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Técnica</th>
+						<th>Fórmula / Ideia</th>
+						<th>Efeito</th>
+						<th>Quando Usar</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>L1 (Lasso)</strong></td>
+						<td>R(W) = Σ |Wᵢⱼ|</td>
+						<td>Penaliza valores absolutos → <strong>Sparsidade</strong> (muitos W → 0)</td>
+						<td>Seleção de features, modelos compactos</td>
+					</tr>
+					<tr>
+						<td><strong>L2 (Ridge)</strong></td>
+						<td>R(W) = Σ Wᵢⱼ²</td>
+						<td>Penaliza quadrados → Pesos distribuídos (nenhum muito grande)</td>
+						<td>Padrão; uso geral para regularização</td>
+					</tr>
+					<tr>
+						<td><strong>Dropout</strong></td>
+						<td>Ativa neuronios com prob 1-p</td>
+						<td>Força redundância, previne co-adaptação → Robustez</td>
+						<td>Redes profundas, risk of overfitting</td>
+					</tr>
+					<tr>
+						<td><strong>Data Aug.</strong></td>
+						<td>Transformações no treino (flip, rotate...)</td>
+						<td>Diversidade artificial, mais exemplos efetivos</td>
+						<td>Dados limitados, problemas sensíveis a pose</td>
+					</tr>
+					<tr>
+						<td><strong>Early Stop.</strong></td>
+						<td>Parar quando val loss não melhora</td>
+						<td>Previne treino excessivo</td>
+						<td>Padrão em quase todos os projetos</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ==================== SECTION 4: Dropout in Detail ==================== -->
+		<div class="section-label">🔲 Dropout – Detalhes</div>
+
+		<h3>Como Funciona</h3>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--accent)">
+				<h4>🎓 No Treino</h4>
+				<p>Com probabilidade <code>p</code>, cada neurônio é "zeroed out" (desativado). Tipicamente p = 0.5.</p>
+				<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">O gradiente não flui através desses neurônios naquele passo. A rede é forçada a aprender representações redundantes.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent3)">
+				<h4>🧪 No Teste</h4>
+				<p>Todos os neurônios são ativos, mas multiplicam-se por <code>(1 - p)</code> para compensar.</p>
+				<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">Isso mantém a magnitude da ativação esperada igual ao treino (inverted dropout).</p>
+			</div>
+		</div>
+
+		<div class="alert ab">
+			<div class="ai">💡</div>
+			<div>
+				<strong>Intuição:</strong> Dropout é como treinar com "falhas aleatórias". Se um neurônio falha, outros devem conseguir fazer seu trabalho. Isso força a rede a aprender características complementares, não dependendo de um único neurônio. Na prática, reduz overfitting significativamente.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 5: Data Augmentation ==================== -->
+		<div class="section-label">📷 Data Augmentation</div>
+
+		<p>Aplicar transformações aleatórias aos dados de treino, criando variações artificiais. Benefícios: mais exemplos efetivos, melhor generalização, robustez a variações.</p>
+
+		<h3>Técnicas Comuns</h3>
+		<ul style="margin-left:1.5rem;margin-bottom:1rem;">
+			<li><strong>Horizontal Flipping:</strong> Espelha a imagem (útil para objetos simétricos)</li>
+			<li><strong>Vertical Flipping:</strong> Inverte verticalmente (menos comum, depende do domínio)</li>
+			<li><strong>Rotation:</strong> Rotação aleatória (±15°, por exemplo)</li>
+			<li><strong>Scale/Zoom:</strong> Amplia ou reduz (captura objetos em diferentes tamanhos)</li>
+			<li><strong>Translation/Crop:</strong> Desloca a imagem (posição não é sempre a mesma)</li>
+			<li><strong>Color Jitter:</strong> Varia brilho, contraste, saturação (iluminação varia)</li>
+			<li><strong>Blur/Noise:</strong> Adiciona ruído gaussiano ou blur (captura imperfeições reais)</li>
+			<li><strong>Cutout:</strong> Mascara regiões aleatórias (força invariância local)</li>
+		</ul>
+
+		<div class="alert ag">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Regra de Ouro:</strong> Aplique transformações que fazem sentido para sua tarefa. Não use vertical flip se a orientação importa (ex: reconhecer dígitos manuscritos).
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 6: Transfer Learning ==================== -->
+		<div class="section-label">🚀 Transfer Learning</div>
+
+		<h3>A Ideia</h3>
+		<p>Em vez de treinar uma CNN do zero, comece com pesos pré-treinados em ImageNet (milhões de imagens, classes diversas). Adapte para sua tarefa específica.</p>
+
+		<div class="alert ab">
+			<div class="ai">💡</div>
+			<div>
+				<strong>Por que funciona em domínios diferentes:</strong> Camadas iniciais aprendem características genéricas (bordas, texturas, padrões). Essas são universais em imagens. Camadas profundas aprendem conceitos específicos da tarefa. Você retém as iniciais e treina apenas as finais.
+			</div>
+		</div>
+
+		<h3>3 Estratégias</h3>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Estratégia</th>
+						<th>O que Faz</th>
+						<th>Quando Usar</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>Feature Extractor</strong></td>
+						<td>Congela todos os pesos pré-treinados. Treina apenas a FC final nova.</td>
+						<td>Dados muito limitados, tarefa similar à ImageNet</td>
+					</tr>
+					<tr>
+						<td><strong>Fine-tuning (Parcial)</strong></td>
+						<td>Treina as últimas N camadas (outras congeladas), learning rate baixo.</td>
+						<td>Dados moderados, tarefa um pouco diferente</td>
+					</tr>
+					<tr>
+						<td><strong>Fine-tuning (Total)</strong></td>
+						<td>Treina todos os pesos com learning rate baixíssimo.</td>
+						<td>Muitos dados, tarefa bem diferente de ImageNet</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ==================== SECTION 7: Model Ensembles ==================== -->
+		<div class="section-label">🎯 Model Ensembles</div>
+
+		<p>Treinar múltiplos modelos diferentes e combinar suas predições. Reduce variance, more robust.</p>
+
+		<h3>Método</h3>
+		<ol style="margin-left:1.5rem;margin-bottom:1rem;">
+			<li>Treina M redes (com inicializações diferentes, arquiteturas ligeiramente diferentes, ou subsets de dados)</li>
+			<li>Para um novo exemplo, cada rede faz uma predição</li>
+			<li>Combine: média (regressão) ou votação/probabilidade média (classificação)</li>
+		</ol>
+
+		<div class="alert ag">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Benefit:</strong> Se cada modelo erra em exemplos diferentes, a ensemble "conhece" mais. Tipicamente 1-3% melhoria em acurácia. Trade-off: M× mais cálculo no teste.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 8: Q&A ==================== -->
+		<div class="section-label">❓ Perguntas e Respostas</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Como identificar overfitting nas curvas de loss? O que fazer?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Identificação:</strong> Plote train loss e validation loss em função do epoch. Se ambas diminuem inicialmente, mas val loss depois aumenta enquanto train continua baixo, é overfitting.</p>
+				<p style="margin-top:.75rem;"><strong>Soluções (em ordem de tentativa):</strong></p>
+				<ol style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Early Stopping:</strong> Parar quando val loss não melhora por N epochs.</li>
+					<li><strong>Regularização L2/L1:</strong> Adicione λ·R(W) à loss, comece com λ pequeno.</li>
+					<li><strong>Dropout:</strong> Adicione camadas de dropout (p=0.5 típico).</li>
+					<li><strong>Data Augmentation:</strong> Crie mais variação artificial nos dados.</li>
+					<li><strong>Mais dados:</strong> Se possível, colete ou sintetize mais exemplos de treino.</li>
+					<li><strong>Reduzir arquitetura:</strong> Menos parâmetros, menos capacidade para overfit.</li>
+				</ol>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Como Dropout funciona no treino vs. teste? Por que a diferença?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>No Treino:</strong> A cada forward pass, com probabilidade p (ex: 0.5), cada neurônio é setado para 0. O gradiente não flui através deles. Diferentes subsets de neurônios são ativos em diferentes passes.</p>
+				<p style="margin-top:.75rem;"><strong>No Teste:</strong> Todos os neurônios são ativos, mas multiplicados por (1-p). Isso mantém a escala das ativações consistente com o treino (esperança é a mesma).</p>
+				<p style="margin-top:.75rem;"><strong>Por quê?</strong> Se usássemos todos os neurônios no teste sem escalar, a saída seria muito maior (p×M neurônios no treino vs. M no teste). Multiplicar por (1-p) corrige isso.</p>
+				<p style="margin-top:.75rem;"><strong>Alternativa (Inverted Dropout):</strong> Alguns frameworks multiplicam por 1/(1-p) durante o treino para não precisar ajustar no teste. Efeito é o mesmo.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que é Transfer Learning e por que funciona mesmo quando as tarefas são diferentes?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Transfer Learning:</strong> Usar pesos pré-treinados de uma tarefa grande (ImageNet) como ponto de partida para uma tarefa pequena (sua tarefa específica).</p>
+				<p style="margin-top:.75rem;"><strong>Por que funciona em domínios diferentes:</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Camadas iniciais:</strong> Aprendem bordas, texturas, padrões locais. Essas são universais em qualquer imagem natural.</li>
+					<li><strong>Camadas intermediárias:</strong> Aprendem partes simples (olhos, rodas, etc). Ainda bastante genéricas.</li>
+					<li><strong>Camadas finais:</strong> Aprendem conceitos específicos da tarefa original (categorias ImageNet). Você treina novos pesos para sua tarefa.</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Resultado:</strong> Você reutiliza características poderosas aprendidas em dados gigantes, economizando tempo de treino e melhorando performance com dados limitados.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>L1 vs L2: quando usar cada um? Qual a diferença no comportamento dos pesos?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>L1 (|W|):</strong> Penaliza valor absoluto. Encoraja muitos pesos a zero (sparsidade). Útil se você quer seleção automática de features ou um modelo compacto.</p>
+				<p style="margin-top:.75rem;"><strong>L2 (W²):</strong> Penaliza quadrado. Encoraja pesos distribuídos (nenhum muito grande, mas não necessariamente zero). Melhor para estabilidade em geral.</p>
+				<p style="margin-top:.75rem;"><strong>Geometricamente:</strong> L1 tem "cantos" (promove soluções esparsas), L2 é suave (promove soluções distribuídas).</p>
+				<p style="margin-top:.75rem;"><strong>Quando usar:</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>L2:</strong> Padrão, quase sempre comece com L2. Mais estável e predizível.</li>
+					<li><strong>L1:</strong> Se você quer interpretabilidade e um modelo sparse, ou se sabe que muitas features são irrelevantes.</li>
+					<li><strong>Elastic Net:</strong> Combine L1 + L2 (o melhor dos dois).</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Por que Data Augmentation funciona como regularização?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p>Data Augmentation é uma forma de regularização implícita. Aqui está o porquê:</p>
+				<ol style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Mais Variação:</strong> Cada epoch, o modelo vê versões ligeiramente diferentes do mesmo exemplo. Força-o a aprender características invariantes.</li>
+					<li><strong>Reduz Memorização:</strong> Se o modelo tenta memorizar, verá versões conflitantes. Não consegue."</li>
+					<li><strong>Generalização Natural:</strong> Simula a variabilidade do mundo real. Modelos treinados com augmentation são mais robustos a variações não vistas.</li>
+					<li><strong>Efetivamente Mais Dados:</strong> Uma imagem + 10 rotações ≈ 11 exemplos diferentes. Aumenta tamanho efetivo do dataset.</li>
+				</ol>
+				<p style="margin-top:.75rem;"><strong>Resultado:</strong> Melhor generalização, menos overfitting, sem precisar de mais hardware ou dados reais.</p>
+			</div>
+		</div>
+
+		<!-- ==================== CLOSING BLOCK ==================== -->
+		<div class="section-label">📋 Resumo do Módulo</div>
+
+		<div style="background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;">
+			<h3 style="color:var(--accent);margin-bottom:.85rem;font-size:1rem;">Resumo em 5 Linhas</h3>
+			<ol style="margin-left:1.2rem;line-height:2.1;font-size:.9rem;">
+				<li>Overfitting = modelo memoriza treino (variância alta). Underfitting = modelo simples demais (viés alto). O tradeoff é central em ML.</li>
+				<li>L1 adiciona λΣ|w| (esparsa pesos, feature selection). L2 adiciona λΣw² (penaliza pesos grandes, solução mais suave). L2 é mais comum em DL.</li>
+				<li>Dropout: no treino, mata cada neurônio com probabilidade p. No teste, usa todos, mas multiplica saída por (1−p). NÃO faz dropout no teste.</li>
+				<li>Transfer Learning: pega modelo pré-treinado (ex: ResNet no ImageNet), congela camadas iniciais, re-treina as finais para nova tarefa. Economiza dado e tempo.</li>
+				<li>Data Augmentation cria variações sintéticas dos dados (rotação, flip, crop) para reduzir overfitting sem coletar mais dados reais.</li>
+			</ol>
+		</div>
+
+		<div class="section-label">⚖️ Comparações Rápidas – Regularização</div>
+
+		<div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin:.75rem 0;">
+			<table style="width:100%;border-collapse:collapse;">
+				<thead><tr>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Técnica</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Mecanismo</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Efeito</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Diferencial no Teste</th>
+				</tr></thead>
+				<tbody>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>L1</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Penaliza |w| na loss</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Pesos esparsos (muitos → 0)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Nenhum (pesos já modificados)</td></tr>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>L2</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Penaliza w² na loss</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Pesos pequenos, distribuídos</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Nenhum (pesos já modificados)</td></tr>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>Dropout</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Mata neurônios aleatoriamente</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Ensemble implícito</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Multiplica por (1−p) — CRÍTICO</td></tr>
+					<tr><td style="padding:.65rem .9rem;font-size:.87rem;"><strong>Early Stopping</strong></td><td style="padding:.65rem .9rem;font-size:.87rem;">Para treino quando val_loss piora</td><td style="padding:.65rem .9rem;font-size:.87rem;">Evita memorizar treino</td><td style="padding:.65rem .9rem;font-size:.87rem;">Nenhum</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="section-label">⚠️ Erros Clássicos</div>
+
+		<div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:.75rem 0;">
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Dropout no teste mata neurônios?</strong> NÃO. No teste todos os neurônios estão ativos, mas a saída é multiplicada por (1−p) para compensar a escala.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>L1 e L2 são iguais?</strong> Não. L1 (|w|) cria esparsidade — pesos vão a zero. L2 (w²) cria pesos pequenos mas raramente zero. Mecanismos e efeitos diferentes.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Mais regularização = sempre melhor?</strong> NÃO. Regularização excessiva causa underfitting (viés alto). Deve-se calibrar λ via validação.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Transfer Learning re-treina tudo?</strong> Não necessariamente. Congela as camadas iniciais (features gerais), re-treina só as finais (específicas da tarefa).</div></div>
+		</div>
+
+		<div class="section-label">✅ Checklist do Módulo 4</div>
+
+		<ul style="list-style:none;margin-left:0;">
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei distinguir overfitting de underfitting pelo comportamento nas curvas de treino/validação</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei a fórmula da loss regularizada: L_total = L_data + λ·R(W)</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que Dropout faz no treino (mata neurônios) e no teste (multiplica por 1−p)</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo a diferença entre L1 (esparsidade) e L2 (pesos pequenos)</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que Transfer Learning faz e por que congela as primeiras camadas</li>
+		</ul>
+
+		<!-- ==================== Navigation ==================== -->
+		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+			<div class="nav-pills">
+				<a href="dl_mod3_treinamento.html" class="nav-pill">← M3: Treinamento</a>
+				<a href="dl_mod5_otimizacao.html" class="nav-pill">M5: Otimização →</a>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
+	</footer>
+
+	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+</body>
+</html>

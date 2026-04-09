@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>M2 – Redes Convolucionais | ELE2346</title>
+	<style>
+		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
+		*{box-sizing:border-box;margin:0;padding:0;}
+		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
+		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
+		.back-btn:hover{color:var(--accent2);border-color:var(--accent2);}
+		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
+		.mod-header-block p{color:var(--muted);font-size:.95rem;}
+		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
+		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent2);}
+		h4{font-size:.92rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
+		p{margin-bottom:.7rem;line-height:1.7;}
+		.grid{display:grid;gap:1rem;}
+		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);}
+		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
+		.ai{font-size:1.1rem;flex-shrink:0;}
+		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
+		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
+		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
+		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
+		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
+		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+		table{width:100%;border-collapse:collapse;}
+		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
+		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
+		tr:last-child td{border-bottom:none;}
+		tr:hover td{background:rgba(255,255,255,.02);}
+		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+		.qa-q:hover{background:rgba(255,255,255,.03);}
+		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
+		.qa-item.open .qa-a{display:block;}
+		.qa-item.open .qa-q{color:var(--accent2);}
+		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.qa-item.open .qa-toggle{transform:rotate(180deg);}
+		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
+		.nav-pill:hover{border-color:var(--accent2);}
+		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+	</style>
+</head>
+<body>
+	<div class="top-nav">
+		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
+		<span class="nav-muted">Módulo 2</span>
+	</div>
+
+	<main>
+		<div class="mod-header-block">
+			<div class="mod-badge">Módulo 2</div>
+			<h1>Redes Convolucionais (CNN)</h1>
+			<p>Arquitetura especializada para processamento de imagens com localidade, compartilhamento de pesos e equivariância translacional.</p>
+		</div>
+
+		<!-- ==================== SECTION 1: Why CNNs ==================== -->
+		<div class="section-label">🔲 Arquitetura CNN – O Problema das Redes Totalmente Conectadas</div>
+
+		<div class="alert ab">
+			<div class="ai">💡</div>
+			<div>
+				<strong>O Desafio:</strong> Uma imagem de 224×224 pixels com 3 canais (RGB) tem 150.528 valores. Conectar isso a apenas 1 neurônio já resultaria em 150.528 parâmetros! Uma camada FC completa seria impraticável.
+			</div>
+		</div>
+
+		<h2>3 Ideias-Chave para Resolver o Problema</h2>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h3>🏘️ Localidade</h3>
+				<p>Neurônios não precisam ver a imagem inteira. Um neurônio responsável por detectar um olho só precisa olhar uma pequena região (ex: 3×3 pixels). Isso reduz drasticamente os parâmetros.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h3>🔄 Compartilhamento de Pesos</h3>
+				<p>O detector de olho pode ser reutilizado em diferentes partes da imagem. Um mesmo filtro busca o padrão em toda a imagem, usando os mesmos pesos. Economia enorme de parâmetros!</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h3>↔️ Equivariância Translacional</h3>
+				<p>Se um objeto se move 5 pixels para a direita, a saída se move 5 pixels para a direita também (proporcionalmente). As CNNs capturam padrões independentemente da posição exata na imagem.</p>
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 2: Convolution Operation ==================== -->
+		<div class="section-label">⚙️ A Operação de Convolução</div>
+
+		<p>A convolução é a operação central. Um <strong>filtro</strong> (kernel) desliza sobre a imagem, calculando o produto escalar (dot product) em cada posição. Cada resultado é um valor no <strong>mapa de características</strong> (feature map).</p>
+
+		<div class="formula">
+			output_size = (W - F + 2P) / S + 1
+		</div>
+
+		<p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;">
+			<strong>W:</strong> tamanho da entrada | <strong>F:</strong> tamanho do filtro | <strong>P:</strong> padding | <strong>S:</strong> stride (passo) | <strong>output_size:</strong> tamanho do mapa de características
+		</p>
+
+		<h3>Exemplo Visual</h3>
+		<div class="card" style="border-top:3px solid var(--accent3)">
+			<p><strong>Imagem 5×5, Filtro 3×3, Stride=1, Padding=0:</strong></p>
+			<div class="formula">output_size = (5 - 3 + 0) / 1 + 1 = 3</div>
+			<p>O mapa de características será 3×3. Se aplicarmos 32 filtros diferentes, obteremos um tensor 3×3×32 (32 feature maps).</p>
+		</div>
+
+		<!-- ==================== SECTION 3: CNN Pipeline ==================== -->
+		<div class="section-label">📊 Pipeline Típico de uma CNN</div>
+
+		<p>A estrutura clássica segue este padrão (mostrado de forma simplificada):</p>
+
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;margin:1.5rem 0;text-align:center;">
+			<div style="display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:.9rem;">
+				<div style="background:var(--card);border:1px solid var(--accent2);border-radius:8px;padding:1rem;min-width:80px;">
+					<strong>Imagem</strong>
+				</div>
+				<div style="color:var(--muted);">→</div>
+				<div style="background:var(--card);border:1px solid var(--accent2);border-radius:8px;padding:1rem;min-width:80px;">
+					<strong>CONV</strong>
+				</div>
+				<div style="color:var(--muted);">→</div>
+				<div style="background:var(--card);border:1px solid var(--accent3);border-radius:8px;padding:1rem;min-width:80px;">
+					<strong>ReLU</strong>
+				</div>
+				<div style="color:var(--muted);">→</div>
+				<div style="background:var(--card);border:1px solid var(--warn);border-radius:8px;padding:1rem;min-width:80px;">
+					<strong>POOL</strong>
+				</div>
+				<div style="color:var(--muted);">→</div>
+				<div style="background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:1rem;min-width:80px;">
+					<strong>FC</strong>
+				</div>
+				<div style="color:var(--muted);">→</div>
+				<div style="background:var(--card);border:1px solid var(--red);border-radius:8px;padding:1rem;min-width:80px;">
+					<strong>Saída</strong>
+				</div>
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 4: Parameters ==================== -->
+		<div class="section-label">📈 Parâmetros da Convolução</div>
+
+		<p>Cada um desses parâmetros tem um efeito importante no comportamento da rede:</p>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Parâmetro</th>
+						<th>Significado</th>
+						<th>Aumentar → Efeito</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>K (# Filtros)</strong></td>
+						<td>Quantos detectores diferentes aprendemos</td>
+						<td>Mais padrões detectados, mais parâmetros</td>
+					</tr>
+					<tr>
+						<td><strong>F (Kernel Size)</strong></td>
+						<td>Tamanho da área local que o filtro vê</td>
+						<td>Contexto maior, menos mapas de características, mais parâmetros</td>
+					</tr>
+					<tr>
+						<td><strong>S (Stride)</strong></td>
+						<td>Passo do filtro ao deslizar</td>
+						<td>Mapa de características menor, menos cálculos, menos detalhes</td>
+					</tr>
+					<tr>
+						<td><strong>P (Padding)</strong></td>
+						<td>Preenchimento de zeros nas bordas</td>
+						<td>Mapa mantém tamanho da entrada, usa bordas</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ==================== SECTION 5: Max Pooling ==================== -->
+		<div class="section-label">🎯 Max Pooling</div>
+
+		<h3>O que é?</h3>
+		<p>Após a convolução e ativação, aplicamos pooling em janelas (tipicamente 2×2 com stride 2). Pooling <strong>reduz o tamanho espacial</strong> do mapa, mantendo apenas o valor máximo em cada janela.</p>
+
+		<div class="alert ag">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Benefícios do Max Pooling:</strong>
+				<ul style="margin-top:.5rem;margin-left:1.5rem;">
+					<li>Reduz a dimensionalidade pela metade (para stride 2)</li>
+					<li>Fornece translational invariance: pequenos deslocamentos não alteram o máximo</li>
+					<li>Mantém as ativações mais fortes (padrões mais claros)</li>
+					<li>Reduz parâmetros e cálculos nas camadas posteriores</li>
+				</ul>
+			</div>
+		</div>
+
+		<p><strong>Exemplo:</strong> um mapa 4×4 com max pooling 2×2 se torna 2×2. A informação de localização exata é perdida, mas os padrões importantes permanecem.</p>
+
+		<!-- ==================== SECTION 6: CNN vs FC ==================== -->
+		<div class="section-label">📊 Comparativo: CNN vs Redes Totalmente Conectadas</div>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Aspecto</th>
+						<th>Rede Totalmente Conectada (FC)</th>
+						<th>Rede Convolucional (CNN)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>Parâmetros</strong></td>
+						<td>Muito altos (cada neurônio vê tudo)</td>
+						<td>Muito baixos (localidade + compartilhamento)</td>
+					</tr>
+					<tr>
+						<td><strong>Estrutura Espacial</strong></td>
+						<td>Ignorada (trata pixel como vetor)</td>
+						<td>Preservada (opera em 2D/3D)</td>
+					</tr>
+					<tr>
+						<td><strong>Compartilhamento de Pesos</strong></td>
+						<td>Não</td>
+						<td>Sim (mesmo filtro em toda a imagem)</td>
+					</tr>
+					<tr>
+						<td><strong>Para Imagens</strong></td>
+						<td>Ineficiente, pobre generalização</td>
+						<td>Ideal, excelente generalização</td>
+					</tr>
+					<tr>
+						<td><strong>Translação Invariante?</strong></td>
+						<td>Não (pixel #1 é especial)</td>
+						<td>Sim (padrão encontrado em qualquer lugar)</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ==================== SECTION 7: Q&A ==================== -->
+		<div class="section-label">❓ Perguntas e Respostas Conceituais</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Por que CNNs são superiores a redes FC para imagens?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p>CNNs exploram três propriedades inerentes a imagens:</p>
+				<ol style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Localidade:</strong> Neurônios só precisam de uma pequena janela local, não da imagem inteira.</li>
+					<li><strong>Compartilhamento de pesos:</strong> Um padrão (como bordas ou texturas) pode aparecer em qualquer lugar, então reutilizamos o mesmo filtro.</li>
+					<li><strong>Estrutura espacial:</strong> A posição relativa dos pixels importa; redes FC destroem isso ao achatar a imagem.</li>
+				</ol>
+				<p style="margin-top:.75rem;">Resultado: muito menos parâmetros, melhor generalização e maior eficiência computacional.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que faz Max Pooling e por que é útil?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p>Max Pooling:</p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Reduz tamanho:</strong> Agrega informação em janelas (tipicamente 2×2 → máximo).</li>
+					<li><strong>Fornece invariância:</strong> Se um padrão se move levemente, o máximo permanece similar.</li>
+					<li><strong>Remove ruído:</strong> Mantém apenas as ativações mais fortes, descartando "fracos positivos".</li>
+					<li><strong>Eficiência:</strong> Reduz dimensionalidade pela metade, diminuindo cálculos posteriores.</li>
+				</ul>
+				<p style="margin-top:.75rem;">A troca é a perda de localização exata do padrão, mas isso é aceitável porque temos muitas camadas para reconstruir detalhes.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que é compartilhamento de pesos e por que é vantajoso?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Compartilhamento de pesos</strong> significa que o mesmo filtro (mesmos pesos) é aplicado em toda a imagem, em diferentes posições.</p>
+				<p style="margin-top:.75rem;"><strong>Vantagens:</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Reusabilidade:</strong> Um detector de bordas funciona em qualquer lugar da imagem.</li>
+					<li><strong>Redução de parâmetros:</strong> Em vez de K×W×H parâmetros únicos, temos apenas K×F×F (onde F é pequeno).</li>
+					<li><strong>Transferência:</strong> A CNN aprende características genéricas que funcionam para diferentes variações posicionais.</li>
+					<li><strong>Eficiência:</strong> Menos parâmetros = menos armazenamento, menos cálculos, treinamento mais rápido.</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que é um feature map (mapa de características)?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p>Um <strong>feature map</strong> é a saída da aplicação de um filtro à entrada (imagem ou camada anterior).</p>
+				<p style="margin-top:.75rem;"><strong>Interpretação:</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Cada posição (i, j) no mapa representa como aquela localização na entrada "ativa" esse filtro específico.</li>
+					<li>Valores altos = o padrão que esse filtro detecta é forte naquele local.</li>
+					<li>Valores baixos = o padrão é fraco naquele local.</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Estrutura:</strong> Se temos K filtros, a saída de uma camada CONV é um tensor H×W×K (altura, largura, K mapas), onde cada "fatia" ao longo da profundidade é um feature map.</p>
+				<p style="margin-top:.75rem;"><strong>Exemplo:</strong> primeiros filtros na Camada 1 podem detectar bordas (horizontais, verticais, diagonais). Os mapas mostram onde essas bordas aparecem.</p>
+			</div>
+		</div>
+
+		<!-- ==================== CLOSING BLOCK ==================== -->
+		<div class="section-label">📋 Resumo do Módulo</div>
+
+		<div style="background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;">
+			<h3 style="color:var(--accent);margin-bottom:.85rem;font-size:1rem;">Resumo em 5 Linhas</h3>
+			<ol style="margin-left:1.2rem;line-height:2.1;font-size:.9rem;">
+				<li>CNN resolve o problema de escala de redes FC aplicando filtros convolucionais locais compartilhados: output = Σ(filtro × região local) + bias.</li>
+				<li>Parâmetros de convolução: tamanho do filtro (k×k), stride (s) e padding (p) determinam o tamanho do output: (W−k+2p)/s + 1.</li>
+				<li>Max Pooling reduz a dimensionalidade espacial, tornando a rede invariante a pequenas translações. Operação sem parâmetros aprendíveis.</li>
+				<li>Compartilhamento de pesos: o mesmo filtro k×k é aplicado em toda a imagem, reduzindo parâmetros de O(n²) para O(k²×C_in×C_out).</li>
+				<li>Pipeline típico: [CONV → ReLU → POOL] × N → Flatten → FC → Softmax. Features hierárquicas emergem: bordas → texturas → objetos.</li>
+			</ol>
+		</div>
+
+		<div class="section-label">⚖️ Comparações Rápidas</div>
+
+		<div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin:.75rem 0;">
+			<table style="width:100%;border-collapse:collapse;">
+				<thead><tr>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Aspecto</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">FC (Fully Connected)</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">CNN (Convolucional)</th>
+				</tr></thead>
+				<tbody>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>Pesos por camada</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">n_in × n_out (enorme)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">k×k×C_in×C_out (pequeno)</td></tr>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>Preserva estrutura espacial?</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Não (achata)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Sim (mantém H×W)</td></tr>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>Compartilhamento de pesos</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Não</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Sim (mesmo filtro na imagem toda)</td></tr>
+					<tr><td style="padding:.65rem .9rem;font-size:.87rem;"><strong>Indicado para imagens?</strong></td><td style="padding:.65rem .9rem;font-size:.87rem;">Ruim</td><td style="padding:.65rem .9rem;font-size:.87rem;">Excelente</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="section-label">⚠️ Erros Clássicos</div>
+
+		<div class="grid g2">
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Confundir stride com padding:</strong> Stride = deslocamento do filtro (quanto pular). Padding = bordas de zeros para controlar tamanho da saída.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Max pooling tem parâmetros?</strong> NÃO. É operação fixa (seleciona máximo), sem pesos aprendíveis. Average pooling também não.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Número de parâmetros de uma CONV:</strong> É k×k×C_in×C_out + C_out (bias). Não é proporcional ao tamanho H×W da imagem.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Feature map = imagem filtrada:</strong> Feature map é o output de um filtro aplicado em toda a imagem. Cada filtro produz um feature map diferente.</div></div>
+		</div>
+
+		<div class="section-label">✅ Checklist do Módulo 2</div>
+
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei calcular o tamanho do output de uma convolução: (W−k+2p)/s + 1</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Fórmula:</strong> <code>output = floor((W − k + 2p) / s) + 1</code></p><p style="margin-top:.5rem;"><strong>Exemplo:</strong> Input 28×28, filtro 5×5, padding=0, stride=1 → (28−5+0)/1+1 = 24×24.</p><p style="margin-top:.5rem;"><strong>Exemplo com padding:</strong> Input 32×32, filtro 3×3, padding=1, stride=1 → (32−3+2)/1+1 = 32×32. O padding "same" preserva dimensões!</p><p style="margin-top:.5rem;">Com stride=2: (32−3+2)/2+1 = 16+1 = 17 (arredondado para 16 com floor).</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Entendo por que CNN usa menos parâmetros que FC para imagens</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>FC em 224×224×3:</strong> Primeira camada escondida de 1000 neurônios precisaria de 224×224×3×1000 = <strong>150 milhões</strong> de parâmetros.</p><p style="margin-top:.5rem;"><strong>CONV 3×3×3 → 64 filtros:</strong> 3×3×3×64 + 64 (bias) = <strong>1.792</strong> parâmetros. Diferença de 85.000×!</p><p style="margin-top:.5rem;">O segredo: compartilhamento de pesos. O mesmo filtro 3×3 é aplicado em TODA a imagem. Um filtro "detecta bordas horizontais" funciona em qualquer região da imagem.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei o que são stride, padding, filtros e feature maps</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Filtro:</strong> Matriz de pesos k×k aprendida. Cada filtro detecta um padrão (borda, textura, etc.).</p><p style="margin-top:.5rem;"><strong>Feature map:</strong> O output de aplicar um filtro na imagem inteira. Se temos 64 filtros → 64 feature maps de saída.</p><p style="margin-top:.5rem;"><strong>Stride (s):</strong> Passo do filtro ao deslizar. s=1 = cada pixel. s=2 = pula 1 pixel → output ÷2.</p><p style="margin-top:.5rem;"><strong>Padding (p):</strong> Adiciona zeros ao redor da imagem. p=0 → output encolhe. p=1 com k=3 → mesmo tamanho ("same" padding).</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Entendo o papel do max pooling e por que ele não tem parâmetros</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>O que faz:</strong> Divide o feature map em regiões (ex: 2×2) e seleciona o valor máximo de cada região. Reduz H×W pela metade (com pool 2×2, stride 2).</p><p style="margin-top:.5rem;"><strong>Por que não tem parâmetros:</strong> É uma operação determinística — "pega o máximo". Não há pesos para aprender, só uma regra fixa. (Average pooling também não tem parâmetros.)</p><p style="margin-top:.5rem;"><strong>Por que é útil:</strong> (1) Invariância a translações pequenas — um padrão detectado em posição ligeiramente diferente ainda ativa. (2) Reduz custo computacional das camadas seguintes.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei descrever o pipeline: [CONV → ReLU → POOL] × N → FC → Softmax</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>CONV:</strong> Extrai features (bordas, texturas). Parâmetros: filtros k×k×C_in×C_out.</p><p><strong>ReLU:</strong> Não-linearidade. Zero para ativações negativas, identidade para positivas. Sem parâmetros.</p><p><strong>POOL:</strong> Reduz dimensionalidade espacial. Invariância, eficiência. Sem parâmetros.</p><p><strong>[×N]:</strong> Repete bloco para aprender features hierárquicas (baixo→alto nível).</p><p><strong>FC:</strong> Achata o tensor 3D em vetor, aprende combinações globais.</p><p><strong>Softmax:</strong> Converte logits em probabilidades (soma = 1). Argmax = classe predita.</p></div>
+</div>
+
+		<!-- ==================== Navigation ==================== -->
+		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+			<div class="nav-pills">
+				<a href="dl_mod1_intro.html" class="nav-pill">← M1: Fundamentos</a>
+				<a href="dl_mod3_treinamento.html" class="nav-pill">M3: Treinamento →</a>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
+	</footer>
+
+	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+</body>
+</html>

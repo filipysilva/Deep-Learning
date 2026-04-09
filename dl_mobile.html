@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Guia de estudos mobile para ELE2346 - Deep Learning P1 da PUC-Rio">
+  <title>ELE2346 · Deep Learning P1</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #263347;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --accent3: #34d399;
+      --warn: #fb923c;
+      --red: #f87171;
+      --yellow: #fbbf24;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--card) 100%);
+      border-bottom: 2px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .header-progress {
+      background: var(--card);
+      color: var(--accent3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--accent3);
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Search bar */
+    .search-container {
+      margin-top: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 100%;
+      padding: 0 16px;
+      margin: 0 auto;
+    }
+
+    /* Section headers */
+    .section-header {
+      margin-top: 28px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .section-header-icon {
+      font-size: 20px;
+    }
+
+    /* Progress section */
+    .progress-container {
+      margin-top: 20px;
+      margin-bottom: 24px;
+    }
+
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--card);
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .progress-item:active {
+      transform: scale(0.98);
+    }
+
+    .progress-item.checked {
+      border-left-color: var(--accent3);
+      background: rgba(52, 211, 153, 0.05);
+    }
+
+    .progress-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .progress-item.checked .progress-checkbox {
+      background: var(--accent3);
+      border-color: var(--accent3);
+      color: var(--bg);
+    }
+
+    .progress-label {
+      font-size: 14px;
+      flex: 1;
+    }
+
+    /* Module cards */
+    .modules-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .module-card {
+      background: var(--card);
+      border-radius: 8px;
+      border-left: 6px solid var(--accent);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .module-card:active {
+      transform: translateY(-2px);
+    }
+
+    .module-card.mod0 { border-left-color: var(--yellow); }
+    .module-card.mod1, .module-card.mod2 { border-left-color: var(--accent); }
+    .module-card.mod3, .module-card.mod4 { border-left-color: var(--red); }
+    .module-card.mod5, .module-card.mod6, .module-card.mod7 { border-left-color: var(--accent2); }
+    .module-card.mod8 { border-left-color: var(--yellow); }
+    .module-card.mod9 { border-left-color: var(--accent); }
+
+    .module-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .module-badge {
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      min-width: 45px;
+      text-align: center;
+    }
+
+    .module-card.mod0 .module-badge { background: rgba(251, 191, 36, 0.15); color: var(--yellow); }
+    .module-card.mod1 .module-badge,
+    .module-card.mod2 .module-badge { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .module-card.mod3 .module-badge,
+    .module-card.mod4 .module-badge { background: rgba(248, 113, 113, 0.15); color: var(--red); }
+    .module-card.mod5 .module-badge,
+    .module-card.mod6 .module-badge,
+    .module-card.mod7 .module-badge { background: rgba(129, 140, 248, 0.15); color: var(--accent2); }
+    .module-card.mod8 .module-badge { background: rgba(251, 191, 36, 0.15); color: var(--yellow); }
+    .module-card.mod9 .module-badge { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+
+    .module-title {
+      font-size: 16px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .module-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .module-topics {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .module-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .module-priority {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .priority-alta {
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--yellow);
+    }
+
+    .priority-critico {
+      background: rgba(248, 113, 113, 0.2);
+      color: var(--red);
+    }
+
+    .priority-media {
+      background: rgba(129, 140, 248, 0.2);
+      color: var(--accent2);
+    }
+
+    .module-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .module-link {
+      font-size: 11px;
+      padding: 6px 10px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: all 0.3s ease;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .module-link:active {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* Mental maps section */
+    .maps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .map-card {
+      background: var(--card);
+      border-radius: 8px;
+      border-left: 6px solid var(--accent2);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      min-height: 60px;
+    }
+
+    .map-card:active {
+      transform: translateY(-2px);
+    }
+
+    .map-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .map-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .map-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .map-icon {
+      font-size: 24px;
+      margin-left: 12px;
+    }
+
+    /* Review checklist */
+    .checklist-container {
+      background: var(--card);
+      border-radius: 8px;
+      border-left: 6px solid var(--accent3);
+      padding: 16px;
+      margin-bottom: 32px;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .checklist-item:active {
+      transform: scale(0.98);
+    }
+
+    .checklist-item.checked {
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .checklist-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--accent3);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      transition: all 0.3s ease;
+    }
+
+    .checklist-item.checked .checklist-checkbox {
+      background: var(--accent3);
+      color: var(--bg);
+    }
+
+    .checklist-label {
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .checklist-item.checked .checklist-label {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .footer-text {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .footer-emoji {
+      font-size: 28px;
+      display: inline-block;
+      margin-left: 8px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Safe area for notch/rounded corners */
+    @supports (padding: max(0px)) {
+      .header {
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .container {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .footer {
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+    }
+
+    /* Loading state */
+    @keyframes shimmer {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    .loading {
+      animation: shimmer 1.5s infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1 class="header-title">📚 ELE2346 · Deep Learning P1</h1>
+        <p class="header-subtitle">PUC-Rio | Guia de estudos mobile</p>
+      </div>
+      <div class="header-progress" id="progressBadge">0/10</div>
+    </div>
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="🔍 Buscar módulo..." readonly>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Progress section -->
+    <section class="progress-container">
+      <h2 class="section-header">
+        <span class="section-header-icon">✅</span>
+        <span>Seus módulos</span>
+      </h2>
+      <div class="progress-list" id="progressList"></div>
+    </section>
+
+    <!-- Modules section -->
+    <section>
+      <h2 class="section-header">
+        <span class="section-header-icon">📖</span>
+        <span>Módulos</span>
+      </h2>
+      <div class="modules-container" id="modulesContainer"></div>
+    </section>
+
+    <!-- Mental maps section -->
+    <section>
+      <h2 class="section-header">
+        <span class="section-header-icon">🧠</span>
+        <span>Mapas Mentais</span>
+      </h2>
+      <div class="maps-container">
+        <a href="dl_mapa1_redes.html" class="map-card">
+          <div class="map-content">
+            <div class="map-title">Redes Neurais</div>
+            <div class="map-subtitle">Conceitos fundamentais e arquiteturas</div>
+          </div>
+          <div class="map-icon">🕸️</div>
+        </a>
+        <a href="dl_mapa2_treinamento.html" class="map-card">
+          <div class="map-content">
+            <div class="map-title">Treinamento & Otimização</div>
+            <div class="map-subtitle">Métodos, algoritmos e convergência</div>
+          </div>
+          <div class="map-icon">⚡</div>
+        </a>
+        <a href="dl_mapa3_seq_deteccao.html" class="map-card">
+          <div class="map-content">
+            <div class="map-title">Sequências & Detecção</div>
+            <div class="map-subtitle">RNN, LSTM e object detection</div>
+          </div>
+          <div class="map-icon">🎯</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick review checklist -->
+    <section>
+      <div class="checklist-container">
+        <h2 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">⚡ Checklist de Revisão Rápida</h2>
+        <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">Marque os conceitos que você já domina</p>
+        <div class="checklist-items" id="checklistItems"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-text">Boa sorte na P1! <span class="footer-emoji">🚀</span></div>
+    <div class="footer-note">Estude com foco, revise regularmente e pratique muito!</div>
+  </footer>
+
+  <script>
+    // Data structure for modules
+    const modules = [
+      {
+        id: 0,
+        title: 'Pré-requisitos & Fundamentos',
+        badge: 'M0',
+        topics: 'Álgebra linear, Cálculo, Probabilidade, Python',
+        priority: 'media',
+        color: 'mod0',
+        links: [
+          { text: 'Pré-req', href: 'dl_prereq.html' }
+        ]
+      },
+      {
+        id: 1,
+        title: 'Introdução ao Deep Learning',
+        badge: 'M1',
+        topics: 'História, Neurônio artificial, Perceptron, Backprop',
+        priority: 'media',
+        color: 'mod1',
+        links: [
+          { text: 'Intro', href: 'dl_mod1_intro.html' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Redes Convolucionais (CNNs)',
+        badge: 'M2',
+        topics: 'Filtros, Pooling, Arquiteturas, ImageNet',
+        priority: 'alta',
+        color: 'mod2',
+        links: [
+          { text: 'CNN', href: 'dl_mod2_cnn.html' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Treinamento de Redes',
+        badge: 'M3',
+        topics: 'Loss functions, Otimizadores, Regularização, Batch Norm',
+        priority: 'critico',
+        color: 'mod3',
+        links: [
+          { text: 'Treinar', href: 'dl_mod3_treinamento.html' }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Generalização & Overfitting',
+        badge: 'M4',
+        topics: 'Dropout, Data augmentation, Early stopping, Validação',
+        priority: 'critico',
+        color: 'mod4',
+        links: [
+          { text: 'General.', href: 'dl_mod4_generalizacao.html' }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Otimização Avançada',
+        badge: 'M5',
+        topics: 'Adam, RMSprop, Momentum, Learning rate scheduling',
+        priority: 'media',
+        color: 'mod5',
+        links: [
+          { text: 'Otimiz.', href: 'dl_mod5_otimizacao.html' }
+        ]
+      },
+      {
+        id: 6,
+        title: 'Arquiteturas Modernas',
+        badge: 'M6',
+        topics: 'ResNet, VGG, Inception, DenseNet, EfficientNet',
+        priority: 'alta',
+        color: 'mod6',
+        links: [
+          { text: 'Arquit.', href: 'dl_mod6_arquiteturas.html' }
+        ]
+      },
+      {
+        id: 7,
+        title: 'Segmentação Semântica',
+        badge: 'M7',
+        topics: 'FCN, U-Net, DeepLab, Pixel-level classification',
+        priority: 'media',
+        color: 'mod7',
+        links: [
+          { text: 'Segm.', href: 'dl_mod7_segmentacao.html' }
+        ]
+      },
+      {
+        id: 8,
+        title: 'Redes Recorrentes (RNNs)',
+        badge: 'M8',
+        topics: 'LSTM, GRU, Sequence modeling, Attention',
+        priority: 'critico',
+        color: 'mod8',
+        links: [
+          { text: 'RNN', href: 'dl_mod8_rnn.html' }
+        ]
+      },
+      {
+        id: 9,
+        title: 'Detecção de Objetos',
+        badge: 'M9',
+        topics: 'YOLO, R-CNN, SSD, Bounding boxes, NMS',
+        priority: 'alta',
+        color: 'mod9',
+        links: [
+          { text: 'Detect.', href: 'dl_mod9_deteccao.html' }
+        ]
+      }
+    ];
+
+    const concepts = [
+      'Gradient descent e backpropagation',
+      'Convolução e filtros 2D',
+      'Pooling e stride',
+      'Ativações (ReLU, Sigmoid, Tanh)',
+      'Batch normalization',
+      'Dropout e regularização L1/L2',
+      'Cross-entropy loss',
+      'Vanishing gradient problem',
+      'LSTM cells e gates',
+      'Attention mechanism',
+      'Object detection (YOLO, R-CNN)',
+      'Semantic segmentation',
+      'Transfer learning',
+      'Data augmentation',
+      'Overfitting vs Underfitting'
+    ];
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+      renderProgressList();
+      renderModules();
+      renderChecklist();
+      loadState();
+      updateProgress();
+    });
+
+    // Render progress list
+    function renderProgressList() {
+      const progressList = document.getElementById('progressList');
+      progressList.innerHTML = modules.map((mod, idx) => `
+        <div class="progress-item" data-module="${idx}" onclick="toggleProgressItem(${idx})">
+          <div class="progress-checkbox">✓</div>
+          <span class="progress-label">${mod.badge} · ${mod.title}</span>
+        </div>
+      `).join('');
+    }
+
+    // Render modules
+    function renderModules() {
+      const container = document.getElementById('modulesContainer');
+      container.innerHTML = modules.map((mod, idx) => `
+        <div class="module-card ${mod.color}" data-module="${idx}">
+          <div class="module-header">
+            <span class="module-badge">${mod.badge}</span>
+            <h3 class="module-title">${mod.title}</h3>
+            <span class="module-arrow">→</span>
+          </div>
+          <p class="module-topics">${mod.topics}</p>
+          <div class="module-footer">
+            <span class="module-priority priority-${mod.priority}">${mod.priority}</span>
+            <div class="module-links">
+              ${mod.links.map(link => `
+                <a href="${link.href}" class="module-link">${link.text}</a>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Add click handlers to open first link
+      document.querySelectorAll('.module-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+          if (e.target.classList.contains('module-link')) return;
+          const link = this.querySelector('.module-link');
+          if (link) window.location.href = link.href;
+        });
+      });
+    }
+
+    // Render checklist
+    function renderChecklist() {
+      const container = document.getElementById('checklistItems');
+      container.innerHTML = concepts.map((concept, idx) => `
+        <div class="checklist-item" data-concept="${idx}" onclick="toggleChecklist(${idx})">
+          <div class="checklist-checkbox">✓</div>
+          <span class="checklist-label">${concept}</span>
+        </div>
+      `).join('');
+    }
+
+    // Toggle progress item
+    function toggleProgressItem(idx) {
+      const item = document.querySelector(`[data-module="${idx}"]`);
+      item.classList.toggle('checked');
+      saveState();
+      updateProgress();
+    }
+
+    // Toggle checklist item
+    function toggleChecklist(idx) {
+      const item = document.querySelector(`[data-concept="${idx}"]`);
+      item.classList.toggle('checked');
+      saveState();
+    }
+
+    // Update progress badge
+    function updateProgress() {
+      const checked = document.querySelectorAll('.progress-item.checked').length;
+      const total = modules.length;
+      document.getElementById('progressBadge').textContent = `${checked}/${total}`;
+    }
+
+    // LocalStorage persistence
+    function saveState() {
+      const progressState = Array.from(document.querySelectorAll('.progress-item')).map(
+        (item, idx) => item.classList.contains('checked')
+      );
+      const checklistState = Array.from(document.querySelectorAll('.checklist-item')).map(
+        (item, idx) => item.classList.contains('checked')
+      );
+
+      localStorage.setItem('dl_progress', JSON.stringify(progressState));
+      localStorage.setItem('dl_checklist', JSON.stringify(checklistState));
+    }
+
+    function loadState() {
+      const progressState = JSON.parse(localStorage.getItem('dl_progress') || '[]');
+      const checklistState = JSON.parse(localStorage.getItem('dl_checklist') || '[]');
+
+      progressState.forEach((checked, idx) => {
+        if (checked) {
+          const item = document.querySelector(`[data-module="${idx}"]`);
+          if (item) item.classList.add('checked');
+        }
+      });
+
+      checklistState.forEach((checked, idx) => {
+        if (checked) {
+          const item = document.querySelector(`[data-concept="${idx}"]`);
+          if (item) item.classList.add('checked');
+        }
+      });
+
+      updateProgress();
+    }
+
+    // Service Worker registration (optional, for offline support)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

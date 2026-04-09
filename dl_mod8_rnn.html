@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>M8 – Redes Recorrentes (RNN) | ELE2346</title>
+	<style>
+		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
+		*{box-sizing:border-box;margin:0;padding:0;}
+		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
+		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
+		.back-btn:hover{color:var(--yellow);border-color:var(--yellow);}
+		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
+		.mod-header-block p{color:var(--muted);font-size:.95rem;}
+		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
+		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--yellow);}
+		h4{font-size:.92rem;font-weight:600;color:var(--yellow);margin:1rem 0 .4rem;}
+		p{margin-bottom:.7rem;line-height:1.7;}
+		.grid{display:grid;gap:1rem;}
+		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);}
+		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
+		.ai{font-size:1.1rem;flex-shrink:0;}
+		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
+		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
+		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
+		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
+		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
+		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+		table{width:100%;border-collapse:collapse;}
+		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
+		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
+		tr:last-child td{border-bottom:none;}
+		tr:hover td{background:rgba(255,255,255,.02);}
+		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+		.qa-q:hover{background:rgba(255,255,255,.03);}
+		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
+		.qa-item.open .qa-a{display:block;}
+		.qa-item.open .qa-q{color:var(--yellow);}
+		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.qa-item.open .qa-toggle{transform:rotate(180deg);}
+		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
+		.nav-pill:hover{border-color:var(--yellow);}
+		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+	</style>
+</head>
+<body>
+	<div class="top-nav">
+		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
+		<span class="nav-muted">Módulo 8</span>
+	</div>
+
+	<main>
+		<div class="mod-header-block">
+			<div class="mod-badge">Módulo 8</div>
+			<h1>Redes Recorrentes (RNN)</h1>
+			<p>Processamento de sequências: manutenção de estado oculto para capturar contexto temporal e dependências de longo prazo.</p>
+		</div>
+
+		<!-- ==================== SECTION 1: Why Sequences are Different ==================== -->
+		<div class="section-label">🔄 Por que Sequências São Diferentes</div>
+
+		<p>CNNs e redes FC são <strong>stateless</strong>: cada entrada é processada independentemente, sem "memória" do que veio antes.</p>
+
+		<div class="alert ar">
+			<div class="ai">❌</div>
+			<div>
+				<strong>Problema:</strong> "The bank by the river overflowed" vs "He went to the bank to deposit money". Palavra "bank" tem significados diferentes dependendo do contexto (sequência anterior).
+			</div>
+		</div>
+
+		<h3>Exemplos de Tarefas com Sequências</h3>
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h4>🗣️ Reconhecimento de Fala</h4>
+				<p>Audio = sequência de samples. Palavra "hello" muda se pronunciado devagar vs rápido. Contexto importa.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h4>📝 Processamento de Texto</h4>
+				<p>Frase = sequência de palavras. Significado depende da ordem. "dog bit man" ≠ "man bit dog".</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h4>🎬 Classificação de Vídeo</h4>
+				<p>Video = sequência de frames. Ação é definida pela dinâmica temporal, não um frame isolado.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h4>📈 Série Temporal</h4>
+				<p>Preço de ação, temperatura, etc. Futuro depende do passado recente.</p>
+			</div>
+		</div>
+
+		<div class="alert ab">
+			<div class="ai">💡</div>
+			<div>
+				<strong>Solução:</strong> RNNs mantêm estado oculto (hidden state) que é atualizado a cada passo. Este estado "memoriza" informação do passado e a usa para processar o presente.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 2: RNN Architecture ==================== -->
+		<div class="section-label">🧠 Arquitetura RNN</div>
+
+		<h3>Fórmula do Hidden State</h3>
+
+		<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+			<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — Hidden State Recorrente</div>
+			<div style="font-family:'Courier New',monospace;font-size:1rem;color:var(--accent3);text-align:center;padding:.5rem 0;">h<sub>t</sub> = tanh(W<sub>h</sub> · h<sub>t-1</sub> + W<sub>x</sub> · x<sub>t</sub> + b)</div>
+			<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">h<sub>t</sub></code> = estado oculto</span>
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">h<sub>t-1</sub></code> = estado anterior</span>
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">x<sub>t</sub></code> = entrada atual</span>
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">W<sub>h</sub>, W<sub>x</sub></code> = pesos</span>
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">tanh</code> = ativação</span>
+			</div>
+		</div>
+
+		<h3>Interpretação</h3>
+		<p>O estado novo combina:</p>
+		<ul style="margin-left:1.5rem;margin-bottom:1rem;">
+			<li><strong>Memória do passado:</strong> W_h · h_{t-1} (informação de estados anteriores)</li>
+			<li><strong>Entrada atual:</strong> W_x · x_t (novo input)</li>
+		</ul>
+
+		<h3>Visualização: Compact vs Unrolled</h3>
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
+			<svg viewBox="0 0 900 350" width="100%" style="min-height:350px;">
+				<defs>
+					<style>
+						.node-circle { fill: rgba(30,41,59,.95); stroke-width: 2; }
+						.node-input { stroke: rgba(56,189,248,.7); }
+						.node-hidden { stroke: rgba(129,140,248,.7); }
+						.node-output { stroke: rgba(52,211,153,.7); }
+						.edge-forward { stroke: rgba(56,189,248,.6); stroke-width: 1.8; }
+						.edge-recurrent { stroke: rgba(248,113,113,.6); stroke-width: 1.8; }
+						.label-text { font-size: 10px; font-family: monospace; fill: rgba(226,232,240,.9); }
+						.title-text { font-size: 13px; font-weight: 600; fill: rgba(226,232,240,.9); }
+					</style>
+					<marker id="arrowFwd" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,6 L9,3 z" fill="rgba(56,189,248,.6)"></path>
+					</marker>
+					<marker id="arrowRec" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,6 L9,3 z" fill="rgba(248,113,113,.6)"></path>
+					</marker>
+				</defs>
+
+				<!-- COMPACT FORM (Left side) -->
+				<g>
+					<text x="150" y="30" class="title-text">Forma Compacta (Recorrente)</text>
+
+					<!-- RNN Block -->
+					<rect x="80" y="80" width="140" height="100" fill="rgba(30,41,59,.7)" stroke="rgba(129,140,248,.7)" stroke-width="2" rx="8"></rect>
+					<text x="150" y="115" class="label-text" style="font-weight:600;text-anchor:middle;">RNN</text>
+					<text x="150" y="135" class="label-text" style="text-anchor:middle;font-size:9px;">f(h, x)</text>
+
+					<!-- Input -->
+					<circle cx="40" cy="130" r="18" class="node-circle node-input"></circle>
+					<text x="40" y="135" class="label-text" style="text-anchor:middle;">x_t</text>
+
+					<!-- Output -->
+					<circle cx="280" cy="130" r="18" class="node-circle node-output"></circle>
+					<text x="280" y="135" class="label-text" style="text-anchor:middle;">h_t</text>
+
+					<!-- Input arrow -->
+					<path d="M58,130 L80,130" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+
+					<!-- Output arrow -->
+					<path d="M220,130 L262,130" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+
+					<!-- Self-loop (recurrent) -->
+					<path d="M90,80 Q150,40 210,80" class="edge-recurrent" marker-end="url(#arrowRec)" fill="none" stroke-dasharray="3,3"></path>
+					<text x="150" y="50" class="label-text" style="text-anchor:middle;fill:rgba(248,113,113,.7);">h_{t-1}</text>
+				</g>
+
+				<!-- Separator -->
+				<line x1="330" y1="20" x2="330" y2="300" stroke="rgba(148,163,184,.2)" stroke-width="1" stroke-dasharray="4,4"></line>
+
+				<!-- UNROLLED FORM (Right side) -->
+				<g>
+					<text x="600" y="30" class="title-text">Forma Desdobrada (Unrolled Through Time)</text>
+
+					<!-- Timestep 1 -->
+					<g>
+						<!-- Input -->
+						<circle cx="420" cy="80" r="15" class="node-circle node-input"></circle>
+						<text x="420" y="85" class="label-text" style="text-anchor:middle;font-size:9px;">x₁</text>
+
+						<!-- RNN Cell -->
+						<rect x="420" y="130" width="50" height="50" fill="rgba(30,41,59,.8)" stroke="rgba(129,140,248,.7)" stroke-width="1.5" rx="5"></rect>
+						<text x="445" y="160" class="label-text" style="text-anchor:middle;font-size:8px;">f</text>
+
+						<!-- Hidden -->
+						<circle cx="445" cy="220" r="15" class="node-circle node-hidden"></circle>
+						<text x="445" y="225" class="label-text" style="text-anchor:middle;font-size:9px;">h₁</text>
+
+						<!-- Output -->
+						<circle cx="445" cy="280" r="15" class="node-circle node-output"></circle>
+						<text x="445" y="285" class="label-text" style="text-anchor:middle;font-size:9px;">y₁</text>
+
+						<!-- Connections -->
+						<path d="M420,95 L435,130" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+						<path d="M445,180 L445,205" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+						<path d="M445,235 L445,265" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+					</g>
+
+					<!-- Timestep 2 -->
+					<g>
+						<!-- Input -->
+						<circle cx="530" cy="80" r="15" class="node-circle node-input"></circle>
+						<text x="530" y="85" class="label-text" style="text-anchor:middle;font-size:9px;">x₂</text>
+
+						<!-- RNN Cell -->
+						<rect x="530" y="130" width="50" height="50" fill="rgba(30,41,59,.8)" stroke="rgba(129,140,248,.7)" stroke-width="1.5" rx="5"></rect>
+						<text x="555" y="160" class="label-text" style="text-anchor:middle;font-size:8px;">f</text>
+
+						<!-- Hidden -->
+						<circle cx="555" cy="220" r="15" class="node-circle node-hidden"></circle>
+						<text x="555" y="225" class="label-text" style="text-anchor:middle;font-size:9px;">h₂</text>
+
+						<!-- Output -->
+						<circle cx="555" cy="280" r="15" class="node-circle node-output"></circle>
+						<text x="555" y="285" class="label-text" style="text-anchor:middle;font-size:9px;">y₂</text>
+
+						<!-- Connections -->
+						<path d="M530,95 L545,130" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+						<path d="M555,180 L555,205" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+						<path d="M555,235 L555,265" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+
+						<!-- Recurrent connection from h1 to f2 -->
+						<path d="M460,220 Q495,175 530,155" class="edge-recurrent" marker-end="url(#arrowRec)"></path>
+					</g>
+
+					<!-- Timestep 3 -->
+					<g>
+						<!-- Input -->
+						<circle cx="640" cy="80" r="15" class="node-circle node-input"></circle>
+						<text x="640" y="85" class="label-text" style="text-anchor:middle;font-size:9px;">x₃</text>
+
+						<!-- RNN Cell -->
+						<rect x="640" y="130" width="50" height="50" fill="rgba(30,41,59,.8)" stroke="rgba(129,140,248,.7)" stroke-width="1.5" rx="5"></rect>
+						<text x="665" y="160" class="label-text" style="text-anchor:middle;font-size:8px;">f</text>
+
+						<!-- Hidden -->
+						<circle cx="665" cy="220" r="15" class="node-circle node-hidden"></circle>
+						<text x="665" y="225" class="label-text" style="text-anchor:middle;font-size:9px;">h₃</text>
+
+						<!-- Output -->
+						<circle cx="665" cy="280" r="15" class="node-circle node-output"></circle>
+						<text x="665" y="285" class="label-text" style="text-anchor:middle;font-size:9px;">y₃</text>
+
+						<!-- Connections -->
+						<path d="M640,95 L655,130" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+						<path d="M665,180 L665,205" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+						<path d="M665,235 L665,265" class="edge-forward" marker-end="url(#arrowFwd)"></path>
+
+						<!-- Recurrent connection from h2 to f3 -->
+						<path d="M570,220 Q605,175 640,155" class="edge-recurrent" marker-end="url(#arrowRec)"></path>
+					</g>
+
+					<!-- Note -->
+					<text x="550" y="330" class="label-text" style="font-size:10px;fill:rgba(226,232,240,.75);">Mesmos pesos W_h, W_x, b em todos os timesteps!</text>
+				</g>
+
+				<!-- Legend -->
+				<g style="opacity:.8">
+					<rect x="360" y="320" width="180" height="30" fill="rgba(0,0,0,.3)" rx="4"></rect>
+					<line x1="370" y1="330" x2="395" y2="330" class="edge-forward"></line>
+					<text x="405" y="335" class="label-text" style="font-size:9px;">Forward</text>
+
+					<line x1="500" y1="330" x2="525" y2="330" class="edge-recurrent" stroke-dasharray="3,3"></line>
+					<text x="535" y="335" class="label-text" style="font-size:9px;">Recurrent</text>
+				</g>
+			</svg>
+		</div>
+
+		<div class="alert ag">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Compartilhamento de Parâmetros:</strong> A mesma transformação f_θ é aplicada em cada timestep. Pesos W_h, W_x, b são <strong>iguais</strong> em t=1, t=2, ..., t=T. Isso permite processar sequências de comprimento variável!
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 3: RNN Variants ==================== -->
+		<div class="section-label">📐 Variantes de RNN (Arquiteturas)</div>
+
+		<p>RNNs podem ser usadas de diferentes formas dependendo da tarefa:</p>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Tipo</th>
+						<th>Entrada → Saída</th>
+						<th>Exemplo</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>Many-to-Many (Même Taille)</strong></td>
+						<td>Sequência → Sequência (mesmo comprimento)</td>
+						<td>Classificação frame-by-frame (vídeo: qual ação a cada frame?)</td>
+					</tr>
+					<tr>
+						<td><strong>Many-to-Many (Diferente)</strong></td>
+						<td>Sequência 1 → Sequência 2 (tamanhos diferentes)</td>
+						<td>Tradução automática (inglês 10 palavras → francês 8 palavras). Seq2Seq.</td>
+					</tr>
+					<tr>
+						<td><strong>Many-to-One</strong></td>
+						<td>Sequência → Um Label</td>
+						<td>Análise de sentimento (texto 20 palavras → positive/negative). Classificação de vídeo (100 frames → ação).</td>
+					</tr>
+					<tr>
+						<td><strong>One-to-Many</strong></td>
+						<td>Um Input → Sequência</td>
+						<td>Geração de descrição de imagem (imagem → texto descrevendo). Image captioning.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ==================== SECTION 4: Training & Problems ==================== -->
+		<div class="section-label">⚠️ Treinamento e Problemas com Sequências Longas</div>
+
+		<h3>BPTT (Backpropagation Through Time)</h3>
+		<p>Treinar RNNs envolve desdobrar a rede no tempo e fazer backpropagation como normal. Mas:</p>
+
+		<div class="formula" style="text-align:center;color:var(--text);">
+			∂h_t/∂W_h = ∂h_t/∂h_{t-1} · ∂h_{t-1}/∂W_h = (matriz contendo tanh') · (gradientes anteriores)
+		</div>
+
+		<p style="margin-top:1rem;color:var(--muted);font-size:.85rem;">Cada passo multiplica por derivada de tanh'. Se tanh' < 1, multiplicações se acumulam.</p>
+
+		<h3>Vanishing & Exploding Gradients</h3>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--red)">
+				<h4>📉 Vanishing Gradient</h4>
+				<p>Se tanh' ≈ 0.5 e temos 100 steps, gradiente é multiplicado por 0.5^100 ≈ 0. Desaparece.</p>
+				<p style="margin-top:.75rem;">Efeito: Camadas cedo na sequência recebem gradiente ~0. Não aprendem conexões de longo prazo.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--red)">
+				<h4>📈 Exploding Gradient</h4>
+				<p>Se eigenvalue de W_h > 1, gradiente é multiplicado por número > 1 muitas vezes. Explode.</p>
+				<p style="margin-top:.75rem;">Efeito: Atualizações gigantescas, pesos divergem, loss → NaN.</p>
+			</div>
+		</div>
+
+		<h3>Soluções</h3>
+		<ul style="margin-left:1.5rem;margin-bottom:1rem;">
+			<li><strong>Gradient Clipping:</strong> Se ||gradient|| > threshold, escale para threshold. Resolve exploding.</li>
+			<li><strong>LSTM/GRU:</strong> Arquiteturas especializadas que resolvem vanishing gradient. (próxima seção)</li>
+		</ul>
+
+		<!-- ==================== SECTION 5: LSTM ==================== -->
+		<div class="section-label">🔐 LSTM (Long Short-Term Memory)</div>
+
+		<h3>A Grande Ideia</h3>
+		<p>LSTM adiciona <strong>cell state</strong> (c_t) que flui através do tempo com <strong>modificações mínimas</strong>, controlada por <strong>gates</strong>.</p>
+
+		<h3>Os Três Gates</h3>
+
+		<div class="card" style="border-top:3px solid var(--accent3);margin:1rem 0;">
+			<h4>🚫 Forget Gate</h4>
+			<p>Decide quais informações do estado anterior esquecer.</p>
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:.7rem 1rem;margin:.4rem 0;font-family:'Courier New',monospace;font-size:.9rem;color:var(--accent3);text-align:center;">f<sub>t</sub> = σ(W<sub>f</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>f</sub>)</div>
+			<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">σ = sigmoid (saída 0-1). Multiplicar c_{t-1} por f_t (valor entre 0-1) "apaga" parcialmente.</p>
+		</div>
+
+		<div class="card" style="border-top:3px solid var(--accent3);margin:1rem 0;">
+			<h4>➕ Input Gate</h4>
+			<p>Decide quais novas informações adicionar ao estado.</p>
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:.7rem 1rem;margin:.4rem 0;font-family:'Courier New',monospace;font-size:.85rem;color:var(--accent3);text-align:center;line-height:1.8;">
+				i<sub>t</sub> = σ(W<sub>i</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>i</sub>)<br>
+				C̃<sub>t</sub> = tanh(W<sub>c</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>c</sub>)
+			</div>
+			<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">i_t controla quanto de C_tilde (novo conteúdo) é adicionado.</p>
+		</div>
+
+		<div class="card" style="border-top:3px solid var(--accent3);margin:1rem 0;">
+			<h4>🔌 Output Gate</h4>
+			<p>Decide quais informações do estado extrair para a saída.</p>
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:.7rem 1rem;margin:.4rem 0;font-family:'Courier New',monospace;font-size:.85rem;color:var(--accent3);text-align:center;line-height:1.8;">
+				o<sub>t</sub> = σ(W<sub>o</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>o</sub>)<br>
+				h<sub>t</sub> = o<sub>t</sub> ⊙ tanh(c<sub>t</sub>)
+			</div>
+			<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">o_t multiplica tanh(c_t) para filtrar quais informações saem.</p>
+		</div>
+
+		<h3>Cell State Update</h3>
+
+		<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+			<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — Atualização do Cell State</div>
+			<div style="font-family:'Courier New',monospace;font-size:1rem;color:var(--accent3);text-align:center;padding:.5rem 0;">c<sub>t</sub> = f<sub>t</sub> ⊙ c<sub>t-1</sub> + i<sub>t</sub> ⊙ C̃<sub>t</sub></div>
+			<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">f<sub>t</sub></code> = forget gate</span>
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">i<sub>t</sub></code> = input gate</span>
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">C̃<sub>t</sub></code> = novo conteúdo</span>
+				<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">⊙</code> = elemento-wise</span>
+			</div>
+		</div>
+
+		<p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;">
+			<strong>Ideia:</strong> Estado novo = (esqueça algo do antigo) + (adicione novo). A adição é a chave para evitar vanishing gradient!
+		</p>
+
+		<h3>Diagrama Visual dos Gates LSTM</h3>
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
+			<svg viewBox="0 0 800 400" width="100%" style="min-height:400px;">
+				<defs>
+					<style>
+						.lstm-box { fill: rgba(30,41,59,.85); stroke: rgba(129,140,248,.7); stroke-width: 1.5; }
+						.gate-box { fill: rgba(129,140,248,.15); stroke: rgba(129,140,248,.6); stroke-width: 1.2; }
+						.cell-box { fill: rgba(52,211,153,.15); stroke: rgba(52,211,153,.6); stroke-width: 1.5; }
+						.arrow { stroke: rgba(56,189,248,.7); stroke-width: 2; }
+						.arrow-add { stroke: rgba(52,211,153,.7); stroke-width: 2; }
+						.arrow-mult { stroke: rgba(248,113,113,.7); stroke-width: 2; }
+						.label-lstm { font-size: 11px; font-family: monospace; fill: rgba(226,232,240,.9); }
+						.title-lstm { font-size: 13px; font-weight: 600; fill: rgba(226,232,240,.9); }
+						.gate-label { font-size: 10px; font-weight: 600; fill: rgba(226,232,240,.85); }
+					</style>
+					<marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,5 L7,2.5 z" fill="rgba(56,189,248,.7)"></path>
+					</marker>
+					<marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,5 L7,2.5 z" fill="rgba(52,211,153,.7)"></path>
+					</marker>
+					<marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,5 L7,2.5 z" fill="rgba(248,113,113,.7)"></path>
+					</marker>
+				</defs>
+
+				<text x="400" y="25" class="title-lstm" text-anchor="middle">Arquitetura LSTM — Fluxo de Dados e Gates</text>
+
+				<!-- Input x_t -->
+				<g>
+					<rect x="30" y="100" width="50" height="50" class="gate-box"></rect>
+					<text x="55" y="130" class="label-lstm" text-anchor="middle">x<sub>t</sub></text>
+				</g>
+
+				<!-- h_{t-1} -->
+				<g>
+					<rect x="30" y="200" width="50" height="50" class="gate-box"></rect>
+					<text x="55" y="230" class="label-lstm" text-anchor="middle">h<sub>t-1</sub></text>
+				</g>
+
+				<!-- c_{t-1} -->
+				<g>
+					<rect x="30" y="300" width="50" height="50" class="cell-box"></rect>
+					<text x="55" y="330" class="label-lstm" text-anchor="middle">c<sub>t-1</sub></text>
+				</g>
+
+				<!-- Forget Gate -->
+				<g>
+					<rect x="140" y="270" width="80" height="60" class="gate-box" rx="4"></rect>
+					<text x="180" y="295" class="gate-label" text-anchor="middle">Forget</text>
+					<text x="180" y="315" class="label-lstm" text-anchor="middle" style="font-size:9px;">σ</text>
+				</g>
+
+				<!-- Input Gate -->
+				<g>
+					<rect x="280" y="70" width="80" height="60" class="gate-box" rx="4"></rect>
+					<text x="320" y="95" class="gate-label" text-anchor="middle">Input</text>
+					<text x="320" y="115" class="label-lstm" text-anchor="middle" style="font-size:9px;">σ</text>
+				</g>
+
+				<!-- Candidate C_tilde -->
+				<g>
+					<rect x="280" y="150" width="80" height="60" class="cell-box" rx="4"></rect>
+					<text x="320" y="175" class="gate-label" text-anchor="middle">Candidate</text>
+					<text x="320" y="195" class="label-lstm" text-anchor="middle" style="font-size:9px;">tanh</text>
+				</g>
+
+				<!-- Output Gate -->
+				<g>
+					<rect x="420" y="270" width="80" height="60" class="gate-box" rx="4"></rect>
+					<text x="460" y="295" class="gate-label" text-anchor="middle">Output</text>
+					<text x="460" y="315" class="label-lstm" text-anchor="middle" style="font-size:9px;">σ</text>
+				</g>
+
+				<!-- Cell State c_t -->
+				<g>
+					<circle cx="580" cy="330" r="35" class="cell-box"></circle>
+					<text x="580" y="335" class="label-lstm" text-anchor="middle" style="font-weight:600;">c<sub>t</sub></text>
+				</g>
+
+				<!-- Hidden State h_t -->
+				<g>
+					<circle cx="720" cy="150" r="30" fill="rgba(52,211,153,.2)" stroke="rgba(52,211,153,.7)" stroke-width="1.5"></circle>
+					<text x="720" y="155" class="label-lstm" text-anchor="middle" style="font-weight:600;">h<sub>t</sub></text>
+				</g>
+
+				<!-- Connections -->
+				<!-- To forget gate -->
+				<path d="M80,125 L140,290" class="arrow" marker-end="url(#arrowBlue)"></path>
+				<path d="M80,225 L140,300" class="arrow" marker-end="url(#arrowBlue)"></path>
+
+				<!-- To input and candidate -->
+				<path d="M80,125 L280,100" class="arrow" marker-end="url(#arrowBlue)"></path>
+				<path d="M80,225 L280,180" class="arrow" marker-end="url(#arrowBlue)"></path>
+
+				<!-- To output gate -->
+				<path d="M80,125 L420,290" class="arrow" marker-end="url(#arrowBlue)"></path>
+				<path d="M80,225 L420,300" class="arrow" marker-end="url(#arrowBlue)"></path>
+
+				<!-- c_{t-1} to forget multiply -->
+				<path d="M80,325 L140,280" class="arrow-mult" marker-end="url(#arrowRed)"></path>
+
+				<!-- Forget output to multiply -->
+				<path d="M220,300 L240,310" class="arrow-mult" marker-end="url(#arrowRed)" stroke-dasharray="3,3"></path>
+
+				<!-- Cell multiply and add -->
+				<g>
+					<!-- Forget × c_{t-1} -->
+					<circle cx="260" cy="310" r="12" fill="rgba(248,113,113,.3)" stroke="rgba(248,113,113,.7)" stroke-width="1"></circle>
+					<text x="260" y="315" style="font-size:10px;text-anchor:middle;fill:rgba(226,232,240,.8);">×</text>
+				</g>
+
+				<!-- Input × Candidate -->
+				<g>
+					<circle cx="360" cy="115" r="12" fill="rgba(52,211,153,.3)" stroke="rgba(52,211,153,.7)" stroke-width="1"></circle>
+					<text x="360" y="120" style="font-size:10px;text-anchor:middle;fill:rgba(226,232,240,.8);">×</text>
+
+					<path d="M360,100 L360,85" class="arrow" marker-end="url(#arrowBlue)"></path>
+					<path d="M360,155 L360,130" class="arrow" marker-end="url(#arrowGreen)"></path>
+					<path d="M370,115 L410,250" class="arrow-add" marker-end="url(#arrowGreen)" stroke-dasharray="3,3"></path>
+				</g>
+
+				<!-- Cell state sum -->
+				<g>
+					<circle cx="480" cy="330" r="14" fill="rgba(52,211,153,.3)" stroke="rgba(52,211,153,.7)" stroke-width="1.2"></circle>
+					<text x="480" y="337" style="font-size:11px;text-anchor:middle;fill:rgba(226,232,240,.8);font-weight:600;">+</text>
+
+					<!-- From forget multiply -->
+					<path d="M280,310 L466,330" class="arrow-add" marker-end="url(#arrowGreen)" stroke-dasharray="3,3"></path>
+
+					<!-- From input multiply -->
+					<path d="M370,115 L460,320" class="arrow-add" marker-end="url(#arrowGreen)" stroke-dasharray="3,3"></path>
+
+					<!-- To c_t -->
+					<path d="M494,330 L545,330" class="arrow-add" marker-end="url(#arrowGreen)"></path>
+				</g>
+
+				<!-- Output path -->
+				<g>
+					<!-- tanh(c_t) -->
+					<circle cx="620" cy="210" r="12" fill="rgba(129,140,248,.3)" stroke="rgba(129,140,248,.7)" stroke-width="1"></circle>
+					<text x="620" y="215" style="font-size:9px;text-anchor:middle;fill:rgba(226,232,240,.8);font-weight:600;">tanh</text>
+
+					<path d="M580,295 Q600,250 620,225" class="arrow" marker-end="url(#arrowBlue)"></path>
+
+					<!-- Output × tanh(c_t) -->
+					<circle cx="670" cy="180" r="12" fill="rgba(52,211,153,.3)" stroke="rgba(52,211,153,.7)" stroke-width="1"></circle>
+					<text x="670" y="185" style="font-size:10px;text-anchor:middle;fill:rgba(226,232,240,.8);">×</text>
+
+					<path d="M500,300 Q650,240 658,180" class="arrow" marker-end="url(#arrowBlue)"></path>
+					<path d="M632,210 L658,180" class="arrow-add" marker-end="url(#arrowGreen)"></path>
+					<path d="M682,170 L705,155" class="arrow-add" marker-end="url(#arrowGreen)"></path>
+				</g>
+
+				<!-- Legend -->
+				<g style="opacity:.8">
+					<text x="50" y="370" class="label-lstm" style="font-size:10px;font-weight:600;fill:rgba(148,163,184,.9);">Legenda:</text>
+					<line x1="160" y1="375" x2="190" y2="375" class="arrow" marker-end="url(#arrowBlue)"></line>
+					<text x="200" y="380" class="label-lstm" style="font-size:9px;">Dados</text>
+
+					<line x1="300" y1="375" x2="330" y2="375" class="arrow-mult" marker-end="url(#arrowRed)"></line>
+					<text x="340" y="380" class="label-lstm" style="font-size:9px;">Multiplicação</text>
+
+					<line x1="480" y1="375" x2="510" y2="375" class="arrow-add" marker-end="url(#arrowGreen)"></line>
+					<text x="520" y="380" class="label-lstm" style="font-size:9px;">Adição</text>
+				</g>
+			</svg>
+		</div>
+
+		<h3>Por que LSTM Resolve Vanishing Gradient</h3>
+
+		<div class="alert ab">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Gradiente flui através de c_t quase sem multiplicação:</strong> A adição (c_t = ... + ...) tem gradiente ≈ 1. Sem precisar multiplicar por tanh' muitas vezes. Gates controlam o fluxo, mas não matam o gradiente.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 6: Q&A ==================== -->
+		<div class="section-label">❓ Perguntas e Respostas</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que é o estado oculto de uma RNN? O que ele representa?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Definição Técnica:</strong> O estado oculto h_t é um vetor (tipicamente 100-1000 dimensões) que armazena informação "comprimida" de toda a sequência até o tempo t.</p>
+				<p style="margin-top:.75rem;"><strong>O que Representa:</strong> Uma representação interno/contexto. Codifica:</p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Informação passada relevante (entradas x_1, ..., x_{t-1})</li>
+					<li>Dependências de longo prazo (se "lembrado")</li>
+					<li>Padrões reconhecidos até agora</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Analogia:</strong> Como "memória de trabalho" de uma pessoa. Ao ler um texto, mantemos na mente ("hidden state") uma síntese do que lemos até agora, que usamos para entender o próximo parágrafo.</p>
+				<p style="margin-top:.75rem;"><strong>Inicialização:</strong> Tipicamente h_0 = 0 (ou aleatório). A rede aprende que informação guardar/descartar.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Por que RNNs compartilham parâmetros em todos os timesteps? Qual a vantagem?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>O que significa:</strong> Os pesos W_h, W_x, b são <strong>os mesmos</strong> em t=1, t=2, ..., t=T. Não há W_1, W_2, ..., W_T (diferentes).</p>
+				<p style="margin-top:.75rem;"><strong>Vantagens:</strong></p>
+				<ol style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Generalização para Sequências de Tamanho Variável:</strong> Se h_t = f(h_{t-1}, x_t) e f é a mesma para todo t, a rede pode processar sequências de qualquer comprimento!</li>
+					<li><strong>Menos Parâmetros:</strong> Se cada timestep tivesse pesos diferentes, seriam T·(dimensões) parâmetros. Compartilhado = apenas dimensões parâmetros.</li>
+					<li><strong>Invariância Temporal:</strong> A rede aprende operações que são válidas em qualquer momento. Padrão em t=5 é processado como padrão em t=50.</li>
+				</ol>
+				<p style="margin-top:.75rem;"><strong>Comparação:</strong> CNN compartilha filtros espacialmente (mesmo filtro em toda imagem). RNN compartilha temporalmente (mesmo f em toda sequência).</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Por que RNNs sofrem com vanishing gradient mesmo usando ReLU?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>O Problema:</strong> Gradiente flui through time desdobrada. Em BPTT, ∂L/∂W_h envolve produto de muitas derivadas da recorrência.</p>
+				<p style="margin-top:.75rem;">∂h_t/∂W_h = ∂h_t/∂h_{t-1} · ∂h_{t-1}/∂W_h = ... (cadeia de multiplicações)</p>
+				<p style="margin-top:.75rem;"><strong>Com tanh:</strong> ∂h_t/∂h_{t-1} = ∂tanh/∂input · ... < 0.5 típicamente. Produto de 100 términos: 0.5^100 → 0.</p>
+				<p style="margin-top:.75rem;"><strong>Com ReLU?</strong> ReLU ajuda em redes profundas (gracias a W·ReLU tem derivada 1 ou 0). Mas em RNNs, o problema é <strong>recorrência</strong>, não profundidade.</p>
+				<p style="margin-top:.75rem;">Se h_t = ReLU(W_h · h_{t-1} + ...), então ∂h_t/∂h_{t-1} = W_h (parte do Jacobiano). Se eigenvalues de W_h < 1, gradiente ainda explode ou desaparece.</p>
+				<p style="margin-top:.75rem;"><strong>Solução Real:</strong> LSTM/GRU (cell state com adição, não multiplicação) ou careful initialization (spectral normalization).</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Para cada aplicação (tradução, sentimento, caption), qual variante usar e por quê?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Tradução Automática (Machine Translation):</strong> Seq2Seq (Many-to-Many, tamanho variável)</p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Encoder: processa texto origem (ex: inglês 10 palavras)</li>
+					<li>Decoder: gera texto alvo (ex: francês 8 palavras)</li>
+					<li>Usar: Encoder-Decoder com Attention (atenção para qual parte do input é relevante)</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Classificação de Sentimento:</strong> Many-to-One</p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Texto ("This movie is great!") → classe ("positive")</li>
+					<li>RNN processa sequência, último h_T é passado a camada FC</li>
+					<li>Ou usar pooling (max/mean) de todos h_t</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Image Captioning:</strong> One-to-Many</p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Imagem → CNN → vetor (input inicial para RNN)</li>
+					<li>RNN gera descrição palavra-por-palavra</li>
+					<li>h_0 = CNN(imagem), depois h_1, h_2, ... = RNN(h_{t-1}, y_{t-1})</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>General Rule:</strong> Escolha a variante que corresponde ao padrão entrada→saída de sua tarefa!</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que é BPTT?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>BPTT = Backpropagation Through Time</strong></p>
+				<p style="margin-top:.75rem;">Técnica para treinar RNNs. Aplicar backpropagation na rede desdobrada (unrolled).</p>
+				<p style="margin-top:.75rem;"><strong>Passos:</strong></p>
+				<ol style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Forward pass: Calcular h_1, h_2, ..., h_T e saídas y_1, ..., y_T</li>
+					<li>Calcular loss: L = Σ L_t (soma losses em todos timesteps)</li>
+					<li>Backward pass: ∂L/∂W_h, ∂L/∂W_x via chain rule através do tempo</li>
+					<li>Atualizar pesos: W ← W - α∇L</li>
+				</ol>
+				<p style="margin-top:.75rem;"><strong>Diferença de Backprop Normal:</strong> Gradiente flui não só "para baixo" (camadas) mas também "para trás" (tempo).</p>
+				<p style="margin-top:.75rem;"><strong>Problema:</strong> Em sequências longas (T=1000), cadeia de gradiente é longa. Vanishing/exploding gradient.</p>
+				<p style="margin-top:.75rem;"><strong>Truncated BPTT:</strong> Apenas propagar gradiente k passos (ex: k=10). Evita muito cálculo/memoria, mas perde dependências > k.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Como LSTM resolve o vanishing gradient em sequências longas?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>A Inovação:</strong> LSTM mantém <strong>cell state</strong> (c_t) que flui com operação de adição, não multiplicação.</p>
+				<p style="margin-top:.75rem;"><strong>Comparação:</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>RNN Simples:</strong> h_t = tanh(...). Gradiente: ∂h_t/∂h_{t-1} = tanh'(...) < 0.5 tipicamente. Cadeia: (0.5)^T → 0.</li>
+					<li><strong>LSTM:</strong> c_t = c_{t-1} + (novo). Gradiente: ∂c_t/∂c_{t-1} = 1 + ... ≈ 1. Cadeia: 1^T = 1. Não desaparece!</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Por que funciona:</strong> A adição é a operação mais simples de backprop (derivada = 1). Gates (forget, input, output) controlam <strong>o quê</strong> flui, mas não matam o fluxo de gradiente.</p>
+				<p style="margin-top:.75rem;"><strong>Resultado Prático:</strong> LSTM consegue aprender dependências 100+ passos. RNN simples falha após ~20 passos.</p>
+				<p style="margin-top:.75rem;"><strong>Variante:</strong> GRU (Gated Recurrent Unit) é versão simplificada, combina forget+input gates, funciona quase tão bem.</p>
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 7: GRU ==================== -->
+		<div class="section-label">⚡ GRU – Gated Recurrent Unit</div>
+
+		<p>GRU (Cho et al., 2014) é uma versão <strong>simplificada do LSTM</strong> com menos parâmetros. Combina as funções do forget gate e do input gate em um único <strong>update gate</strong>, e elimina o cell state separado.</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>🔄 Update Gate (z_t)</h4>
+				<p>Decide quanto do estado anterior manter vs. substituir pelo novo conteúdo. Análogo a forget + input juntos do LSTM.</p>
+				<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.55rem .9rem;font-family:'Courier New',monospace;font-size:.85rem;color:var(--accent3);margin:.4rem 0;text-align:center;">
+					z<sub>t</sub> = σ(W<sub>z</sub> · [h<sub>t-1</sub>, x<sub>t</sub>])
+				</div>
+				<p style="color:var(--muted);font-size:.83rem;">z_t ≈ 1 → mantém passado. z_t ≈ 0 → aceita novo conteúdo.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>🔍 Reset Gate (r_t)</h4>
+				<p>Decide o quanto do estado anterior é relevante para calcular o novo conteúdo candidato. Permite "esquecer" o passado ao gerar nova informação.</p>
+				<div style="background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.55rem .9rem;font-family:'Courier New',monospace;font-size:.85rem;color:var(--accent3);margin:.4rem 0;text-align:center;">
+					r<sub>t</sub> = σ(W<sub>r</sub> · [h<sub>t-1</sub>, x<sub>t</sub>])
+				</div>
+				<p style="color:var(--muted);font-size:.83rem;">r_t ≈ 0 → ignora passado ao gerar h̃_t.</p>
+			</div>
+		</div>
+
+		<h3>Equações Completas do GRU</h3>
+
+		<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+			<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin-bottom:.65rem;">GRU – Fórmulas</div>
+			<div style="font-family:'Courier New',monospace;font-size:.9rem;color:var(--accent3);line-height:2.1;">
+				z<sub>t</sub> = σ(W<sub>z</sub> · [h<sub>t-1</sub>, x<sub>t</sub>])  <span style="color:var(--muted);font-size:.8rem;">← update gate</span><br>
+				r<sub>t</sub> = σ(W<sub>r</sub> · [h<sub>t-1</sub>, x<sub>t</sub>])  <span style="color:var(--muted);font-size:.8rem;">← reset gate</span><br>
+				h̃<sub>t</sub> = tanh(W · [r<sub>t</sub> ⊙ h<sub>t-1</sub>, x<sub>t</sub>])  <span style="color:var(--muted);font-size:.8rem;">← conteúdo candidato</span><br>
+				h<sub>t</sub> = (1−z<sub>t</sub>) ⊙ h<sub>t-1</sub> + z<sub>t</sub> ⊙ h̃<sub>t</sub>  <span style="color:var(--muted);font-size:.8rem;">← estado final (interpolação)</span>
+			</div>
+		</div>
+
+		<!-- GRU vs LSTM Diagram -->
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
+			<svg viewBox="0 0 760 200" width="100%" style="max-width:760px;min-height:175px;">
+				<defs>
+					<marker id="a8gru" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+						<path d="M0,0 L0,6 L7,3 z" fill="rgba(129,140,248,.8)"/>
+					</marker>
+				</defs>
+
+				<!-- GRU Cell -->
+				<text x="185" y="17" font-size="11" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="700">GRU Cell</text>
+
+				<!-- x_t input -->
+				<line x1="80" y1="160" x2="80" y2="145" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a8gru)"/>
+				<text x="80" y="172" font-size="9" fill="rgba(56,189,248,.8)" text-anchor="middle">x_t</text>
+
+				<!-- h_t-1 input -->
+				<line x1="20" y1="100" x2="58" y2="100" stroke="rgba(52,211,153,.6)" stroke-width="1.5" marker-end="url(#a8gru)"/>
+				<text x="10" y="103" font-size="9" fill="rgba(52,211,153,.8)" text-anchor="middle">h_{t-1}</text>
+
+				<!-- Reset gate block -->
+				<rect x="62" y="30" width="70" height="30" rx="6" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.6)" stroke-width="1.5"/>
+				<text x="97" y="49" font-size="9.5" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="600">Reset r_t</text>
+				<text x="97" y="75" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">σ</text>
+
+				<!-- Update gate block -->
+				<rect x="152" y="30" width="70" height="30" rx="6" fill="rgba(251,146,60,.15)" stroke="rgba(251,146,60,.6)" stroke-width="1.5"/>
+				<text x="187" y="49" font-size="9.5" fill="rgba(251,146,60,.9)" text-anchor="middle" font-weight="600">Update z_t</text>
+				<text x="187" y="75" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">σ</text>
+
+				<!-- Candidate block -->
+				<rect x="62" y="105" width="70" height="30" rx="6" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
+				<text x="97" y="120" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="600">h̃_t = tanh</text>
+				<text x="97" y="131" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">(r_t ⊙ h_{t-1}, x_t)</text>
+
+				<!-- Interpolation block -->
+				<rect x="260" y="75" width="100" height="40" rx="8" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.6)" stroke-width="1.5"/>
+				<text x="310" y="91" font-size="9.5" fill="rgba(251,191,36,.95)" text-anchor="middle" font-weight="700">h_t = interpolação</text>
+				<text x="310" y="104" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">(1-z)⊙h_{t-1} + z⊙h̃_t</text>
+
+				<!-- Output -->
+				<line x1="362" y1="95" x2="400" y2="95" stroke="rgba(251,191,36,.7)" stroke-width="1.5" marker-end="url(#a8gru)"/>
+				<rect x="403" y="78" width="60" height="34" rx="7" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<text x="433" y="95" font-size="10" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="600">h_t</text>
+				<text x="433" y="107" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">output</text>
+
+				<!-- Annotation: only 2 gates! -->
+				<rect x="490" y="55" width="255" height="90" rx="8" fill="rgba(15,23,42,.5)" stroke="rgba(51,65,85,.5)" stroke-width="1"/>
+				<text x="617" y="75" font-size="10" fill="rgba(251,191,36,.9)" text-anchor="middle" font-weight="700">GRU vs LSTM</text>
+				<text x="502" y="95" font-size="9" fill="rgba(226,232,240,.8)">• LSTM: 3 gates, cell state separado</text>
+				<text x="502" y="111" font-size="9" fill="rgba(226,232,240,.8)">• GRU:  2 gates, sem cell state</text>
+				<text x="502" y="127" font-size="9" fill="rgba(52,211,153,.85)">• GRU ≈ 25% menos parâmetros</text>
+				<text x="502" y="143" font-size="9" fill="rgba(56,189,248,.85)">• Performance similar ao LSTM</text>
+			</svg>
+		</div>
+
+		<div class="alert ap">
+			<div class="ai">💡</div>
+			<div>
+				<strong>Intuição do Update Gate:</strong> Se z_t = 0 → h_t = h_{t-1} (copia passado, ignora entrada atual). Se z_t = 1 → h_t = h̃_t (ignora passado, usa nova informação). Na prática, z_t fica entre 0 e 1, fazendo uma interpolação suave.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 8: RNN vs LSTM vs GRU Comparison ==================== -->
+		<div class="section-label">📊 Tabela Comparativa – RNN vs LSTM vs GRU</div>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Aspecto</th>
+						<th>RNN Simples</th>
+						<th>LSTM</th>
+						<th>GRU</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>Número de gates</strong></td>
+						<td>Nenhum</td>
+						<td>3 (forget, input, output)</td>
+						<td>2 (update, reset)</td>
+					</tr>
+					<tr>
+						<td><strong>Cell state separado</strong></td>
+						<td>Não (só h_t)</td>
+						<td>Sim (c_t + h_t)</td>
+						<td>Não (só h_t)</td>
+					</tr>
+					<tr>
+						<td><strong>Parâmetros</strong></td>
+						<td>Mínimo</td>
+						<td>Máximo (~4× RNN)</td>
+						<td>Médio (~3× RNN)</td>
+					</tr>
+					<tr>
+						<td><strong>Vanishing gradient</strong></td>
+						<td>Severo (sequências &gt;20)</td>
+						<td>Resolvido (cell state)</td>
+						<td>Resolvido (update gate)</td>
+					</tr>
+					<tr>
+						<td><strong>Dependências longas</strong></td>
+						<td>Falha após ~20 passos</td>
+						<td>Funciona 100+ passos</td>
+						<td>Funciona 100+ passos</td>
+					</tr>
+					<tr>
+						<td><strong>Velocidade de treino</strong></td>
+						<td>Rápida</td>
+						<td>Mais lenta</td>
+						<td>Moderada (25% + rápida que LSTM)</td>
+					</tr>
+					<tr>
+						<td><strong>Custo computacional</strong></td>
+						<td>Baixo</td>
+						<td>Alto</td>
+						<td>Médio</td>
+					</tr>
+					<tr>
+						<td><strong>Quando usar</strong></td>
+						<td>Sequências curtas, baseline</td>
+						<td>Precisão máxima, datasets grandes</td>
+						<td>Dados limitados, recursos limitados</td>
+					</tr>
+					<tr>
+						<td><strong>Fórmula de atualização</strong></td>
+						<td>h_t = tanh(W_h·h_{t-1} + W_x·x_t)</td>
+						<td>c_t = f⊙c_{t-1} + i⊙c̃_t; h_t = o⊙tanh(c_t)</td>
+						<td>h_t = (1−z)⊙h_{t-1} + z⊙h̃_t</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="alert ag">
+			<div class="ai">✓</div>
+			<div>
+				<strong>Regra prática:</strong> Se está em dúvida entre LSTM e GRU, <strong>comece com GRU</strong>. Menos parâmetros = menos overfitting com menos dados, treinamento mais rápido. Se o desempenho estiver abaixo do esperado, mude para LSTM.
+			</div>
+		</div>
+
+		<!-- ==================== CLOSING BLOCK ==================== -->
+		<div class="section-label">📋 Resumo do Módulo</div>
+
+		<div style="background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;">
+			<h3 style="color:var(--accent);margin-bottom:.85rem;">Resumo em 5 Linhas</h3>
+			<ol style="margin-left:1.2rem;line-height:2.1;">
+				<li>RNNs processam sequências com estado oculto recorrente h_t = tanh(W_h·h_{t-1} + W_x·x_t), compartilhando parâmetros em todos os timesteps.</li>
+				<li>BPTT (Backpropagation Through Time) treina RNNs desdobrando a rede no tempo; sequências longas causam vanishing/exploding gradient por produtos de Jacobianos.</li>
+				<li>LSTM resolve vanishing gradient com cell state que flui via adição (derivada ≈ 1), controlado por 3 gates: forget, input e output.</li>
+				<li>GRU simplifica LSTM para 2 gates (update e reset), sem cell state separado; ~25% menos parâmetros com desempenho similar.</li>
+				<li>Para dependências longas (&gt;20 passos), use LSTM ou GRU. Para datasets pequenos ou recursos limitados, GRU é preferível. RNN simples apenas para sequências curtas.</li>
+			</ol>
+		</div>
+
+		<div class="section-label">⚠️ O que Não Confundir</div>
+
+		<div class="grid g2">
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>GRU tem cell state separado?</strong> NÃO. Só LSTM tem c_t além de h_t. GRU usa apenas h_t, mas com um mecanismo de interpolação via update gate.</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>Forget gate com valor 1 "esquece"?</strong> NÃO. f_t = 1 → c_{t-1} é multiplicado por 1 → mantem tudo. f_t = 0 → esquece tudo. Valor alto = lembrar.</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>BPTT usa backprop normal?</strong> Parcialmente. BPTT é backprop aplicado na rede desdobrada (unrolled). A diferença é que o gradiente também flui "para trás no tempo", não só entre camadas.</div>
+			</div>
+			<div class="alert ar">
+				<div class="ai">❌</div>
+				<div><strong>ReLU resolve vanishing gradient em RNNs?</strong> NÃO totalmente. Em RNNs, o problema está na recorrência (produto de Jacobianos), não só nas ativações. ReLU ajuda, mas LSTM/GRU são a solução real.</div>
+			</div>
+		</div>
+
+		<div class="section-label">✅ Checklist do Módulo 8</div>
+
+		<ul style="list-style:none;margin-left:0;">
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei escrever a equação do estado oculto de uma RNN simples</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo por que RNNs compartilham parâmetros e as vantagens disso</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que é BPTT e como ele difere do backprop normal</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Consigo explicar o vanishing gradient em termos de produto de Jacobianos</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei os 3 gates do LSTM (forget, input, output) e o que cada um faz</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo como o cell state evita vanishing gradient (adição vs. multiplicação)</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei os 2 gates do GRU (update, reset) e a fórmula de interpolação</div></li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Consigo comparar RNN vs LSTM vs GRU em parâmetros, performance e quando usar</li>
+		</ul>
+
+		<!-- ==================== Navigation ==================== -->
+		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+			<div class="nav-pills">
+				<a href="dl_mod7_segmentacao.html" class="nav-pill">← M7: Segmentação</a>
+				<a href="dl_mod9_deteccao.html" class="nav-pill">M9: Detecção →</a>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
+	</footer>
+
+	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+</body>
+</html>

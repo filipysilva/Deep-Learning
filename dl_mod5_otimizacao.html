@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>M5 – Otimização | ELE2346</title>
+	<style>
+		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
+		*{box-sizing:border-box;margin:0;padding:0;}
+		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
+		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
+		.back-btn:hover{color:var(--warn);border-color:var(--warn);}
+		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
+		.mod-header-block p{color:var(--muted);font-size:.95rem;}
+		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
+		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--warn);}
+		h4{font-size:.92rem;font-weight:600;color:var(--warn);margin:1rem 0 .4rem;}
+		p{margin-bottom:.7rem;line-height:1.7;}
+		.grid{display:grid;gap:1rem;}
+		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);}
+		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
+		.ai{font-size:1.1rem;flex-shrink:0;}
+		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
+		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
+		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
+		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
+		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
+		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+		table{width:100%;border-collapse:collapse;}
+		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
+		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
+		tr:last-child td{border-bottom:none;}
+		tr:hover td{background:rgba(255,255,255,.02);}
+		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+		.qa-q:hover{background:rgba(255,255,255,.03);}
+		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
+		.qa-item.open .qa-a{display:block;}
+		.qa-item.open .qa-q{color:var(--warn);}
+		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.qa-item.open .qa-toggle{transform:rotate(180deg);}
+		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
+		.nav-pill:hover{border-color:var(--warn);}
+		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+	</style>
+</head>
+<body>
+	<div class="top-nav">
+		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
+		<span class="nav-muted">Módulo 5</span>
+	</div>
+
+	<main>
+		<div class="mod-header-block">
+			<div class="mod-badge">Módulo 5</div>
+			<h1>Otimização</h1>
+			<p>Algoritmos para atualizar pesos minimizando loss. De SGD simples a otimizadores modernos como Adam.</p>
+		</div>
+
+		<!-- ==================== SECTION 1: SGD Problems ==================== -->
+		<div class="section-label">⚠️ Problemas do SGD Puro</div>
+
+		<p>Stochastic Gradient Descent (SGD) é simples: <code>W ← W - α∇L(W)</code>. Mas em problemas reais, enfrenta dificuldades:</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h3>🌊 Condition Number</h3>
+				<p>Quando a curvatura varia muito (direções com gradiente grande vs. pequeno), o SGD oscila. Parece um ziguezague em vez de descer direto para o mínimo.</p>
+				<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">Um learning rate bom para uma direção é ruim para outra.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h3>🏔️ Saddle Points</h3>
+				<p>Em alta dimensão, muitas regiões têm gradiente zero mas <strong>não são mínimos</strong> (são saddle points: mínimo em uma direção, máximo em outra).</p>
+				<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">O gradiente desaparece, então SGD fica preso.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h3>📉 Noisy Gradients</h3>
+				<p>Ao usar minibatches, o gradiente é uma estimativa ruidosa do verdadeiro gradiente. Cria oscilações.</p>
+				<p style="margin-top:.75rem;color:var(--muted);font-size:.85rem;">Maior batch = menos ruído, menor batch = mais rápido mas ruidoso.</p>
+			</div>
+		</div>
+
+		<div class="formula">
+			W ← W - α∇L(W)
+		</div>
+
+		<p style="color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;">
+			<strong>α:</strong> learning rate (tamanho do passo) | <strong>∇L(W):</strong> gradiente da loss em relação aos pesos
+		</p>
+
+		<!-- ==================== SECTION 2: Optimizers ==================== -->
+		<div class="section-label">🚀 Otimizadores Modernos</div>
+
+		<h2>1. SGD + Momentum</h2>
+		<div class="card" style="border-top:3px solid var(--accent)">
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+				<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — SGD + Momentum</div>
+				<div style="font-family:'Courier New',monospace;font-size:.95rem;color:var(--accent3);text-align:center;padding:.5rem 0;line-height:1.8;">
+					v ← ρv − α∇L(W)<br>
+					W ← W + v
+				</div>
+				<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">v</code> = velocidade acumulada</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">ρ</code> ≈ 0.9 (inércia)</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">α</code> = learning rate</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">∇L</code> = gradiente</span>
+				</div>
+			</div>
+			<h4>Ideia-chave: Velocidade/Inércia</h4>
+			<p>Ao invés de atualizar direto com gradiente, acumula velocidade em um vetor <code>v</code>. Como uma bola rolando: mantém momento mesmo se o gradiente muda de direção.</p>
+			<p style="margin-top:.75rem;"><strong>Vantagem:</strong> Acelera em direções consistentes, reduz oscilação.</p>
+			<p><strong>Desvantagem:</strong> Pode "ultrapassar" o mínimo.</p>
+			<p style="margin-top:.5rem;"><strong>ρ (rho):</strong> Tipicamente 0.9. Quanto maior, mais "memória" do movimento anterior.</p>
+		</div>
+
+		<h2>2. Nesterov Momentum</h2>
+		<div class="card" style="border-top:3px solid var(--accent)">
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+				<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — Nesterov Momentum</div>
+				<div style="font-family:'Courier New',monospace;font-size:.95rem;color:var(--accent3);text-align:center;padding:.5rem 0;line-height:1.8;">
+					v ← ρv − α∇L(W + ρv)<br>
+					W ← W + v
+				</div>
+				<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)">Calcula gradiente em <code style="color:var(--accent)">W + ρv</code></span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)">Lookahead: antecipa movimento</span>
+				</div>
+			</div>
+			<h4>Ideia-chave: Lookahead</h4>
+			<p>Calcula o gradiente na posição futura <code>W + ρv</code>, não na posição atual. É mais "esperto": antecipa para onde a bola vai, e ajusta antes de chegar lá.</p>
+			<p style="margin-top:.75rem;"><strong>Vantagem:</strong> Converge mais rápido que momentum simples.</p>
+			<p><strong>Uso:</strong> Melhor em otimização convexa; em deep learning, diferença é menor.</p>
+		</div>
+
+		<h2>3. AdaGrad (Adaptive Gradient)</h2>
+		<div class="card" style="border-top:3px solid var(--accent)">
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+				<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — AdaGrad</div>
+				<div style="font-family:'Courier New',monospace;font-size:.95rem;color:var(--accent3);text-align:center;padding:.5rem 0;line-height:1.8;">
+					r ← r + ∇L ⊙ ∇L<br>
+					W ← W − (α / √(r + ε)) ⊙ ∇L
+				</div>
+				<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">r</code> = soma quadrado gradientes</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">⊙</code> = multiplicação element-wise</span>
+				</div>
+			</div>
+			<h4>Ideia-chave: Learning Rate Adaptativo por Dimensão</h4>
+			<p>Acumula quadrado dos gradientes em <code>r</code>. Parâmetros com grande gradiente têm learning rate reduzido (divide por √r). Parâmetros com gradiente pequeno têm lr maior.</p>
+			<p style="margin-top:.75rem;"><strong>Vantagem:</strong> Automático, funciona bem com features em escalas diferentes.</p>
+			<p><strong>Problema Fatal:</strong> <code>r</code> só cresce (quadrado sempre positivo). Com tempo, √r → ∞, então learning rate → 0. Treino para.</p>
+			<p style="margin-top:.5rem;"><strong>ε:</strong> Small constant para evitar divisão por zero.</p>
+		</div>
+
+		<h2>4. RMSProp (Root Mean Square Propagation)</h2>
+		<div class="card" style="border-top:3px solid var(--accent)">
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+				<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — RMSProp</div>
+				<div style="font-family:'Courier New',monospace;font-size:.95rem;color:var(--accent3);text-align:center;padding:.5rem 0;line-height:1.8;">
+					r ← ρr + (1 − ρ)∇L ⊙ ∇L<br>
+					W ← W − (α / √(r + ε)) ⊙ ∇L
+				</div>
+				<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">ρ</code> ≈ 0.9 (memória)</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)">Média móvel exponencial</span>
+				</div>
+			</div>
+			<h4>Ideia-chave: Média Móvel Exponencial</h4>
+			<p>Como AdaGrad, mas usa média móvel exponencial em vez de acumular tudo. Recentes gradientes têm mais peso. Learning rate não decai a zero!</p>
+			<p style="margin-top:.75rem;"><strong>Vantagem:</strong> Fixa o problema do AdaGrad. Eficaz em prática.</p>
+			<p><strong>ρ:</strong> Tipicamente 0.9 ou 0.99. Controla "memória" da média.</p>
+		</div>
+
+		<h2>5. Adam (Adaptive Moment Estimation) ⭐</h2>
+		<div class="card" style="border-top:3px solid var(--accent3)">
+			<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+				<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — Adam</div>
+				<div style="font-family:'Courier New',monospace;font-size:.85rem;color:var(--accent3);text-align:center;padding:.5rem 0;line-height:1.9;">
+					m ← β₁m + (1 − β₁)∇L<br>
+					v ← β₂v + (1 − β₂)∇L ⊙ ∇L<br>
+					m̂ ← m / (1 − β₁<sup>t</sup>)<br>
+					v̂ ← v / (1 − β₂<sup>t</sup>)<br>
+					W ← W − α · m̂ / (√v̂ + ε)
+				</div>
+				<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">m</code> = momentum</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">v</code> = RMSProp</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">β₁</code> = 0.9</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">β₂</code> = 0.999</span>
+					<span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)">Bias correction: ̂</span>
+				</div>
+			</div>
+			<h4>Ideia-chave: Combina Momentum + RMSProp</h4>
+			<p><code>m</code> = momentum (primeira ordem), <code>v</code> = escala adaptativa (segunda ordem). Bias correction corrige para o viés das primeiras iterações.</p>
+			<p style="margin-top:.75rem;"><strong>Vantagem:</strong> O melhor dos dois mundos. Padrão da indústria. Funciona bem em diversos problemas.</p>
+			<p><strong>Desvantagens:</strong> Mais parâmetros, pode overfitting em alguns casos (descartado em favor de SGD+momentum + esquemas de lr em produção).</p>
+			<p style="margin-top:.5rem;"><strong>Defaults:</strong> β₁ = 0.9, β₂ = 0.999, ε = 10⁻⁸. Raramente precisa ajustar.</p>
+		</div>
+
+		<!-- ==================== SECTION 3: Visualization ==================== -->
+		<div class="section-label">📈 Trajetórias de Convergência</div>
+
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
+			<svg viewBox="0 0 700 400" width="100%" style="min-height:400px;">
+				<defs>
+					<style>
+						.contour-line { stroke: rgba(148,163,184,.3); stroke-width: 0.8; }
+						.sgd-path { stroke: rgba(248,113,113,.85); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+						.momentum-path { stroke: rgba(129,140,248,.85); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+						.adam-path { stroke: rgba(52,211,153,.85); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+						.minimum { fill: rgba(251,146,60,.95); }
+						.start-point { fill: rgba(226,232,240,.9); }
+						.svg-text { font-family: monospace; font-size: 11px; fill: rgba(226,232,240,.85); }
+						.axis-label { font-size: 12px; fill: rgba(148,163,184,.8); }
+					</style>
+				</defs>
+
+				<!-- Contour lines (représentant la loss surface) -->
+				<g class="contour-line">
+					<circle cx="350" cy="200" r="20"></circle>
+					<circle cx="350" cy="200" r="40"></circle>
+					<circle cx="350" cy="200" r="65"></circle>
+					<circle cx="350" cy="200" r="90"></circle>
+					<circle cx="350" cy="200" r="115"></circle>
+				</g>
+
+				<!-- Minimum point -->
+				<circle cx="350" cy="200" r="8" class="minimum"></circle>
+				<text x="365" y="205" class="svg-text" style="font-weight:600;fill:rgba(251,146,60,.95);">Mínimo</text>
+
+				<!-- SGD Path (noisy, zigzag) -->
+				<path d="M100,80 L110,95 L105,110 L120,125 L115,140 L135,155 L130,170 L150,185 L145,195 L155,205 L160,210" class="sgd-path"></path>
+				<circle cx="100" cy="80" r="5" class="start-point"></circle>
+
+				<!-- Momentum Path (faster, smoother) -->
+				<path d="M100,280 Q150,260 200,240 Q260,200 300,200 Q330,200 345,200" class="momentum-path"></path>
+				<circle cx="100" cy="280" r="5" class="start-point"></circle>
+
+				<!-- Adam Path (adaptive, steady) -->
+				<path d="M320,100 Q340,130 350,160 Q355,180 350,200" class="adam-path"></path>
+				<circle cx="320" cy="100" r="5" class="start-point"></circle>
+
+				<!-- Axes -->
+				<line x1="50" y1="350" x2="680" y2="350" stroke="rgba(148,163,184,.5)" stroke-width="1.5"></line>
+				<line x1="50" y1="50" x2="50" y2="350" stroke="rgba(148,163,184,.5)" stroke-width="1.5"></line>
+
+				<!-- Axis labels -->
+				<text x="680" y="365" class="axis-label">θ₁ (Parâmetro 1)</text>
+				<text x="20" y="50" class="axis-label">θ₂</text>
+
+				<!-- Legend -->
+				<g style="opacity:.95">
+					<text x="420" y="60" style="font-size:13px;font-weight:600;fill:rgba(148,163,184,.9);">Legenda:</text>
+
+					<line x1="420" y1="80" x2="450" y2="80" class="sgd-path"></line>
+					<text x="465" y="85" class="svg-text">SGD (oscilante)</text>
+
+					<line x1="420" y1="110" x2="450" y2="110" class="momentum-path"></line>
+					<text x="465" y="115" class="svg-text">Momentum (rápido)</text>
+
+					<line x1="420" y1="140" x2="450" y2="140" class="adam-path"></line>
+					<text x="465" y="145" class="svg-text">Adam (adaptativo)</text>
+
+					<circle cx="435" cy="170" r="4" class="start-point"></circle>
+					<text x="465" y="175" class="svg-text">Início</text>
+				</g>
+
+				<!-- Annotations -->
+				<g style="opacity:.7">
+					<text x="160" y="50" style="font-size:10px;fill:rgba(248,113,113,.8);font-weight:600;">Muitos ziguezagues</text>
+					<text x="240" y="230" style="font-size:10px;fill:rgba(129,140,248,.8);font-weight:600;">Converge rápido</text>
+					<text x="360" y="75" style="font-size:10px;fill:rgba(52,211,153,.8);font-weight:600;">Adaptativo</text>
+				</g>
+			</svg>
+		</div>
+
+		<!-- ==================== SECTION 3: Comparison ==================== -->
+		<div class="section-label">📊 Comparação dos Otimizadores</div>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Otimizador</th>
+						<th>Ideia-Chave</th>
+						<th>Vantagem</th>
+						<th>Quando Usar</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><strong>SGD</strong></td>
+						<td>Gradiente direto</td>
+						<td>Simples, bom generaliza</td>
+						<td>Baseline, otimização final</td>
+					</tr>
+					<tr>
+						<td><strong>SGD+Momentum</strong></td>
+						<td>Velocidade acumulada</td>
+						<td>Converge mais rápido</td>
+						<td>Quase sempre melhor que SGD</td>
+					</tr>
+					<tr>
+						<td><strong>Nesterov</strong></td>
+						<td>Lookahead + momentum</td>
+						<td>Mais rápido que momentum</td>
+						<td>Quando momentum não é suficiente</td>
+					</tr>
+					<tr>
+						<td><strong>AdaGrad</strong></td>
+						<td>Learning rate por dimensão</td>
+						<td>Adapta automaticamente</td>
+						<td>Problemas com escalas variadas (sparse data)</td>
+					</tr>
+					<tr>
+						<td><strong>RMSProp</strong></td>
+						<td>Média móvel + lr adaptativo</td>
+						<td>AdaGrad sem decay a zero</td>
+						<td>RNNs, recomendado para muitos casos</td>
+					</tr>
+					<tr>
+						<td><strong>Adam</strong> ⭐</td>
+						<td>Momentum + RMSProp</td>
+						<td>Robusto, poucas tuning</td>
+						<td>Padrão: comece com Adam</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ==================== SECTION 4: Learning Rate ==================== -->
+		<div class="section-label">📈 Learning Rate e Schedules</div>
+
+		<h3>O que é Learning Rate?</h3>
+		<p>Controla o tamanho do passo durante atualização. Se <code>α</code> (alpha) é muito pequeno, converge lentamente. Se muito grande, oscila ou diverge.</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--red)">
+				<h4>🐌 LR muito baixo</h4>
+				<p>Treino progride muito lentamente. Pode ficar preso em mínimos locais. Não consegue escapar plateaus.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--red)">
+				<h4>🚀 LR muito alto</h4>
+				<p>Oscila wildly, loss diverge. Pode pular para regiões ruins. Treino instável.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent3)">
+				<h4>✓ LR "certo"</h4>
+				<p>Loss diminui suavemente e consistentemente. Nem muito rápido, nem muito lento.</p>
+			</div>
+		</div>
+
+		<h3>Learning Rate Schedules</h3>
+		<p>Ao invés de usar <code>α</code> constante, reduza progressivamente durante treino:</p>
+		<ul style="margin-left:1.5rem;margin-bottom:1rem;">
+			<li><strong>Step Decay:</strong> A cada N epochs, multiplique por 0.1 (ex: 10⁻¹, 10⁻², ...)</li>
+			<li><strong>Exponential Decay:</strong> α(t) = α₀ · e^(-kt) (decai exponencialmente)</li>
+			<li><strong>Cosine Annealing:</strong> α(t) = α₀/2 · (1 + cos(πt/T)) (começa high, decai como cosine)</li>
+			<li><strong>Warm Restarts:</strong> Reinicia lr em tempos específicos (SGDR), ajuda a escapar de mínimos locais</li>
+		</ul>
+
+		<div class="alert ao">
+			<div class="ai">💡</div>
+			<div>
+				<strong>Prática Common:</strong> Comece com learning rate relativamente alto, e deixe o schedule (ou early stopping) reduzir naturalmente. Monitore a loss: se divergir, reduz α. Se não muda muito, aumenta α ou diminui o decay.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION 5: Q&A ==================== -->
+		<div class="section-label">❓ Perguntas e Respostas</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Por que SGD oscila ao otimizar? Como Momentum resolve?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Por que oscila:</strong> Em regiões onde a curvatura varia (condição numérica ruim), gradiente aponta em direções diferentes. Um learning rate que funciona em uma direção não funciona em outra. Resultado: ziguezague.</p>
+				<p style="margin-top:.75rem;"><strong>Como Momentum resolve:</strong> Acumula velocidade em um vetor <code>v</code>. Ao invés de seguir cada gradiente isoladamente, mantém "inércia". Direções com gradiente consistente são aceleradas. Direções que oscilam se cancelam (o movimento é suavizado).</p>
+				<p style="margin-top:.75rem;"><strong>Analogia:</strong> Bola rolando em vale. Gravidade (gradiente) puxa para baixo, mas a bola não muda direção a cada passo. Continua rolando, ganha velocidade.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que Adam faz de diferente do SGD? Por que é o padrão atual?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Diferenças:</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>SGD:</strong> Mesmo learning rate para todos os parâmetros. Segue gradiente puro (ou com momentum).</li>
+					<li><strong>Adam:</strong> Learning rate adaptativo por parâmetro (como RMSProp) + momentum. Combina o melhor dos dois.</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Por que é padrão:</strong></p>
+				<ol style="margin-left:1.5rem;margin-top:.5rem;">
+					<li><strong>Robusto:</strong> Funciona bem sem muito tuning. Defaults (β₁=0.9, β₂=0.999) funcionam para quase tudo.</li>
+					<li><strong>Rápido:</strong> Converge mais rápido que SGD+momentum em muitos problemas.</li>
+					<li><strong>Adapta-se:</strong> Learning rate automático por dimensão. Não precisa ajustar manualmente.</li>
+					<li><strong>Funciona em vários domínios:</strong> CNNs, RNNs, Transformers, etc.</li>
+				</ol>
+				<p style="margin-top:.75rem;"><strong>Nota:</strong> Recentemente, SGD+momentum com bom learning rate schedule ganhou tração em alguns contextos (melhor generalização em produção), mas Adam é mais seguro para começar.</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>Qual a diferença entre AdaGrad e RMSProp?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>AdaGrad:</strong></p>
+				<div class="formula">r ← r + ∇L ⊙ ∇L</div>
+				<p>Acumula quadrado dos gradientes. Com tempo, r cresce, √r cresce, learning rate (α/√r) decai → 0.</p>
+				<p style="margin-top:.75rem;"><strong>Problema:</strong> Learning rate eventualmente desaparece. Treino fica muito lento ou para.</p>
+				<p style="margin-top:.75rem;"><strong>RMSProp:</strong></p>
+				<div class="formula">r ← ρr + (1 - ρ)∇L ⊙ ∇L</div>
+				<p>Usa média móvel exponencial. Gradientes antigos "esquecem" gradualmente. r não cresce infinito.</p>
+				<p style="margin-top:.75rem;"><strong>Vantagem:</strong> Learning rate permanece constante em média, treino não para prematuramente.</p>
+				<p style="margin-top:.75rem;"><strong>Conclusão:</strong> RMSProp é geralmente melhor. AdaGrad é útil apenas em casos específicos (sparse data, sparse gradientes).</p>
+			</div>
+		</div>
+
+		<div class="qa-item">
+			<div class="qa-q">
+				<span>O que acontece se o learning rate for muito alto? E muito baixo?</span>
+				<div class="qa-toggle">▼</div>
+			</div>
+			<div class="qa-a">
+				<p><strong>Learning Rate Muito Alto (α >> ótimo):</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Passo é muito grande. Overshoots o mínimo.</li>
+					<li>Loss oscila wildly, pode nunca convergir.</li>
+					<li>Em casos extremos, gradiente explosivo → overflow → NaN/Inf.</li>
+					<li>Treino é instável e impredizível.</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Sintoma:</strong> Ao visualizar loss vs epoch, vê spikes aleatorios, loss não diminui consistentemente.</p>
+				<p style="margin-top:.75rem;"><strong>Learning Rate Muito Baixo (α << ótimo):</strong></p>
+				<ul style="margin-left:1.5rem;margin-top:.5rem;">
+					<li>Passo é muito pequeno. Progresso lento.</li>
+					<li>Loss diminui muito gradualmente, pode levar eternidade para convergir.</li>
+					<li>Pode ficar preso em mínimos locais (não tem momentum para escapar).</li>
+					<li>Computacionalmente ineficiente.</li>
+				</ul>
+				<p style="margin-top:.75rem;"><strong>Sintoma:</strong> Loss decresce, mas tão lentamente que mal muda a cada epoch. Não termina em tempo prático.</p>
+				<p style="margin-top:.75rem;"><strong>Heurística:</strong> Comece com α = 0.001 ou 0.01. Se loss diverge, reduz. Se muito lento, aumenta. Use schedules (decay) para ficar seguro.</p>
+			</div>
+		</div>
+
+		<!-- ==================== CLOSING BLOCK ==================== -->
+		<div class="section-label">📋 Resumo do Módulo</div>
+
+		<div style="background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;">
+			<h3 style="color:var(--accent);margin-bottom:.85rem;font-size:1rem;">Resumo em 5 Linhas</h3>
+			<ol style="margin-left:1.2rem;line-height:2.1;font-size:.9rem;">
+				<li>SGD puro tem alta variância de gradiente (zigzag) e fica preso em mínimos locais/selas. Momentum suaviza: v ← ρv − α∇L; w ← w + v.</li>
+				<li>AdaGrad adapta o learning rate por parâmetro acumulando gradientes ao quadrado — parâmetros com gradiente grande ficam lentos. Problema: acúmulo cresce sempre.</li>
+				<li>RMSProp corrige AdaGrad com média móvel exponencial: cache ← decay·cache + (1−decay)·∇L². Evita que o cache cresça indefinidamente.</li>
+				<li>Adam = Momentum (1ª derivada) + RMSProp (2ª derivada adaptativa). Hiperparâmetros padrão: β₁=0.9, β₂=0.999, ε=1e-8. É o padrão da área.</li>
+				<li>Learning rate é o hiperparâmetro mais importante. Muito alto → diverge. Muito baixo → treino lento. Schedules (warmup, cosine decay) ajudam.</li>
+			</ol>
+		</div>
+
+		<div class="section-label">⚖️ Comparações Rápidas – Otimizadores</div>
+
+		<div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin:.75rem 0;">
+			<table style="width:100%;border-collapse:collapse;">
+				<thead><tr>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Otimizador</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Mecanismo</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Vantagem</th>
+					<th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Limitação</th>
+				</tr></thead>
+				<tbody>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>SGD</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">w ← w − α∇L</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Simples, generaliza bem</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Lento, oscila</td></tr>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>Momentum</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">v ← ρv − α∇L</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Converge mais rápido</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Pode overshoot</td></tr>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>AdaGrad</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">LR adaptativo por param</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Bom para dados esparsos</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">LR decai demais</td></tr>
+					<tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>RMSProp</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Média móvel de ∇²</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Corrige AdaGrad</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Sem bias correction</td></tr>
+					<tr><td style="padding:.65rem .9rem;font-size:.87rem;"><strong style="color:var(--accent3);">Adam ★</strong></td><td style="padding:.65rem .9rem;font-size:.87rem;">Momentum + RMSProp</td><td style="padding:.65rem .9rem;font-size:.87rem;">Rápido, robusto, padrão</td><td style="padding:.65rem .9rem;font-size:.87rem;">Pode generalizar menos que SGD</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="section-label">⚠️ Erros Clássicos</div>
+
+		<div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:.75rem 0;">
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Momentum e Adam são o mesmo?</strong> NÃO. Momentum usa apenas a 1ª derivada (gradiente). Adam combina Momentum (1ª) com RMSProp (2ª derivada adaptativa).</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Learning rate alto = treino rápido?</strong> NÃO necessariamente. LR alto pode causar divergência (loss explode) ou oscilação. O ótimo é o maior LR que ainda converge.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>SGD = stochastic = usa 1 sample?</strong> Na prática SGD = mini-batch SGD (usa um batch de amostras, não uma por vez). "Stochastic" refere-se à amostragem aleatória dos batches.</div></div>
+			<div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Nesterov = sempre melhor que Momentum?</strong> Nesterov faz look-ahead — calcula gradiente em posição futura. É geralmente melhor, mas a diferença prática é pequena comparada a Adam.</div></div>
+		</div>
+
+		<div class="section-label">✅ Checklist do Módulo 5</div>
+
+		<ul style="list-style:none;margin-left:0;">
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei escrever a equação de atualização do SGD com Momentum</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo por que AdaGrad degrada em treinos longos e como RMSProp corrige</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei os hiperparâmetros padrão do Adam: β₁=0.9, β₂=0.999, ε=1e-8</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Consigo comparar SGD, Momentum, AdaGrad, RMSProp e Adam</li>
+			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que acontece quando LR é muito alto (diverge) ou muito baixo (lento)</li>
+		</ul>
+
+		<!-- ==================== Navigation ==================== -->
+		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+			<div class="nav-pills">
+				<a href="dl_mod4_generalizacao.html" class="nav-pill">← M4: Generalização</a>
+				<a href="dl_mod6_arquiteturas.html" class="nav-pill">M6: Arquiteturas →</a>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
+	</footer>
+
+	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+</body>
+</html>

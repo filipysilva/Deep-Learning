@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>M1 – Introdução ao Deep Learning | ELE2346</title>
+<style>
+  :root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
+  .top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+  .back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
+  .back-btn:hover{color:var(--accent);border-color:var(--accent);}
+  .nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+  .nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+  main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+  .mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+  .mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+  .mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
+  .mod-header-block p{color:var(--muted);font-size:.95rem;}
+  .section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--text);}
+  h3{font-size:1rem;font-weight:600;color:var(--accent);margin:1.25rem 0 .5rem;}
+  h4{font-size:.92rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
+  p{margin-bottom:.7rem;line-height:1.7;}
+  .grid{display:grid;gap:1rem;}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+  .card:hover{transform:translateY(-2px);}
+  .cb{border-top:3px solid var(--accent);}
+  .cg{border-top:3px solid var(--accent3);}
+  .co{border-top:3px solid var(--warn);}
+  .cp{border-top:3px solid var(--accent2);}
+  .cr{border-top:3px solid var(--red);}
+  .alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
+  .ai{font-size:1.1rem;flex-shrink:0;}
+  .ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
+  .ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
+  .ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
+  .ar{background:rgba(248,113,113,.08);border-color:var(--red);}
+  .formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
+  code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
+  .table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;}
+  th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
+  td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(255,255,255,.02);}
+  .tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
+  .tg{background:rgba(52,211,153,.15);color:var(--accent3);}
+  .tr{background:rgba(248,113,113,.15);color:var(--red);}
+  .tb{background:rgba(56,189,248,.15);color:var(--accent);}
+  .qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+  .qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+  .qa-q:hover{background:rgba(255,255,255,.03);}
+  .qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
+  .qa-item.open .qa-a{display:block;}
+  .qa-item.open .qa-q{color:var(--accent);}
+  .qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+  .qa-item.open .qa-toggle{transform:rotate(180deg);}
+  footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+  .nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+  .nav-pill{display:inline-flex;align-items:center;gap:.35rem;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
+  .nav-pill:hover{color:var(--accent);border-color:var(--accent);}
+  @media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="deep_learning_p1.html" class="back-btn">← Início</a>
+  <span class="nav-title">ELE2346 · Módulo 1</span>
+  <span class="nav-muted">Introdução ao Deep Learning</span>
+</nav>
+
+<main>
+<div class="mod-header-block">
+  <span class="mod-badge">Módulo 1 · ELE2346</span>
+  <h1>Introdução ao Deep Learning</h1>
+  <p>Neurônio artificial, arquitetura de redes, forward pass, loss function e por que Deep Learning supera ML clássico com big data.</p>
+  <div class="nav-pills">
+    <a href="dl_mod2_cnn.html" class="nav-pill">M2 CNN →</a>
+    <a href="dl_mod3_treinamento.html" class="nav-pill">M3 Treinamento →</a>
+    <a href="dl_mod4_generalizacao.html" class="nav-pill">M4 Generalização →</a>
+  </div>
+</div>
+
+<!-- TEORIA -->
+<div class="section-label">🧠 Teoria</div>
+
+<div class="grid g2">
+<div>
+  <h3>O que é uma Rede Neural Artificial?</h3>
+  <p>Uma rede neural artificial é um sistema computacional vagamente inspirado no cérebro biológico. Ela é composta por <strong>neurônios artificiais</strong> organizados em <strong>camadas</strong>, conectados por <strong>pesos</strong> (parâmetros aprendíveis).</p>
+  <p>O cérebro tem ~86 bilhões de neurônios biológicos com sinapses (conexões). A rede artificial usa uma versão matematicamente simplificada desse princípio.</p>
+
+  <h3>Anatomia de um Neurônio Artificial</h3>
+  <div class="formula">saída = f(w₁x₁ + w₂x₂ + ... + wₙxₙ + b)
+       = f(W·x + b)</div>
+  <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem;">
+    <li style="font-size:.88rem;padding:.4rem .6rem;background:var(--surface);border-radius:6px;"><code>x</code> → entradas (features do dado)</li>
+    <li style="font-size:.88rem;padding:.4rem .6rem;background:var(--surface);border-radius:6px;"><code>W</code> → pesos (o que a rede aprende)</li>
+    <li style="font-size:.88rem;padding:.4rem .6rem;background:var(--surface);border-radius:6px;"><code>b</code> → bias (desloca a ativação)</li>
+    <li style="font-size:.88rem;padding:.4rem .6rem;background:var(--surface);border-radius:6px;"><code>f</code> → função de ativação (não-linearidade)</li>
+  </ul>
+  <div class="alert ab" style="margin-top:.75rem"><span class="ai">💡</span><div>O <strong>bias</strong> permite ao neurônio ativar mesmo quando todas as entradas são zero — é como o "intercept" de uma regressão linear.</div></div>
+</div>
+
+<div>
+  <h3>Arquitetura em Camadas</h3>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:.75rem;">
+    <svg viewBox="0 0 360 200" width="100%">
+      <text x="40" y="18" text-anchor="middle" fill="#94a3b8" font-size="10">Entrada</text>
+      <circle cx="40" cy="55" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/><text x="40" y="59" text-anchor="middle" fill="#38bdf8" font-size="9">x₁</text>
+      <circle cx="40" cy="100" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/><text x="40" y="104" text-anchor="middle" fill="#38bdf8" font-size="9">x₂</text>
+      <circle cx="40" cy="145" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/><text x="40" y="149" text-anchor="middle" fill="#38bdf8" font-size="9">x₃</text>
+      <text x="155" y="18" text-anchor="middle" fill="#94a3b8" font-size="10">Ocultas</text>
+      <circle cx="130" cy="45" r="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+      <circle cx="130" cy="85" r="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+      <circle cx="130" cy="125" r="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+      <circle cx="130" cy="165" r="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+      <circle cx="210" cy="65" r="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+      <circle cx="210" cy="105" r="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+      <circle cx="210" cy="145" r="14" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+      <text x="310" y="18" text-anchor="middle" fill="#94a3b8" font-size="10">Saída</text>
+      <circle cx="310" cy="100" r="16" fill="#38bdf8" opacity=".9"/>
+      <text x="310" y="104" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">ŷ</text>
+      <g stroke="#334155" stroke-width="0.7" opacity="0.5">
+        <line x1="54" y1="55" x2="116" y2="45"/><line x1="54" y1="55" x2="116" y2="85"/><line x1="54" y1="55" x2="116" y2="125"/><line x1="54" y1="55" x2="116" y2="165"/>
+        <line x1="54" y1="100" x2="116" y2="45"/><line x1="54" y1="100" x2="116" y2="85"/><line x1="54" y1="100" x2="116" y2="125"/><line x1="54" y1="100" x2="116" y2="165"/>
+        <line x1="54" y1="145" x2="116" y2="45"/><line x1="54" y1="145" x2="116" y2="85"/><line x1="54" y1="145" x2="116" y2="125"/><line x1="54" y1="145" x2="116" y2="165"/>
+        <line x1="144" y1="45" x2="196" y2="65"/><line x1="144" y1="45" x2="196" y2="105"/><line x1="144" y1="45" x2="196" y2="145"/>
+        <line x1="144" y1="85" x2="196" y2="65"/><line x1="144" y1="85" x2="196" y2="105"/><line x1="144" y1="85" x2="196" y2="145"/>
+        <line x1="144" y1="125" x2="196" y2="65"/><line x1="144" y1="125" x2="196" y2="105"/><line x1="144" y1="125" x2="196" y2="145"/>
+        <line x1="144" y1="165" x2="196" y2="65"/><line x1="144" y1="165" x2="196" y2="105"/><line x1="144" y1="165" x2="196" y2="145"/>
+        <line x1="224" y1="65" x2="294" y2="100"/><line x1="224" y1="105" x2="294" y2="100"/><line x1="224" y1="145" x2="294" y2="100"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card cb">
+    <h4 style="margin-top:0;color:var(--text)">Hierarquia de Features (CNN)</h4>
+    <div style="display:flex;gap:.4rem;align-items:center;margin-top:.5rem;flex-wrap:wrap;">
+      <div style="text-align:center;flex:1;min-width:60px"><div style="background:rgba(56,189,248,.12);border-radius:6px;padding:.4rem;font-size:.75rem;color:var(--accent)">L1</div><div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">Bordas</div></div>
+      <span style="color:var(--border)">→</span>
+      <div style="text-align:center;flex:1;min-width:60px"><div style="background:rgba(129,140,248,.12);border-radius:6px;padding:.4rem;font-size:.75rem;color:var(--accent2)">L2</div><div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">Texturas</div></div>
+      <span style="color:var(--border)">→</span>
+      <div style="text-align:center;flex:1;min-width:60px"><div style="background:rgba(52,211,153,.12);border-radius:6px;padding:.4rem;font-size:.75rem;color:var(--accent3)">L3</div><div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">Partes</div></div>
+      <span style="color:var(--border)">→</span>
+      <div style="text-align:center;flex:1;min-width:60px"><div style="background:rgba(251,146,60,.12);border-radius:6px;padding:.4rem;font-size:.75rem;color:var(--warn)">Lf</div><div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">Objetos</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section-label">📊 Comparativos</div>
+
+<h2>DL vs. Machine Learning Clássico</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Aspecto</th><th>ML Clássico</th><th>Deep Learning</th></tr></thead>
+<tbody>
+<tr><td>Extração de features</td><td>Manual (feature engineering)</td><td>Automática (feature learning)</td></tr>
+<tr><td>Volume de dados</td><td>Funciona com poucos dados</td><td>Melhora com muito dado (escala)</td></tr>
+<tr><td>Imagens / voz / texto</td><td>Precisa de representação manual</td><td>Aprende diretamente do raw data</td></tr>
+<tr><td>Interpretabilidade</td><td>Alta (SVM, árvore de decisão)</td><td>Baixa ("caixa preta")</td></tr>
+<tr><td>Custo computacional</td><td>Baixo</td><td>Alto (GPU / TPU necessária)</td></tr>
+<tr><td>Comportamento com big data</td><td>Plateia performance</td><td>Continua melhorando</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Terminologia Fundamental</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Termo</th><th>Definição simples</th><th>Analogia</th></tr></thead>
+<tbody>
+<tr><td><strong>Parâmetro (W, b)</strong></td><td>Valor aprendível da rede</td><td>Knobs de um sintetizador</td></tr>
+<tr><td><strong>Hiperparâmetro</strong></td><td>Configuração definida antes do treino</td><td>Temperatura do forno: você define</td></tr>
+<tr><td><strong>Forward pass</strong></td><td>Calcular saída da rede dado entrada atual</td><td>Fazer a prova</td></tr>
+<tr><td><strong>Loss / Perda</strong></td><td>Número que mede o erro da previsão</td><td>Nota da prova: 0=perfeito, alto=errado</td></tr>
+<tr><td><strong>Backward pass</strong></td><td>Calcular gradientes da loss em relação a W</td><td>Revisar onde errou</td></tr>
+<tr><td><strong>Época (epoch)</strong></td><td>Uma passagem completa pelos dados de treino</td><td>Ler o livro inteiro uma vez</td></tr>
+<tr><td><strong>Batch</strong></td><td>Subconjunto dos dados usado em um update</td><td>Estudar por capítulos</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-label">❓ Questões Conceituais P1</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q1. Por que redes neurais precisam de funções de ativação não-lineares? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p>Sem funções de ativação não-lineares, uma rede neural com qualquer número de camadas colapsa para uma simples <strong>transformação linear</strong>: <code>W₃(W₂(W₁x)) = W_eff · x</code>. Isso significa que uma rede profunda linear é matematicamente equivalente a uma única camada. Ela não conseguiria aprender padrões não-lineares — bordas curvas, rostos, objetos. As ativações (ReLU, sigmoid, tanh) introduzem não-linearidade, permitindo à rede aprender qualquer função contínua (teorema da aproximação universal).</p>
+    <div class="alert ag"><span class="ai">🔑</span><div>A não-linearidade é o que separa Deep Learning de regressão linear. Sem ela, profundidade é inútil.</div></div>
+  </div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q2. O que é o bias de um neurônio e para que serve? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p>O bias (<code>b</code>) é um parâmetro adicional que permite ao neurônio "ativar" mesmo quando todas as entradas são zero. Sem bias, a função de ativação sempre passaria pela origem, o que limita severamente o que a rede pode aprender.</p>
+    <p>Analogia: em y = ax + b (reta), o bias é o "b" — desloca a reta verticalmente. O neurônio com bias pode aprender a disparar com qualquer threshold, não só quando W·x > 0.</p>
+  </div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q3. Por que "deep" learning funciona melhor que redes rasas com mais dados? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p>A profundidade permite aprender <strong>representações hierárquicas</strong>. Em vez de aprender a resposta final diretamente, a rede aprende conceitos progressivamente mais abstratos:</p>
+    <p>• Camadas iniciais: bordas, gradientes, pontos de contraste (baixo nível)</p>
+    <p>• Camadas intermediárias: texturas, cantos, padrões simples</p>
+    <p>• Camadas finais: partes de objetos, faces, objetos completos</p>
+    <p>Essa hierarquia permite ao modelo compor features simples em features complexas de forma eficiente. Uma rede rasa precisaria de muito mais neurônios para aprender as mesmas representações que uma rede profunda constrói composicionalmente.</p>
+  </div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q4. O que é feature learning automático e por que é a grande vantagem do DL? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p>Em ML clássico, você precisa manualmente decidir quais features extrair — para reconhecer rostos, você programaria detectors de olhos, nariz, boca. Esse processo é lento, requer expertise de domínio e frequentemente deixa informações valiosas de fora.</p>
+    <p>Em Deep Learning, a própria rede aprende quais features extrair a partir dos dados brutos. Você não diz "olhe para bordas e texturas" — a rede descobre que bordas e texturas são úteis sozinha, durante o treinamento. Isso significa que o mesmo framework (uma CNN) funciona para reconhecer rostos, detectar doenças em raio-X ou classificar galáxias — sem reprogramação.</p>
+  </div>
+</div>
+
+<!-- ==================== CLOSING BLOCK ==================== -->
+<div class="section-label">📋 Resumo do Módulo</div>
+
+<div style="background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;">
+  <h3 style="color:var(--accent);margin-bottom:.85rem;font-size:1rem;">Resumo em 5 Linhas</h3>
+  <ol style="margin-left:1.2rem;line-height:2.1;font-size:.9rem;">
+    <li>Um neurônio artificial computa <code>saída = f(W·x + b)</code>: produto escalar dos pesos com as entradas, mais bias, passado por uma ativação não-linear.</li>
+    <li>Sem funções de ativação não-lineares, uma rede profunda colapsa para uma única transformação linear — incapaz de aprender padrões complexos.</li>
+    <li>Redes profundas aprendem representações hierárquicas: bordas → texturas → partes → objetos. Cada camada abstrai mais do que a anterior.</li>
+    <li>A grande vantagem sobre ML clássico: feature learning automático — a rede descobre quais features extrair, sem engenharia manual.</li>
+    <li>Hiperparâmetros (learning rate, n° camadas) são definidos antes do treino; parâmetros (W, b) são aprendidos durante o treino via gradiente.</li>
+  </ol>
+</div>
+
+<div class="section-label">⚠️ Erros Clássicos</div>
+
+<div class="grid g2">
+  <div class="alert ar"><span class="ai">❌</span><div><strong>Confundir parâmetro com hiperparâmetro:</strong> Parâmetros (W, b) são aprendidos pelo gradiente. Hiperparâmetros (learning rate, batch size, n° camadas) são definidos por você antes do treino.</div></div>
+  <div class="alert ar"><span class="ai">❌</span><div><strong>"Rede mais profunda = sempre melhor":</strong> Falso. Mais camadas podem causar overfitting, vanishing gradient e custo computacional maior sem ganho de performance.</div></div>
+  <div class="alert ar"><span class="ai">❌</span><div><strong>Ativação linear nas camadas ocultas:</strong> Uma rede com ativações lineares em todas as camadas é matematicamente equivalente a uma única camada linear.</div></div>
+  <div class="alert ar"><span class="ai">❌</span><div><strong>Esquecer o bias:</strong> Sem bias, o neurônio não pode aprender thresholds arbitrários — só pode ativar quando W·x &gt; 0, limitando severamente a expressividade.</div></div>
+</div>
+
+<div class="section-label">✅ Checklist do Módulo 1</div>
+
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei escrever a equação de um neurônio artificial com W, x, b e f</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Equação:</strong> <code>saída = f(W·x + b)</code></p><p style="margin-top:.5rem;"><strong>W</strong> = pesos (determinam o peso de cada entrada). <strong>x</strong> = vetor de entradas. <strong>b</strong> = bias (desloca a função, permite ativar mesmo com x=0). <strong>f</strong> = função de ativação não-linear (ReLU, Sigmoid, Tanh...).</p><p style="margin-top:.5rem;">Sem f não-linear, qualquer rede profunda colapsa para uma transformação linear.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Entendo por que ativações não-lineares são obrigatórias</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p>Sem ativações não-lineares: <code>W₃(W₂(W₁x)) = W_eff·x</code> — N camadas viram 1 camada linear. Isso limita a rede a separar apenas classes linearmente separáveis.</p><p style="margin-top:.5rem;">Com não-linearidade: cada camada pode aprender funções complexas (bordas curvas, texturas, faces). Teorema da aproximação universal: rede com 1 camada oculta não-linear pode aproximar qualquer função contínua.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei a diferença entre parâmetro e hiperparâmetro</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Parâmetros (W, b):</strong> Aprendidos pelo gradiente durante o treino. Inicializados aleatoriamente, ajustados via backpropagation. A rede aprende esses valores sozinha.</p><p style="margin-top:.5rem;"><strong>Hiperparâmetros (learning rate, batch size, nº camadas, dropout rate):</strong> Definidos por você antes do treino. O gradiente não os ajusta — você precisa fazer isso via busca manual, grid search ou validação.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Consigo explicar a hierarquia de features em redes profundas</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p>Camadas iniciais aprendem features de baixo nível: bordas, gradientes de cor, pontos de contraste. Camadas intermediárias: texturas, cantos, padrões simples. Camadas finais: partes de objetos (rodas, olhos), objetos completos (carro, rosto).</p><p style="margin-top:.5rem;">Cada camada usa a saída da anterior como entrada, construindo abstrações progressivamente mais complexas. Isso é <em>composicionalidade</em> — o poder de Deep Learning.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei comparar DL vs ML clássico em pelo menos 4 aspectos</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>1. Features:</strong> ML clássico = feature engineering manual. DL = feature learning automático (a rede descobre sozinha).</p><p><strong>2. Dados:</strong> ML clássico funciona com poucos dados, plateia cedo. DL melhora continuamente com mais dados.</p><p><strong>3. Tipo de dado:</strong> ML precisa de representação estruturada. DL aprende diretamente de imagens brutas, áudio, texto.</p><p><strong>4. Interpretabilidade:</strong> ML (SVM, árvore) = alta. DL = baixa ("caixa preta").</p><p><strong>5. Custo:</strong> ML = baixo. DL = alto (GPU/TPU necessária).</p></div>
+</div>
+
+<div class="nav-pills" style="margin-top:2rem;">
+  <a href="deep_learning_p1.html" class="nav-pill">← Hub P1</a>
+  <a href="dl_mod2_cnn.html" class="nav-pill">M2 CNN →</a>
+</div>
+</main>
+<footer>ELE2346 · Módulo 1 · <a href="deep_learning_p1.html">← Voltar ao início</a></footer>
+<script>
+document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));
+</script>
+</body>
+</html>

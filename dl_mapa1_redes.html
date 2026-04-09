@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental 1: Redes Neurais e CNNs - ELE2346 Deep Learning</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --card: #263347;
+            --border: #334155;
+            --accent: #38bdf8;
+            --accent2: #818cf8;
+            --accent3: #34d399;
+            --warn: #fb923c;
+            --red: #f87171;
+            --yellow: #fbbf24;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg) 0%, #1a1f35 100%);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 15px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-back:hover {
+            background: var(--accent);
+            transform: translateX(-4px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mapa-container {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            min-height: 600px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .node-text {
+            font-size: 12px;
+            font-weight: 500;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+
+        .node-center-text {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .node-main-text {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .node-sub-text {
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        /* Ideias que não pode esquecer */
+        .ideias-destaque {
+            background: rgba(251, 146, 60, 0.1);
+            border: 2px solid var(--warn);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .ideias-titulo {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--warn);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ideias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .idea-item {
+            background: rgba(251, 146, 60, 0.05);
+            border-left: 4px solid var(--warn);
+            padding: 15px;
+            border-radius: 6px;
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .pontos-chave {
+            margin-bottom: 40px;
+        }
+
+        .pontos-titulo {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.05);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(56, 189, 248, 0.15);
+        }
+
+        .card.accent {
+            border-color: var(--border);
+        }
+
+        .card.accent:hover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.05);
+            box-shadow: 0 12px 24px rgba(56, 189, 248, 0.15);
+        }
+
+        .card.accent2 {
+            border-color: var(--border);
+        }
+
+        .card.accent2:hover {
+            border-color: var(--accent2);
+            background: rgba(129, 140, 248, 0.05);
+            box-shadow: 0 12px 24px rgba(129, 140, 248, 0.15);
+        }
+
+        .card.accent3 {
+            border-color: var(--border);
+        }
+
+        .card.accent3:hover {
+            border-color: var(--accent3);
+            background: rgba(52, 211, 153, 0.05);
+            box-shadow: 0 12px 24px rgba(52, 211, 153, 0.15);
+        }
+
+        .card.warn {
+            border-color: var(--border);
+        }
+
+        .card.warn:hover {
+            border-color: var(--warn);
+            background: rgba(251, 146, 60, 0.05);
+            box-shadow: 0 12px 24px rgba(251, 146, 60, 0.15);
+        }
+
+        .card.red {
+            border-color: var(--border);
+        }
+
+        .card.red:hover {
+            border-color: var(--red);
+            background: rgba(248, 113, 113, 0.05);
+            box-shadow: 0 12px 24px rgba(248, 113, 113, 0.15);
+        }
+
+        .card-titulo {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-icone {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .card.accent .card-icone {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent);
+        }
+
+        .card.accent2 .card-icone {
+            background: rgba(129, 140, 248, 0.2);
+            color: var(--accent2);
+        }
+
+        .card.accent3 .card-icone {
+            background: rgba(52, 211, 153, 0.2);
+            color: var(--accent3);
+        }
+
+        .card.warn .card-icone {
+            background: rgba(251, 146, 60, 0.2);
+            color: var(--warn);
+        }
+
+        .card.red .card-icone {
+            background: rgba(248, 113, 113, 0.2);
+            color: var(--red);
+        }
+
+        .card-texto {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .card-lista {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .card-lista li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .card-lista li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Tabela de Arquiteturas */
+        .tabela-arquiteturas {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        .tabela-arquiteturas table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .tabela-arquiteturas th {
+            background: var(--card);
+            padding: 15px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--accent);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tabela-arquiteturas td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .tabela-arquiteturas tr:hover {
+            background: rgba(56, 189, 248, 0.03);
+        }
+
+        .tabela-titulo {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--accent3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tabela-container {
+            margin-bottom: 40px;
+        }
+
+        .conexoes {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .conexoes-titulo {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--accent2);
+        }
+
+        .conexao-item {
+            margin-bottom: 16px;
+            padding: 12px;
+            background: var(--surface);
+            border-left: 4px solid var(--accent2);
+            border-radius: 4px;
+        }
+
+        .conexao-titulo {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .conexao-texto {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--accent2);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ideias-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mapa-container {
+                padding: 15px;
+            }
+
+            .tabela-arquiteturas {
+                font-size: 12px;
+            }
+
+            .tabela-arquiteturas th,
+            .tabela-arquiteturas td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navegação -->
+        <nav>
+            <a href="deep_learning_p1.html" class="nav-back">← Início</a>
+            <span class="breadcrumb">ELE2346 Deep Learning / Mapas Mentais</span>
+        </nav>
+
+        <!-- Header -->
+        <header>
+            <h1>🧠 Redes Neurais + CNNs</h1>
+            <p class="description">
+                Explorando a arquitetura fundamental do Deep Learning: do neurônio artificial até as redes convolucionais modernas e suas aplicações
+            </p>
+        </header>
+
+        <!-- Mapa Mental SVG Expandido -->
+        <div class="mapa-container">
+            <svg viewBox="0 0 1300 800" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Centro: Redes Neurais + CNNs -->
+                <circle cx="575" cy="375" r="48" fill="#38bdf8" opacity="0.2" filter="url(#glow)"/>
+                <rect x="520" y="340" width="110" height="70" rx="8" fill="#263347" stroke="#38bdf8" stroke-width="3"/>
+                <text x="575" y="373" class="node-text node-center-text" fill="#38bdf8">Redes Neurais</text>
+                <text x="575" y="390" class="node-text node-center-text" fill="#38bdf8">+ CNNs</text>
+
+                <!-- ===== RAMO 1: Neurônio Artificial (ACCENT - Azul) ===== -->
+                <path d="M 475,350 Q 330,310 220,260" stroke="#38bdf8" stroke-width="2" fill="none"/>
+
+                <rect x="140" y="210" width="150" height="70" rx="8" fill="#263347" stroke="#38bdf8" stroke-width="2"/>
+                <text x="215" y="250" class="node-text node-main-text" fill="#38bdf8">Neurônio Artificial</text>
+
+                <rect x="50" y="310" width="100" height="45" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="100" y="335" class="node-text node-sub-text" fill="#94a3b8">Pesos (w)</text>
+
+                <rect x="170" y="310" width="100" height="45" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="220" y="335" class="node-text node-sub-text" fill="#94a3b8">Bias (b)</text>
+
+                <rect x="10" y="390" width="120" height="45" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="70" y="415" class="node-text node-sub-text" fill="#94a3b8">Produto Escalar</text>
+
+                <rect x="150" y="390" width="120" height="45" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="210" y="415" class="node-text node-sub-text" fill="#94a3b8">Ativação f(x)</text>
+
+                <!-- ===== RAMO 2: Arquitetura MLP (ACCENT2 - Roxo) ===== -->
+                <path d="M 475,400 Q 350,420 280,450" stroke="#818cf8" stroke-width="2" fill="none"/>
+
+                <rect x="130" y="440" width="130" height="70" rx="8" fill="#263347" stroke="#818cf8" stroke-width="2"/>
+                <text x="195" y="480" class="node-text node-main-text" fill="#818cf8">Arquitetura</text>
+                <text x="195" y="497" class="node-text node-main-text" fill="#818cf8">(MLP)</text>
+
+                <rect x="40" y="540" width="100" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="90" y="565" class="node-text node-sub-text" fill="#94a3b8">Camadas</text>
+
+                <rect x="160" y="540" width="110" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="215" y="565" class="node-text node-sub-text" fill="#94a3b8">Forward Pass</text>
+
+                <rect x="290" y="540" width="130" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="355" y="565" class="node-text node-sub-text" fill="#94a3b8">Hierarquia Features</text>
+
+                <!-- ===== RAMO 3: Backpropagation (RED) ===== -->
+                <path d="M 520,410 Q 450,480 400,540" stroke="#f87171" stroke-width="2" fill="none"/>
+
+                <rect x="300" y="560" width="140" height="70" rx="8" fill="#263347" stroke="#f87171" stroke-width="2"/>
+                <text x="370" y="600" class="node-text node-main-text" fill="#f87171">Backprop</text>
+                <text x="370" y="617" class="node-text node-main-text" fill="#f87171">+ Gates</text>
+
+                <rect x="260" y="670" width="100" height="45" rx="6" fill="#263347" stroke="#f87171" stroke-width="1.5"/>
+                <text x="310" y="695" class="node-text node-sub-text" fill="#94a3b8">Chain Rule</text>
+
+                <rect x="380" y="670" width="100" height="45" rx="6" fill="#263347" stroke="#f87171" stroke-width="1.5"/>
+                <text x="430" y="695" class="node-text node-sub-text" fill="#94a3b8">Add Gate</text>
+
+                <rect x="500" y="670" width="100" height="45" rx="6" fill="#263347" stroke="#f87171" stroke-width="1.5"/>
+                <text x="550" y="695" class="node-text node-sub-text" fill="#94a3b8">Mul Gate</text>
+
+                <!-- ===== RAMO 4: Funções de Ativação (YELLOW) ===== -->
+                <path d="M 630,410 Q 700,480 750,540" stroke="#fbbf24" stroke-width="2" fill="none"/>
+
+                <rect x="720" y="560" width="140" height="70" rx="8" fill="#263347" stroke="#fbbf24" stroke-width="2"/>
+                <text x="790" y="600" class="node-text node-main-text" fill="#fbbf24">Funções de</text>
+                <text x="790" y="617" class="node-text node-main-text" fill="#fbbf24">Ativação</text>
+
+                <rect x="680" y="670" width="90" height="45" rx="6" fill="#263347" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="725" y="695" class="node-text node-sub-text" fill="#94a3b8">Sigmoid</text>
+
+                <rect x="790" y="670" width="90" height="45" rx="6" fill="#263347" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="835" y="695" class="node-text node-sub-text" fill="#94a3b8">Tanh</text>
+
+                <rect x="900" y="670" width="90" height="45" rx="6" fill="#263347" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="945" y="695" class="node-text node-sub-text" fill="#94a3b8">ReLU</text>
+
+                <rect x="1010" y="670" width="110" height="45" rx="6" fill="#263347" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="1065" y="695" class="node-text node-sub-text" fill="#94a3b8">Leaky ReLU</text>
+
+                <!-- ===== RAMO 5: CNN (ACCENT3 - Verde) ===== -->
+                <path d="M 650,410 Q 750,380 820,340" stroke="#34d399" stroke-width="2" fill="none"/>
+
+                <rect x="790" y="250" width="120" height="70" rx="8" fill="#263347" stroke="#34d399" stroke-width="2"/>
+                <text x="850" y="290" class="node-text node-main-text" fill="#34d399">CNN</text>
+
+                <rect x="680" y="80" width="90" height="45" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
+                <text x="725" y="105" class="node-text node-sub-text" fill="#94a3b8">Convolução</text>
+
+                <rect x="790" y="60" width="80" height="45" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
+                <text x="830" y="85" class="node-text node-sub-text" fill="#94a3b8">Filtros</text>
+
+                <rect x="890" y="80" width="80" height="45" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
+                <text x="930" y="105" class="node-text node-sub-text" fill="#94a3b8">Stride</text>
+
+                <rect x="600" y="140" width="100" height="45" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
+                <text x="650" y="165" class="node-text node-sub-text" fill="#94a3b8">Max Pooling</text>
+
+                <rect x="720" y="140" width="100" height="45" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
+                <text x="770" y="165" class="node-text node-sub-text" fill="#94a3b8">Padding</text>
+
+                <rect x="840" y="140" width="110" height="45" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
+                <text x="895" y="165" class="node-text node-sub-text" fill="#94a3b8">Feature Maps</text>
+
+                <!-- ===== RAMO 6: Arquiteturas Famosas (WARN - Laranja) ===== -->
+                <path d="M 630,340 Q 800,280 900,200" stroke="#fb923c" stroke-width="2" fill="none"/>
+
+                <rect x="890" y="100" width="160" height="80" rx="8" fill="#263347" stroke="#fb923c" stroke-width="2"/>
+                <text x="970" y="135" class="node-text node-main-text" fill="#fb923c">Arquiteturas</text>
+                <text x="970" y="152" class="node-text node-main-text" fill="#fb923c">Famosas</text>
+
+                <rect x="920" y="210" width="70" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="955" y="235" class="node-text node-sub-text" fill="#94a3b8">LeNet</text>
+
+                <rect x="1010" y="210" width="70" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="1045" y="235" class="node-text node-sub-text" fill="#94a3b8">AlexNet</text>
+
+                <rect x="840" y="290" width="70" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="875" y="315" class="node-text node-sub-text" fill="#94a3b8">ZFNet</text>
+
+                <rect x="930" y="290" width="70" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="965" y="315" class="node-text node-sub-text" fill="#94a3b8">VGG</text>
+
+                <rect x="1020" y="290" width="90" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="1065" y="315" class="node-text node-sub-text" fill="#94a3b8">GoogLeNet</text>
+
+                <rect x="1110" y="340" width="70" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
+                <text x="1145" y="365" class="node-text node-sub-text" fill="#94a3b8">ResNet</text>
+
+                <!-- Legenda -->
+                <g transform="translate(10, 620)">
+                    <rect x="0" y="0" width="280" height="145" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+                    <text x="10" y="20" class="node-text" fill="var(--text)" font-weight="700" font-size="13">LEGENDA</text>
+
+                    <circle cx="15" cy="45" r="4" fill="#38bdf8"/>
+                    <text x="25" y="49" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">Neurônio Artificial</text>
+
+                    <circle cx="15" cy="65" r="4" fill="#818cf8"/>
+                    <text x="25" y="69" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">Arquitetura MLP</text>
+
+                    <circle cx="15" cy="85" r="4" fill="#f87171"/>
+                    <text x="25" y="89" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">Backpropagation</text>
+
+                    <circle cx="15" cy="105" r="4" fill="#fbbf24"/>
+                    <text x="25" y="109" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">Funções Ativação</text>
+
+                    <circle cx="15" cy="125" r="4" fill="#34d399"/>
+                    <text x="25" y="129" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">CNN</text>
+
+                    <circle cx="15" cy="145" r="4" fill="#fb923c"/>
+                    <text x="25" y="149" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">Arquiteturas Famosas</text>
+
+                    <circle cx="170" cy="45" r="4" fill="var(--muted)"/>
+                    <text x="180" y="49" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">Componente</text>
+
+                    <circle cx="170" cy="65" r="4" fill="var(--muted)"/>
+                    <text x="180" y="69" class="node-text" fill="var(--muted)" font-size="11" text-anchor="start">Sub-conceito</text>
+                </g>
+            </svg>
+        </div>
+
+        <!-- ===== Ideias que Não Pode Esquecer ===== -->
+        <div class="ideias-destaque">
+            <h2 class="ideias-titulo">⚡ 3 Ideias que Não Pode Esquecer</h2>
+            <div class="ideias-grid">
+                <div class="idea-item">
+                    <strong>CNN Compartilha Pesos:</strong> O mesmo filtro percorre toda a imagem (convolução espacial) → muito menos parâmetros que fully connected. Isso reduz overfitting e facilita o aprendizado.
+                </div>
+                <div class="idea-item">
+                    <strong>Backprop é Distribuição:</strong> A regra da cadeia distribui gradientes através da rede. Add gate = distribuidor, mul gate = switcher (amplifica/atenua), max gate = roteador (passa gradiente do máximo).
+                </div>
+                <div class="idea-item">
+                    <strong>Skip Connections Resolvem:</strong> ResNet: H(x) = F(x) + x aprende o resíduo, não a função completa. Isso previne vanishing gradients e permite treinar redes muito mais profundas sem degradação.
+                </div>
+            </div>
+        </div>
+
+        <!-- Pontos-Chave por Ramo -->
+        <div class="pontos-chave">
+            <h2 class="pontos-titulo">📌 Pontos-Chave por Ramo</h2>
+            <div class="cards-grid">
+                <!-- Card 1: Neurônio -->
+                <div class="card accent">
+                    <div class="card-titulo">
+                        <span class="card-icone">1</span>
+                        Neurônio Artificial
+                    </div>
+                    <p class="card-texto">Unidade computacional básica inspirada em neurônios biológicos.</p>
+                    <ul class="card-lista">
+                        <li>Entrada: y = f(w·x + b)</li>
+                        <li>Pesos (w) controlam força da conexão</li>
+                        <li>Bias (b) permite deslocamento da função</li>
+                        <li>Função ativação (f) introduz não-linearidade</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Arquitetura MLP -->
+                <div class="card accent2">
+                    <div class="card-titulo">
+                        <span class="card-icone">2</span>
+                        Arquitetura (MLP)
+                    </div>
+                    <p class="card-texto">Disposição em camadas que processam informações hierarquicamente.</p>
+                    <ul class="card-lista">
+                        <li>Forward pass: dados progridem camada a camada</li>
+                        <li>Camadas ocultas extraem features abstratas</li>
+                        <li>Aprende representações hierárquicas</li>
+                        <li>Depth → poder expressivo; width → capacidade</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: CNN -->
+                <div class="card accent3">
+                    <div class="card-titulo">
+                        <span class="card-icone">3</span>
+                        Redes Convolucionais
+                    </div>
+                    <p class="card-texto">Otimizadas para dados com estrutura espacial (imagens).</p>
+                    <ul class="card-lista">
+                        <li>Filtros convoluem sobre espaço 2D</li>
+                        <li>Stride: passo da convolução</li>
+                        <li>Padding: preserva dimensionalidade</li>
+                        <li>Max pooling reduz dimensionalidade mantendo features</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Backpropagation e Gates -->
+                <div class="card red">
+                    <div class="card-titulo">
+                        <span class="card-icone">4</span>
+                        Backprop e Gates
+                    </div>
+                    <p class="card-texto">Propagação de gradientes through-the-network via regra da cadeia.</p>
+                    <ul class="card-lista">
+                        <li>Add gate: distribui gradiente para ambas entradas</li>
+                        <li>Mul gate: atua como switcher (∂L/∂x1 = ∂L/∂y × x2)</li>
+                        <li>Max gate: roteador (passa gradiente apenas do máximo)</li>
+                        <li>Chain rule: ∂L/∂w = ∂L/∂y × ∂y/∂w</li>
+                    </ul>
+                </div>
+
+                <!-- Card 5: Funções de Ativação -->
+                <div class="card warn">
+                    <div class="card-titulo">
+                        <span class="card-icone">5</span>
+                        Funções de Ativação
+                    </div>
+                    <p class="card-texto">Introduzem não-linearidade permitindo aprender padrões complexos.</p>
+                    <ul class="card-lista">
+                        <li><strong>Sigmoid:</strong> [0,1], causa vanishing gradients em camadas profundas</li>
+                        <li><strong>Tanh:</strong> [-1,1], melhor que sigmoid, ainda vanishing gradients</li>
+                        <li><strong>ReLU:</strong> max(0,x), padrão moderno, computacionalmente eficiente</li>
+                        <li><strong>Leaky ReLU:</strong> deixa gradiente passa para x<0, evita neurônios mortos</li>
+                    </ul>
+                </div>
+
+                <!-- Card 6: Arquiteturas Modernas -->
+                <div class="card warn">
+                    <div class="card-titulo">
+                        <span class="card-icone">6</span>
+                        Arquiteturas Modernas
+                    </div>
+                    <p class="card-texto">Designs que revolucionaram visão computacional.</p>
+                    <ul class="card-lista">
+                        <li>LeNet (1998): primeiro CNN prático</li>
+                        <li>AlexNet (2012): início Deep Learning, ReLU + dropout</li>
+                        <li>ResNet (2015): skip connections, redes muito profundas</li>
+                        <li>Cada iteração mais profunda, mais eficiente, menor erro</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de Arquiteturas Famosas -->
+        <div class="tabela-container">
+            <h2 class="tabela-titulo">📊 Comparação de Arquiteturas CNN</h2>
+            <div class="tabela-arquiteturas">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Arquitetura</th>
+                            <th>Ano</th>
+                            <th>Inovação Principal</th>
+                            <th>Camadas/Parâmetros</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>LeNet-5</strong></td>
+                            <td>1998</td>
+                            <td>Primeira CNN bem-sucedida para reconhecimento de dígitos</td>
+                            <td>7 camadas / 60K params</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AlexNet</strong></td>
+                            <td>2012</td>
+                            <td>ReLU, dropout, GPU acceleration, ganhou ImageNet</td>
+                            <td>8 camadas / 60M params</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ZFNet</strong></td>
+                            <td>2013</td>
+                            <td>Visualização de features, ajustes em arquitetura</td>
+                            <td>8 camadas / 60M params</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VGGNet</strong></td>
+                            <td>2014</td>
+                            <td>Arquitetura simples e profunda com filtros 3×3</td>
+                            <td>16-19 camadas / 138M params</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GoogLeNet</strong></td>
+                            <td>2014</td>
+                            <td>Inception modules, paralelização de caminhos</td>
+                            <td>22 camadas / 4M params</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ResNet-50</strong></td>
+                            <td>2015</td>
+                            <td>Skip connections, aprende resíduos, até 152 camadas</td>
+                            <td>50-152 camadas / 26M params</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Conexões entre Conceitos -->
+        <div class="conexoes">
+            <h2 class="conexoes-titulo">🔗 Conexões entre Conceitos</h2>
+
+            <div class="conexao-item">
+                <div class="conexao-titulo">Neurônio → Arquitetura MLP</div>
+                <div class="conexao-texto">
+                    Neurônios individuais são organizados em camadas. Uma rede neural é uma composição de neurônios onde a saída de uns alimenta a entrada de outros, criando hierarquias de processamento não-linear.
+                </div>
+            </div>
+
+            <div class="conexao-item">
+                <div class="conexao-titulo">Arquitetura MLP → CNN</div>
+                <div class="conexao-texto">
+                    CNNs são casos especiais de arquiteturas neurais que exploram a estrutura espacial das imagens. Ao invés de conexões totalmente densas, usam convoluções locais que compartilham pesos, reduzindo parâmetros drasticamente.
+                </div>
+            </div>
+
+            <div class="conexao-item">
+                <div class="conexao-titulo">CNN → Arquiteturas Famosas</div>
+                <div class="conexao-texto">
+                    As arquiteturas modernas (LeNet, AlexNet, VGG, ResNet) aplicam o paradigma de CNN com estratégias diferentes: AlexNet introduziu ReLU e dropout; VGG explorou profundidade; ResNet adicionou skip connections para treinar redes muito mais profundas.
+                </div>
+            </div>
+
+            <div class="conexao-item">
+                <div class="conexao-titulo">Backprop → Aprendizado</div>
+                <div class="conexao-texto">
+                    A regra da cadeia distribui gradientes de volta através da rede, permitindo ajustar todos os pesos. Sem backprop eficiente, não seria possível treinar redes profundas. Os diferentes "gates" (add, mul, max) descrevem como gradientes fluem através de operações.
+                </div>
+            </div>
+
+            <div class="conexao-item">
+                <div class="conexao-titulo">Funções Ativação → Profundidade</div>
+                <div class="conexao-texto">
+                    A escolha de função ativação é crítica para treinar redes profundas. Sigmoid/Tanh causam vanishing gradients. ReLU mantém gradientes e é computacionalmente simples. Leaky ReLU evita neurônios "mortos". A ativação certa permite redes de dezenas/centenas de camadas.
+                </div>
+            </div>
+
+            <div class="conexao-item">
+                <div class="conexao-titulo">Aprendizado Hierárquico</div>
+                <div class="conexao-texto">
+                    A ideia central é que cada camada aprende features em diferentes níveis de abstração. Camadas iniciais detectam bordas/texturas, intermediárias detectam padrões, finais reconhecem objetos complexos. CNNs + skip connections + funções ativação = hierarquia poderosa.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>ELE2346 Deep Learning - PUC-Rio | Prof. Patrick Happ |
+                <a href="deep_learning_p1.html">← Voltar ao Hub</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

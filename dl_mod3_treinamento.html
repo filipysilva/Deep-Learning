@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>M3 – Treinamento CNN | ELE2346</title>
+<style>
+  :root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
+  .top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
+  .back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
+  .back-btn:hover{color:var(--accent);border-color:var(--accent);}
+  .nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+  .nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+  main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+  .mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
+  .mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+  .mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
+  .mod-header-block p{color:var(--muted);font-size:.95rem;}
+  .section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
+  h3{font-size:1rem;font-weight:600;color:var(--accent);margin:1.25rem 0 .5rem;}
+  h4{font-size:.92rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
+  p{margin-bottom:.7rem;line-height:1.7;}
+  .grid{display:grid;gap:1rem;}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+  .card:hover{transform:translateY(-2px);}
+  .cb{border-top:3px solid var(--accent);}
+  .cg{border-top:3px solid var(--accent3);}
+  .co{border-top:3px solid var(--warn);}
+  .cp{border-top:3px solid var(--accent2);}
+  .cr{border-top:3px solid var(--red);}
+  .alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
+  .ai{font-size:1.1rem;flex-shrink:0;}
+  .ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
+  .ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
+  .ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
+  .ar{background:rgba(248,113,113,.08);border-color:var(--red);}
+  .ap{background:rgba(129,140,248,.08);border-color:var(--accent2);}
+  .formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
+  code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
+  .table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;}
+  th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
+  td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(255,255,255,.02);}
+  .tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
+  .tg{background:rgba(52,211,153,.15);color:var(--accent3);}
+  .tr{background:rgba(248,113,113,.15);color:var(--red);}
+  .tb{background:rgba(56,189,248,.15);color:var(--accent);}
+  .to{background:rgba(251,146,60,.15);color:var(--warn);}
+  .qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+  .qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
+  .qa-q:hover{background:rgba(255,255,255,.03);}
+  .qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
+  .qa-item.open .qa-a{display:block;}
+  .qa-item.open .qa-q{color:var(--accent);}
+  .qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+  .qa-item.open .qa-toggle{transform:rotate(180deg);}
+  footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+  .nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+  .nav-pill{display:inline-flex;align-items:center;gap:.35rem;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
+  .nav-pill:hover{color:var(--accent);border-color:var(--accent);}
+  .act-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;margin-top:.75rem;}
+  .act-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;}
+  .act-name{font-size:.9rem;font-weight:700;margin-bottom:.4rem;}
+  .act-range{font-size:.75rem;color:var(--muted);margin-bottom:.4rem;}
+  .act-pro{font-size:.78rem;color:var(--accent3);}
+  .act-con{font-size:.78rem;color:var(--red);margin-top:.15rem;}
+  @media(max-width:600px){.g2,.g3,.act-cards{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="deep_learning_p1.html" class="back-btn">← Início</a>
+  <span class="nav-title">ELE2346 · Módulo 3</span>
+  <span class="nav-muted">Treinamento CNN — Backprop, Ativações, BatchNorm</span>
+</nav>
+
+<main>
+<div class="mod-header-block">
+  <span class="mod-badge">🔥 Módulo 3 · Crítico P1</span>
+  <h1>Treinamento de CNNs</h1>
+  <p>Backpropagation via grafo computacional, funções de ativação e seus problemas, Batch Normalization e inicialização de pesos.</p>
+  <div class="nav-pills">
+    <a href="dl_mod2_cnn.html" class="nav-pill">← M2 CNN</a>
+    <a href="dl_mod4_generalizacao.html" class="nav-pill">M4 Generalização →</a>
+  </div>
+</div>
+
+<!-- BACKPROP -->
+<div class="section-label">🔄 Backpropagation</div>
+
+<div class="grid g2">
+<div>
+  <h3>O que é Backpropagação?</h3>
+  <p>Backprop é um algoritmo para calcular <strong>como a loss muda quando você mexe em cada peso da rede</strong> — ou seja, calcula os gradientes ∂L/∂Wᵢ para todos os pesos.</p>
+  <p>Funciona aplicando a <strong>regra da cadeia</strong> no grafo computacional, percorrendo de trás para frente.</p>
+  <div class="alert ab"><span class="ai">💡</span><div><strong>Regra fundamental:</strong> gradiente que sai de um nó = gradiente local × gradiente upstream (vindo de trás).</div></div>
+
+  <h4>Grafo Computacional</h4>
+  <p>Cada operação matemática vira um nó. A rede inteira é um grafo de nós. Backprop propaga gradientes da loss até os pesos, camada por camada.</p>
+</div>
+
+<div>
+  <h3>Padrões dos Gates (Portas)</h3>
+  <div style="display:flex;flex-direction:column;gap:.6rem;">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.85rem;border-left:3px solid var(--accent);">
+      <strong style="color:var(--accent)">➕ ADD Gate — Distribuidor</strong>
+      <p style="font-size:.84rem;margin:.3rem 0 0">Distribui o gradiente upstream IGUALMENTE para todos os inputs. Não altera magnitude.</p>
+      <div class="formula" style="margin:.3rem 0 0">∂L/∂x = ∂L/∂out · 1</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.85rem;border-left:3px solid var(--warn);">
+      <strong style="color:var(--warn)">✖️ MUL Gate — Switcher</strong>
+      <p style="font-size:.84rem;margin:.3rem 0 0">O gradiente de x = valor de y (e vice-versa). Inputs pequenos → gradiente pequeno!</p>
+      <div class="formula" style="margin:.3rem 0 0">∂L/∂x = ∂L/∂out · y</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.85rem;border-left:3px solid var(--accent2);">
+      <strong style="color:var(--accent2)">🔀 MAX Gate — Router</strong>
+      <p style="font-size:.84rem;margin:.3rem 0 0">Passa gradiente apenas para o input máximo. Os outros recebem zero.</p>
+      <div class="formula" style="margin:.3rem 0 0">∂L/∂x = ∂L/∂out se x=max, senão 0</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+    <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — Regra da Cadeia</div>
+    <div style="font-family:'Courier New',monospace;font-size:1rem;color:var(--accent3);text-align:center;padding:.5rem 0;">∂L/∂x = (∂L/∂z) · (∂z/∂x)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">∂L/∂z</code> = gradiente upstream</span>
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">∂z/∂x</code> = derivada local</span>
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)">Multiplica para propagar</span>
+    </div>
+  </div>
+
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
+    <svg viewBox="0 0 800 280" width="100%" style="min-height:280px;">
+      <defs>
+        <style>
+          .forward-edge { stroke: rgba(56,189,248,.8); stroke-width: 2.5; marker-end: url(#arrowBlue); }
+          .backward-edge { stroke: rgba(248,113,113,.8); stroke-width: 2.5; marker-end: url(#arrowRed); }
+          .node { fill: rgba(30,41,59,.95); stroke: rgba(56,189,248,.6); stroke-width: 2; }
+          .loss-node { fill: rgba(30,41,59,.95); stroke: rgba(248,113,113,.6); stroke-width: 2; }
+          .text-node { font-size: 11px; font-family: monospace; fill: rgba(226,232,240,.9); text-anchor: middle; }
+          .text-label { font-size: 10px; fill: rgba(148,163,184,.8); }
+        </style>
+        <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="rgba(56,189,248,.8)"></path>
+        </marker>
+        <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="rgba(248,113,113,.8)"></path>
+        </marker>
+      </defs>
+
+      <!-- Title -->
+      <text x="400" y="20" style="font-size:13px;font-weight:700;fill:rgba(56,189,248,.9);text-anchor:middle;">Forward Pass (Azul) e Backward Pass (Vermelho)</text>
+
+      <!-- Forward Pass (top) -->
+      <g opacity=".9">
+        <text x="50" y="50" style="font-size:11px;font-weight:600;fill:rgba(56,189,248,.95);">FORWARD</text>
+
+        <!-- Input -->
+        <circle cx="80" cy="80" r="22" class="node"></circle>
+        <text x="80" y="83" class="text-node">x</text>
+
+        <!-- Conv -->
+        <path d="M102,80 L140,80" class="forward-edge"></path>
+        <circle cx="170" cy="80" r="22" class="node"></circle>
+        <text x="170" y="85" class="text-node">Conv</text>
+
+        <!-- ReLU -->
+        <path d="M192,80 L230,80" class="forward-edge"></path>
+        <circle cx="260" cy="80" r="22" class="node"></circle>
+        <text x="260" y="85" class="text-node">ReLU</text>
+
+        <!-- Pool -->
+        <path d="M282,80 L320,80" class="forward-edge"></path>
+        <circle cx="350" cy="80" r="22" class="node"></circle>
+        <text x="350" y="83" class="text-node">Pool</text>
+
+        <!-- FC -->
+        <path d="M372,80 L410,80" class="forward-edge"></path>
+        <circle cx="440" cy="80" r="22" class="node"></circle>
+        <text x="440" y="83" class="text-node">FC</text>
+
+        <!-- Loss -->
+        <path d="M462,80 L500,80" class="forward-edge"></path>
+        <circle cx="530" cy="80" r="22" class="loss-node"></circle>
+        <text x="530" y="83" class="text-node">L</text>
+      </g>
+
+      <!-- Backward Pass (bottom) -->
+      <g opacity=".9">
+        <text x="50" y="190" style="font-size:11px;font-weight:600;fill:rgba(248,113,113,.95);">BACKWARD</text>
+
+        <!-- Loss grad -->
+        <circle cx="530" cy="220" r="22" class="loss-node"></circle>
+        <text x="530" y="223" class="text-node">∂L</text>
+
+        <!-- FC grad -->
+        <path d="M508,220 L470,220" class="backward-edge"></path>
+        <circle cx="440" cy="220" r="22" class="node"></circle>
+        <text x="440" y="225" class="text-node">∂W_fc</text>
+
+        <!-- Pool grad -->
+        <path d="M418,220 L380,220" class="backward-edge"></path>
+        <circle cx="350" cy="220" r="22" class="node"></circle>
+        <text x="350" y="225" class="text-node">∂Pool</text>
+
+        <!-- ReLU grad -->
+        <path d="M328,220 L290,220" class="backward-edge"></path>
+        <circle cx="260" cy="220" r="22" class="node"></circle>
+        <text x="260" y="223" class="text-node">∂x</text>
+
+        <!-- Conv grad -->
+        <path d="M238,220 L200,220" class="backward-edge"></path>
+        <circle cx="170" cy="220" r="22" class="node"></circle>
+        <text x="170" y="223" class="text-node">∂W</text>
+
+        <!-- Input grad -->
+        <path d="M148,220 L110,220" class="backward-edge"></path>
+        <circle cx="80" cy="220" r="22" class="node"></circle>
+        <text x="80" y="223" class="text-node">∂x</text>
+      </g>
+
+      <!-- Connecting arrows showing correspondence -->
+      <path d="M80,102 L80,198" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="3,3" opacity=".6"></path>
+      <path d="M170,102 L170,198" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="3,3" opacity=".6"></path>
+      <path d="M260,102 L260,198" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="3,3" opacity=".6"></path>
+      <path d="M350,102 L350,198" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="3,3" opacity=".6"></path>
+      <path d="M440,102 L440,198" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="3,3" opacity=".6"></path>
+      <path d="M530,102 L530,198" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="3,3" opacity=".6"></path>
+
+      <!-- Legend -->
+      <g>
+        <text x="600" y="100" style="font-size:10px;fill:rgba(148,163,184,.9);font-weight:600;">Fluxo de Gradiente:</text>
+        <line x1="600" y1="115" x2="625" y2="115" class="forward-edge"></line>
+        <text x="635" y="120" style="font-size:10px;fill:rgba(226,232,240,.8);">Forward (cálculo)</text>
+        <line x1="600" y1="135" x2="625" y2="135" class="backward-edge"></line>
+        <text x="635" y="140" style="font-size:10px;fill:rgba(226,232,240,.8);">Backward (gradiente)</text>
+      </g>
+    </svg>
+  </div>
+
+<div class="alert ar" style="margin-top:1rem"><span class="ai">🚨</span><div><strong>Vanishing Gradient:</strong> Em redes muito profundas, gradientes se multiplicam em cada camada. Se forem &lt;1 repetidamente, chegam próximos de zero nas camadas iniciais — elas param de aprender. Sigmoid e tanh sofrem muito. ReLU atenua o problema.</div></div>
+
+<!-- ATIVAÇÕES -->
+<div class="section-label">⚡ Funções de Ativação</div>
+
+<div class="alert ab"><span class="ai">🎯</span><div><strong>Para quê?</strong> Sem ativações não-lineares, redes profundas colapsam para uma única transformação linear. Ativações permitem aprender padrões arbitrariamente complexos.</div></div>
+
+<div class="act-cards">
+  <div class="act-card" style="border-top:3px solid var(--warn)">
+    <div class="act-name" style="color:var(--warn)">Sigmoid</div>
+    <div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:.6rem .85rem;margin:.4rem 0;font-family:'Courier New',monospace;font-size:.8rem;color:var(--accent3);text-align:center;">σ(x) = 1 / (1 + e⁻ˣ)</div>
+    <div class="act-range">Range: (0, 1)</div>
+    <div class="act-pro">✓ Prob. binária na saída</div>
+    <div class="act-con">✗ Satura nas extremidades → grad ≈ 0</div>
+    <div class="act-con">✗ Não zero-centrado → updates em zig-zag</div>
+    <div class="act-con">✗ Cálculo caro (exponencial)</div>
+  </div>
+  <div class="act-card" style="border-top:3px solid var(--accent2)">
+    <div class="act-name" style="color:var(--accent2)">Tanh</div>
+    <div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:.6rem .85rem;margin:.4rem 0;font-family:'Courier New',monospace;font-size:.8rem;color:var(--accent3);text-align:center;">tanh(x) = (eˣ − e⁻ˣ) / (eˣ + e⁻ˣ)</div>
+    <div class="act-range">Range: (−1, +1)</div>
+    <div class="act-pro">✓ Zero-centrado (melhor que sigmoid)</div>
+    <div class="act-con">✗ Ainda satura → vanishing gradient</div>
+    <div style="font-size:.75rem;color:var(--warn);margin-top:.35rem">Usar: RNNs, LSTM</div>
+  </div>
+  <div class="act-card" style="border-top:3px solid var(--accent3)">
+    <div class="act-name" style="color:var(--accent3)">ReLU ⭐</div>
+    <div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:.6rem .85rem;margin:.4rem 0;font-family:'Courier New',monospace;font-size:.8rem;color:var(--accent3);text-align:center;">f(x) = max(0, x)</div>
+    <div class="act-range">Range: [0, ∞)</div>
+    <div class="act-pro">✓ Não satura em positivo → grad = 1</div>
+    <div class="act-pro">✓ Rápida: simples comparação</div>
+    <div class="act-con">✗ Dying ReLU: x&lt;0 → grad = 0 permanente</div>
+    <div style="font-size:.75rem;color:var(--accent3);margin-top:.35rem">Padrão para camadas ocultas</div>
+  </div>
+  <div class="act-card" style="border-top:3px solid var(--accent)">
+    <div class="act-name" style="color:var(--accent)">Leaky ReLU</div>
+    <div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:.6rem .85rem;margin:.4rem 0;font-family:'Courier New',monospace;font-size:.8rem;color:var(--accent3);text-align:center;">f(x) = max(αx, x), α ≈ 0.01</div>
+    <div class="act-range">Range: (−∞, +∞)</div>
+    <div class="act-pro">✓ Corrige Dying ReLU: grad ≠ 0 para x&lt;0</div>
+    <div class="act-con">✗ α é hiperparâmetro adicional</div>
+    <div style="font-size:.75rem;color:var(--accent);margin-top:.35rem">Usar se ReLU mostrar dying neurons</div>
+  </div>
+</div>
+
+<h2 style="margin-top:1.5rem">Comparação Visual: Sigmoid vs Tanh vs ReLU</h2>
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
+  <svg viewBox="0 0 750 350" width="100%" style="min-height:350px;">
+    <defs>
+      <style>
+        .grid-line { stroke: rgba(51,65,85,.4); stroke-width: 0.5; }
+        .axis-line { stroke: rgba(148,163,184,.6); stroke-width: 1.2; }
+        .curve-sigmoid { stroke: rgba(251,146,60,.9); stroke-width: 2.5; fill: none; }
+        .curve-tanh { stroke: rgba(129,140,248,.9); stroke-width: 2.5; fill: none; }
+        .curve-relu { stroke: rgba(52,211,153,.9); stroke-width: 2.5; fill: none; }
+        .axis-label { font-size: 11px; fill: rgba(148,163,184,.85); }
+        .curve-label { font-size: 12px; font-weight: 600; }
+      </style>
+    </defs>
+
+    <!-- Grid -->
+    <g class="grid-line">
+      <line x1="80" y1="40" x2="80" y2="280" class="axis-line"></line>
+      <line x1="80" y1="280" x2="720" y2="280" class="axis-line"></line>
+    </g>
+
+    <!-- Sigmoid Curve -->
+    <g>
+      <path d="M80,275 Q120,270 160,250 Q200,200 240,140 Q280,80 320,40" class="curve-sigmoid"></path>
+      <circle cx="80" cy="275" r="3" fill="rgba(251,146,60,.9)"></circle>
+      <circle cx="320" cy="40" r="3" fill="rgba(251,146,60,.9)"></circle>
+      <text x="240" y="20" class="curve-label" fill="rgba(251,146,60,.95)">Sigmoid σ(x)=1/(1+e⁻ˣ)</text>
+      <text x="240" y="37" style="font-size:10px;fill:rgba(251,146,60,.75);">Range: (0,1)</text>
+    </g>
+
+    <!-- Tanh Curve -->
+    <g>
+      <path d="M80,265 Q120,260 160,220 Q200,160 240,140 Q280,120 320,100" class="curve-tanh"></path>
+      <circle cx="80" cy="265" r="3" fill="rgba(129,140,248,.9)"></circle>
+      <circle cx="320" cy="100" r="3" fill="rgba(129,140,248,.9)"></circle>
+      <text x="380" y="105" class="curve-label" fill="rgba(129,140,248,.95)">Tanh(x)</text>
+      <text x="380" y="122" style="font-size:10px;fill:rgba(129,140,248,.75);">Range: (-1,+1)</text>
+    </g>
+
+    <!-- ReLU Curve -->
+    <g>
+      <line x1="80" y1="280" x2="240" y2="280" class="curve-relu" stroke-width="2.5"></line>
+      <line x1="240" y1="280" x2="320" y2="60" class="curve-relu" stroke-width="2.5"></line>
+      <circle cx="240" cy="280" r="3" fill="rgba(52,211,153,.9)"></circle>
+      <circle cx="320" cy="60" r="3" fill="rgba(52,211,153,.9)"></circle>
+      <text x="420" y="150" class="curve-label" fill="rgba(52,211,153,.95)">ReLU max(0,x)</text>
+      <text x="420" y="167" style="font-size:10px;fill:rgba(52,211,153,.75);">Range: [0,∞)</text>
+    </g>
+
+    <!-- Axis Labels -->
+    <text x="65" y="285" class="axis-label">0</text>
+    <text x="70" y="30" class="axis-label">1</text>
+    <text x="715" y="290" class="axis-label">x</text>
+    <text x="35" y="160" class="axis-label" style="writing-mode:tb;">f(x)</text>
+
+    <!-- Vertical line at x=0 -->
+    <line x1="240" y1="280" x2="240" y2="40" stroke="rgba(148,163,184,.2)" stroke-width="1" stroke-dasharray="2,2"></line>
+
+    <!-- Key Observations -->
+    <g>
+      <rect x="360" y="200" width="360" height="80" fill="rgba(0,0,0,.2)" rx="6"></rect>
+      <text x="375" y="220" style="font-size:11px;font-weight:600;fill:var(--accent3);">⚡ Observações</text>
+      <text x="375" y="238" style="font-size:10px;fill:rgba(226,232,240,.8);">• Sigmoid/Tanh: achatam nos extremos → gradiente ≈ 0</text>
+      <text x="375" y="254" style="font-size:10px;fill:rgba(226,232,240,.8);">• ReLU: linear em x>0 → gradiente = 1 (sem vanishing)</text>
+      <text x="375" y="270" style="font-size:10px;fill:rgba(226,232,240,.8);">• Tanh zero-centrado: saída média ≈ 0 (melhor que sigmoid)</text>
+    </g>
+  </svg>
+</div>
+
+<h2>Qual Ativação Usar? — Guia Rápido</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situação</th><th>Recomendação</th><th>Por quê?</th></tr></thead>
+<tbody>
+<tr><td>Camadas ocultas (padrão)</td><td><span class="tg">ReLU</span></td><td>Rápida, não satura em positivo</td></tr>
+<tr><td>Dying neurons detectados</td><td><span class="tb">Leaky ReLU</span></td><td>Gradiente nunca é exatamente zero</td></tr>
+<tr><td>Saída multi-classe</td><td><span class="tp" style="background:rgba(129,140,248,.15);color:var(--accent2)">Softmax</span></td><td>Gera distribuição de probabilidade</td></tr>
+<tr><td>Saída classificação binária</td><td><span class="to">Sigmoid</span></td><td>Output em (0,1) = probabilidade</td></tr>
+<tr><td>Camadas de RNN / LSTM</td><td><span class="tp" style="background:rgba(129,140,248,.15);color:var(--accent2)">Tanh</span></td><td>Zero-centrado e range controlado</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- BATCH NORM -->
+<div class="section-label">📐 Batch Normalization</div>
+
+<div class="grid g2">
+<div>
+  <h3>Problema: Internal Covariate Shift</h3>
+  <p>A distribuição das ativações muda a cada batch durante o treino — camadas internas precisam se adaptar constantemente ao "solo movediço". Isso torna o treino lento e instável.</p>
+  <h3>Solução: Batch Norm</h3>
+  <p>Normaliza as ativações de cada batch para média 0 e desvio padrão 1. Depois, permite que a rede reescale com parâmetros aprendíveis γ e β.</p>
+
+  <div style="background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.75rem 0;">
+    <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Fórmula — Batch Normalization</div>
+    <div style="font-family:'Courier New',monospace;font-size:.95rem;color:var(--accent3);text-align:center;padding:.5rem 0;line-height:1.8;">
+      x̂ = (x − μ<sub style="font-size:.75em;">batch</sub>) / √(σ<sub style="font-size:.75em;">²batch</sub> + ε)<br>
+      y = γ · x̂ + β
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;">
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">x</code> = ativação original</span>
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">μ_batch</code> = média do batch</span>
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">σ²_batch</code> = variância</span>
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">γ, β</code> = aprendíveis</span>
+      <span style="font-size:.75rem;background:var(--surface);padding:.2rem .5rem;border-radius:4px;color:var(--muted)"><code style="color:var(--accent)">ε</code> = constante (evita divisão por 0)</span>
+    </div>
+  </div>
+
+  <p style="font-size:.84rem;color:var(--muted)">γ e β são parâmetros aprendíveis — a rede decide se quer normalizar ou não.</p>
+</div>
+<div class="card cg">
+  <h4 style="margin-top:0;color:var(--text)">Benefícios do Batch Norm</h4>
+  <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem;">
+    <li style="font-size:.86rem;padding:.3rem .5rem;background:rgba(52,211,153,.05);border-radius:5px;">✅ Permite learning rates maiores</li>
+    <li style="font-size:.86rem;padding:.3rem .5rem;background:rgba(52,211,153,.05);border-radius:5px;">✅ Reduz dependência da inicialização</li>
+    <li style="font-size:.86rem;padding:.3rem .5rem;background:rgba(52,211,153,.05);border-radius:5px;">✅ Efeito regularizador (leve)</li>
+    <li style="font-size:.86rem;padding:.3rem .5rem;background:rgba(52,211,153,.05);border-radius:5px;">✅ Treino mais estável e rápido</li>
+    <li style="font-size:.86rem;padding:.3rem .5rem;background:rgba(52,211,153,.05);border-radius:5px;">⚠️ Geralmente inserido ANTES da ativação</li>
+    <li style="font-size:.86rem;padding:.3rem .5rem;background:rgba(52,211,153,.05);border-radius:5px;">⚠️ Comportamento diferente no treino vs. teste</li>
+  </ul>
+</div>
+</div>
+
+<!-- QUESTÕES -->
+<div class="section-label">❓ Questões Conceituais P1</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q1. Explique backpropagation em termos simples. O que ele calcula e como? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p>Backpropagation calcula <strong>como a loss muda quando você mexe em cada peso</strong> — ou seja, os gradientes ∂L/∂Wᵢ para todos os parâmetros.</p>
+    <p><strong>Como funciona:</strong> Dois passos:</p>
+    <p>1. <strong>Forward pass:</strong> Calcula a saída e a loss, guardando todos os valores intermediários de cada nó.</p>
+    <p>2. <strong>Backward pass:</strong> Percorre o grafo de trás para frente. Em cada nó, aplica regra da cadeia: gradiente_que_sai = gradiente_local × gradiente_upstream. Cada nó só precisa saber sua própria derivada local.</p>
+    <div class="alert ag"><span class="ai">💡</span><div>Backprop é modular: você pode adicionar qualquer operação diferenciável ao grafo e ele automaticamente sabe como calcular o gradiente.</div></div>
+  </div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q2. O que é vanishing gradient? Por que ReLU atenua e sigmoid/tanh não? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p><strong>Vanishing gradient</strong> acontece quando os gradientes se tornam exponencialmente menores conforme se propagam para as camadas iniciais. Em redes profundas, o gradiente é multiplicado pela derivada de cada ativação em cada camada.</p>
+    <p><strong>Sigmoid e tanh:</strong> A derivada de sigmoid ≤ 0.25, e de tanh ≤ 1. Em redes com muitas camadas, multiplicar por valores &lt;1 repetidamente faz o gradiente ir a zero. As camadas iniciais param de aprender.</p>
+    <p><strong>ReLU atenua:</strong> A derivada de ReLU é 1 para x&gt;0 e 0 para x≤0. Para os neurônios ativos (x&gt;0), o gradiente passa sem redução. Isso permite que o sinal chegue às camadas iniciais com mais força.</p>
+    <p><strong>Porém:</strong> Dying ReLU (x permanentemente &lt;0) still é um problema — esses neurônios têm gradiente zero e nunca se recuperam.</p>
+  </div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q3. Liste 3 problemas da sigmoid e como cada um afeta o treinamento. <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p><strong>1. Saturação/Killing gradients:</strong> Para valores muito positivos ou negativos, sigmoid se "achata" (derivada ≈ 0). O gradiente fica quase zero — vanishing gradient. As camadas anteriores param de aprender.</p>
+    <p><strong>2. Saídas não zero-centradas:</strong> Sigmoid sempre produz valores entre 0 e 1. Isso significa que todos os gradientes que chegam à próxima camada têm o mesmo sinal (todos positivos ou todos negativos), forçando updates em zig-zag — ineficiente.</p>
+    <p><strong>3. Computacionalmente cara:</strong> Calcular e⁻ˣ é mais caro que max(0,x) do ReLU — relevante em redes grandes com muitas camadas.</p>
+  </div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q4. O que é dying ReLU e como Leaky ReLU resolve? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p><strong>Dying ReLU:</strong> Quando um neurônio sempre recebe entradas negativas (x &lt; 0), sua saída é sempre zero e sua derivada também é zero. O gradiente nunca flui por esse neurônio — os pesos não são atualizados — o neurônio "morre" permanentemente.</p>
+    <p>Isso pode acontecer por um update ruim que empurra os pesos para valores que sempre produzem z &lt; 0.</p>
+    <p><strong>Leaky ReLU:</strong> Em vez de output = 0 para x &lt; 0, usa output = αx onde α ≈ 0.01. O gradiente é α (pequeno, mas não zero) para x &lt; 0. Neurônios podem se recuperar.</p>
+    <div class="formula">ReLU:       f(x) = max(0, x)
+Leaky ReLU: f(x) = max(0.01x, x)</div>
+  </div>
+</div>
+
+<div class="qa-item">
+  <div class="qa-q">Q5. O que é Batch Normalization e por que acelera o treinamento? <span class="qa-toggle">▼</span></div>
+  <div class="qa-a">
+    <p>Batch Normalization normaliza as ativações de cada mini-batch para ter média 0 e desvio padrão 1, depois permite reescalar com parâmetros aprendíveis γ e β.</p>
+    <p><strong>Por que acelera:</strong></p>
+    <p>• Estabiliza a distribuição das ativações entre camadas — cada camada encontra um ambiente mais consistente para aprender</p>
+    <p>• Permite usar learning rates maiores sem divergência</p>
+    <p>• Reduz a sensibilidade à inicialização dos pesos</p>
+    <p>• Tem efeito regularizador leve (reduz overfitting)</p>
+    <p><strong>Detalhe importante:</strong> No teste, em vez de normalizar pelo batch (que pode ser só 1 sample), usa estatísticas (média e desvio) acumuladas durante o treino.</p>
+  </div>
+</div>
+
+<!-- ==================== CLOSING BLOCK ==================== -->
+<div class="section-label">📋 Resumo do Módulo</div>
+
+<div style="background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;">
+  <h3 style="color:var(--accent);margin-bottom:.85rem;font-size:1rem;">Resumo em 5 Linhas</h3>
+  <ol style="margin-left:1.2rem;line-height:2.1;font-size:.9rem;">
+    <li>Backpropagation usa a regra da cadeia para calcular ∂L/∂W. Em grafos computacionais: add gate distribui gradiente, mul gate troca gradiente, max gate roteia para o maior.</li>
+    <li>Funções de ativação: Sigmoid (0 a 1, satura, não zero-centrada), Tanh (−1 a 1, zero-centrada, satura), ReLU (max(0,x), rápida, dying ReLU), Leaky ReLU (corrige dying).</li>
+    <li>ReLU é o padrão moderno: não satura para x&gt;0, gradiente sempre 1 ou 0, treinamento muito mais rápido que sigmoid/tanh em redes profundas.</li>
+    <li>Batch Normalization normaliza a ativação de cada camada (média≈0, desvd≈1) e aprende γ e β. Acelera treino, reduz dependência de inicialização.</li>
+    <li>No treino: normaliza pelo batch atual. No teste: usa médias e desvios acumulados (running statistics) durante o treino.</li>
+  </ol>
+</div>
+
+<div class="section-label">⚖️ Comparações Rápidas – Funções de Ativação</div>
+
+<div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin:.75rem 0;">
+  <table style="width:100%;border-collapse:collapse;">
+    <thead><tr>
+      <th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Ativação</th>
+      <th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Faixa</th>
+      <th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Problema</th>
+      <th style="background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);">Uso</th>
+    </tr></thead>
+    <tbody>
+      <tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>Sigmoid</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">(0, 1)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Satura; não zero-centrada</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Camada de saída binária</td></tr>
+      <tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>Tanh</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">(−1, 1)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Satura (menos que sigmoid)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">RNNs (preferida a sigmoid)</td></tr>
+      <tr><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;"><strong>ReLU</strong></td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">[0, ∞)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Dying ReLU (x&lt;0 → morto)</td><td style="padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);font-size:.87rem;">Padrão em CNNs/MLPs</td></tr>
+      <tr><td style="padding:.65rem .9rem;font-size:.87rem;"><strong>Leaky ReLU</strong></td><td style="padding:.65rem .9rem;font-size:.87rem;">(−∞, ∞)</td><td style="padding:.65rem .9rem;font-size:.87rem;">Pequeno gradiente para x&lt;0</td><td style="padding:.65rem .9rem;font-size:.87rem;">Substituto do ReLU</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section-label">⚠️ Erros Clássicos</div>
+
+<div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:.75rem 0;">
+  <div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Sigmoid é zero-centrada?</strong> NÃO. Sigmoid sai entre 0 e 1 (sempre positivo). Tanh é zero-centrada (sai entre −1 e 1).</div></div>
+  <div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Backprop recalcula forward?</strong> NÃO. Backprop usa os valores já calculados no forward pass (guardados na memória) para calcular gradientes.</div></div>
+  <div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>BatchNorm no teste normaliza pelo batch?</strong> NÃO. No teste usa médias e desvios acumulados (running stats), não o batch atual (que pode ser tamanho 1).</div></div>
+  <div style="background:rgba(248,113,113,.08);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:.65rem;"><span style="font-size:1.1rem;flex-shrink:0;">❌</span><div><strong>Add gate = soma os gradientes?</strong> SIM — add gate distribui o gradiente upstream igualmente para ambas as entradas. Não multiplica nem divide.</div></div>
+</div>
+
+<div class="section-label">✅ Checklist do Módulo 3</div>
+
+<ul style="list-style:none;margin-left:0;">
+  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei aplicar a regra da cadeia em um grafo computacional simples</li>
+  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Conheço o padrão de gradiente dos gates: add (distribui), mul (troca), max (roteia)</li>
+  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei comparar Sigmoid, Tanh, ReLU e Leaky ReLU (faixa, saturação, uso)</li>
+  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo o "dying ReLU" e como Leaky ReLU corrige o problema</li>
+  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que BatchNorm faz no treino vs. no teste e quais parâmetros ela aprende (γ, β)</li>
+</ul>
+
+<div class="nav-pills" style="margin-top:2rem;">
+  <a href="dl_mod2_cnn.html" class="nav-pill">← M2 CNN</a>
+  <a href="deep_learning_p1.html" class="nav-pill">Hub P1</a>
+  <a href="dl_mod4_generalizacao.html" class="nav-pill">M4 Generalização →</a>
+</div>
+</main>
+<footer>ELE2346 · Módulo 3 · <a href="deep_learning_p1.html">← Voltar ao início</a></footer>
+<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+</body>
+</html>
