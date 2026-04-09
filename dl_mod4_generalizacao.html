@@ -11,24 +11,24 @@
 		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
 		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
 		.back-btn:hover{color:var(--red);border-color:var(--red);}
-		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
 		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
 		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
 		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
 		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
 		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
 		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
-		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--red);}
-		h4{font-size:.92rem;font-weight:600;color:var(--red);margin:1rem 0 .4rem;}
+		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
+		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--red);}
+		h4{font-size:1rem;font-weight:600;color:var(--red);margin:1rem 0 .4rem;}
 		p{margin-bottom:.7rem;line-height:1.7;}
-		.grid{display:grid;gap:1rem;}
+		.grid{display:grid;gap:1.25rem;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
-		.card:hover{transform:translateY(-2px);}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
 		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
 		.ai{font-size:1.1rem;flex-shrink:0;}
 		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
@@ -44,7 +44,8 @@
 		tr:last-child td{border-bottom:none;}
 		tr:hover td{background:rgba(255,255,255,.02);}
 		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+  .qa-item:hover{border-color:var(--accent2);}
 		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
 		.qa-q:hover{background:rgba(255,255,255,.03);}
 		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
@@ -57,13 +58,18 @@
 		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
 		.nav-pill:hover{border-color:var(--red);}
 		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-	</style>
+	  .summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+  .summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
+  .summary-box h3:first-child{margin-top:0;}
+  .summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+  .summary-box li{margin-bottom:.5rem;}
+</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
-		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
-		<span class="nav-muted">Módulo 4</span>
+		<a href="index.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 · Módulo 4</span>
+		<span class="nav-muted">Generalização — Overfitting, Regularização, Transfer Learning</span>
 	</div>
 
 	<main>
@@ -418,13 +424,26 @@
 
 		<div class="section-label">✅ Checklist do Módulo 4</div>
 
-		<ul style="list-style:none;margin-left:0;">
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei distinguir overfitting de underfitting pelo comportamento nas curvas de treino/validação</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei a fórmula da loss regularizada: L_total = L_data + λ·R(W)</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que Dropout faz no treino (mata neurônios) e no teste (multiplica por 1−p)</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo a diferença entre L1 (esparsidade) e L2 (pesos pequenos)</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que Transfer Learning faz e por que congela as primeiras camadas</li>
-		</ul>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei distinguir overfitting de underfitting pelo comportamento nas curvas de treino/validação</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Overfitting:</strong> Loss de treino cai mas a loss de validação para ou sobe. Gap grande entre as duas curvas — a rede memorizou os dados de treino, mas não generaliza.</p><p style="margin-top:.5rem;"><strong>Underfitting:</strong> Ambas as curvas ficam altas juntas — a rede não tem capacidade suficiente ou foi treinada por poucas épocas. Modelo muito simples ou learning rate inadequado.</p><p style="margin-top:.5rem;"><strong>Ponto ideal (early stopping):</strong> Ambas baixam juntas até a validação começar a subir levemente — esse é o momento certo de parar o treino.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei a fórmula da loss regularizada: L_total = L_data + λ·R(W)</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Fórmula:</strong> <code>L_total = L_data + λ·R(W)</code></p><p style="margin-top:.5rem;"><strong>L_data:</strong> loss original (cross-entropy, MSE…). <strong>λ (lambda):</strong> hiperparâmetro que controla a força da regularização — maior λ = penalização mais forte. <strong>R(W):</strong> termo de penalidade sobre os pesos.</p><p style="margin-top:.5rem;"><strong>L2:</strong> R(W) = Σw² → pesos ficam pequenos, distribuídos. <strong>L1:</strong> R(W) = Σ|w| → muitos pesos vão a zero (esparsidade). Ambos impedem que a rede use pesos muito grandes para "memorizar" amostras específicas.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei o que Dropout faz no treino (mata neurônios) e no teste (escala por 1−p)</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>No treino:</strong> A cada forward pass, cada neurônio é desativado aleatoriamente com probabilidade p. A rede precisa funcionar bem mesmo com neurônios faltando — isso evita co-adaptação (neurônios dependendo uns dos outros).</p><p style="margin-top:.5rem;"><strong>No teste:</strong> Todos os neurônios são usados. Para compensar que no treino apenas (1−p) estavam ativos em média, as ativações são multiplicadas por (1−p). Na prática moderna usa-se "inverted dropout": a escala ÷(1−p) é aplicada no treino, e o teste fica inalterado.</p><p style="margin-top:.5rem;"><strong>Interpretação:</strong> Treina implicitamente um ensemble de 2^N sub-redes diferentes e combina sua "votação" na inferência.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Entendo a diferença entre L1 (esparsidade) e L2 (pesos pequenos)</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>L2 (Ridge / weight decay):</strong> penalidade = Σw². Gradiente = 2λw — penaliza pesos grandes proporcionalmente. Resultado: todos os pesos ficam pequenos mas raramente zero. Boa regularização geral, padrão em DL.</p><p style="margin-top:.5rem;"><strong>L1 (Lasso):</strong> penalidade = Σ|w|. Gradiente = ±λ — constante independente da magnitude. Isso "empurra" pesos pequenos para exatamente zero, criando soluções esparsas. Funciona como seleção automática de features.</p><p style="margin-top:.5rem;"><strong>Elastic Net:</strong> combina L1 + L2 para obter esparsidade com estabilidade.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei o que Transfer Learning faz e por que congela as primeiras camadas</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Transfer Learning:</strong> parte dos pesos pré-treinados em dataset grande (ex: ImageNet) em vez de inicializar aleatoriamente. As primeiras camadas já "sabem" extrair bordas, texturas e formas — features úteis em qualquer domínio visual.</p><p style="margin-top:.5rem;"><strong>Por que congelar as camadas iniciais:</strong> Essas camadas têm features genéricas que você não quer perder. Se você as treinar com poucos dados, pode ocorrer catastrophic forgetting — a rede "esquece" o que aprendeu no dataset grande e faz overfitting no pequeno. Congela as primeiras N camadas e fine-tuna apenas as últimas (mais específicas).</p><p style="margin-top:.5rem;"><strong>Quando derreter tudo:</strong> quando você tem dados suficientes E o domínio é muito diferente de ImageNet (ex: imagens médicas, satélite).</p></div>
+		</div>
 
 		<!-- ==================== Navigation ==================== -->
 		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
@@ -439,6 +458,18 @@
 		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
 	</footer>
 
-	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+	<script>document.querySelectorAll('.qa-item').forEach(el => {
+  const btn = el.querySelector('.qa-q');
+  btn.setAttribute('role','button');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('tabindex','0');
+  el.addEventListener('click', () => {
+    const isOpen = el.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});</script>
 </body>
 </html>

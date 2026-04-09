@@ -11,24 +11,24 @@
 		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
 		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
 		.back-btn:hover{color:var(--warn);border-color:var(--warn);}
-		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
 		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
 		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
 		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
 		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
 		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
 		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
-		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--warn);}
-		h4{font-size:.92rem;font-weight:600;color:var(--warn);margin:1rem 0 .4rem;}
+		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
+		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--warn);}
+		h4{font-size:1rem;font-weight:600;color:var(--warn);margin:1rem 0 .4rem;}
 		p{margin-bottom:.7rem;line-height:1.7;}
-		.grid{display:grid;gap:1rem;}
+		.grid{display:grid;gap:1.25rem;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
-		.card:hover{transform:translateY(-2px);}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
 		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
 		.ai{font-size:1.1rem;flex-shrink:0;}
 		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
@@ -44,7 +44,8 @@
 		tr:last-child td{border-bottom:none;}
 		tr:hover td{background:rgba(255,255,255,.02);}
 		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+  .qa-item:hover{border-color:var(--accent2);}
 		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
 		.qa-q:hover{background:rgba(255,255,255,.03);}
 		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
@@ -57,13 +58,18 @@
 		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
 		.nav-pill:hover{border-color:var(--warn);}
 		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-	</style>
+	  .summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+  .summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
+  .summary-box h3:first-child{margin-top:0;}
+  .summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+  .summary-box li{margin-bottom:.5rem;}
+</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
-		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
-		<span class="nav-muted">Módulo 5</span>
+		<a href="index.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 · Módulo 5</span>
+		<span class="nav-muted">Otimização — SGD, Momentum, Adam, Learning Rate</span>
 	</div>
 
 	<main>
@@ -245,7 +251,7 @@
 				<text x="365" y="205" class="svg-text" style="font-weight:600;fill:rgba(251,146,60,.95);">Mínimo</text>
 
 				<!-- SGD Path (noisy, zigzag) -->
-				<path d="M100,80 L110,95 L105,110 L120,125 L115,140 L135,155 L130,170 L150,185 L145,195 L155,205 L160,210" class="sgd-path"></path>
+				<path d="M100,80 L110,95 L105,110 L120,125 L115,140 L135,155 L130,170 L150,185 L145,195 L155,205 L160,210 L175,215 L195,205 L210,215 L230,205 L248,213 L265,204 L280,212 L298,203 L315,210 L330,203 L340,201 L350,200" class="sgd-path"></path>
 				<circle cx="100" cy="80" r="5" class="start-point"></circle>
 
 				<!-- Momentum Path (faster, smoother) -->
@@ -507,13 +513,26 @@
 
 		<div class="section-label">✅ Checklist do Módulo 5</div>
 
-		<ul style="list-style:none;margin-left:0;">
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei escrever a equação de atualização do SGD com Momentum</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo por que AdaGrad degrada em treinos longos e como RMSProp corrige</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei os hiperparâmetros padrão do Adam: β₁=0.9, β₂=0.999, ε=1e-8</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Consigo comparar SGD, Momentum, AdaGrad, RMSProp e Adam</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que acontece quando LR é muito alto (diverge) ou muito baixo (lento)</li>
-		</ul>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei escrever a equação de atualização do SGD com Momentum</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>SGD puro:</strong> <code>W ← W − α·∇L(W)</code></p><p style="margin-top:.5rem;"><strong>SGD + Momentum:</strong></p><p><code>v ← ρ·v − α·∇L(W)</code></p><p><code>W ← W + v</code></p><p style="margin-top:.5rem;">ρ (tipicamente 0.9) é o coeficiente de momentum — "quanto da velocidade anterior mantemos". O vetor de velocidade v acumula gradientes ao longo do tempo. Em direções consistentes, a velocidade cresce (acelera). Em direções oscilantes, os gradientes se cancelam (amortece).</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Entendo por que AdaGrad degrada em treinos longos e como RMSProp corrige</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>AdaGrad:</strong> divide o LR por √(soma acumulada de gradientes²): <code>W ← W − α/√(G+ε) · ∇L</code>. O problema: G só cresce ao longo do treino. Com G enorme, α/√G → 0 — o learning rate efetivo cai para praticamente zero, parando o aprendizado antes de convergir.</p><p style="margin-top:.5rem;"><strong>RMSProp corrige:</strong> usa média móvel exponencial (não soma total): <code>G ← ρ·G + (1−ρ)·(∇L)²</code>. O ρ (ex: 0.9) "descarta" gradientes antigos — o acumulador G nunca cresce indefinidamente. O LR efetivo se adapta mas não colapsa.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei os hiperparâmetros padrão do Adam: β₁=0.9, β₂=0.999, ε=1e-8</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Adam = Momentum + RMSProp:</strong></p><p><code>m ← β₁·m + (1−β₁)·∇L</code> (1ª momento — media dos gradientes)</p><p><code>v ← β₂·v + (1−β₂)·(∇L)²</code> (2ª momento — variância dos gradientes)</p><p><code>m̂ = m/(1−β₁ᵗ)</code>, <code>v̂ = v/(1−β₂ᵗ)</code> (correção de bias)</p><p><code>W ← W − α·m̂/(√v̂+ε)</code></p><p style="margin-top:.5rem;"><strong>β₁=0.9:</strong> momentum do gradiente. <strong>β₂=0.999:</strong> momentum da variância (mais lento). <strong>ε=1e-8:</strong> evita divisão por zero. <strong>α=0.001</strong> é o LR padrão sugerido. Correção de bias (t-denominators) é importante nas primeiras iterações quando m e v estão próximos de zero.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Consigo comparar SGD, Momentum, AdaGrad, RMSProp e Adam</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>SGD:</strong> simples, mesmo LR para todos, oscila em ravinas. Boa generalização em produção mas lento.</p><p><strong>Momentum:</strong> acumula velocidade, suaviza oscilações, converge mais rápido que SGD.</p><p><strong>AdaGrad:</strong> LR adaptativo por parâmetro (features raras recebem LR maior), mas LR decai demais em treinos longos.</p><p><strong>RMSProp:</strong> corrige o decaimento do AdaGrad com média móvel, bom para RNNs.</p><p><strong>Adam:</strong> combina Momentum + RMSProp. Rápido, robusto, padrão atual. Pode generalizar menos que SGD+momentum em alguns casos de produção.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei o que acontece quando LR é muito alto ou muito baixo</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>LR muito alto:</strong> O passo de atualização ultrapassa o mínimo — os pesos oscilam ao redor do mínimo ou divergem completamente (loss explode). Em termos de otimização: a "bola" salta de um lado ao outro da curvatura em vez de descer.</p><p style="margin-top:.5rem;"><strong>LR muito baixo:</strong> Aprendizado extremamente lento — a loss cai, mas demora muitas épocas. O modelo pode ficar preso em mínimos locais por tempo computacional impraticável.</p><p style="margin-top:.5rem;"><strong>Diagnóstico:</strong> se a loss oscila/diverge → LR muito alto. Se a loss cai mas muito devagar → LR muito baixo. LR scheduling (decay, warm-up) ajuda a lidar com esse tradeoff.</p></div>
+		</div>
 
 		<!-- ==================== Navigation ==================== -->
 		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
@@ -528,6 +547,18 @@
 		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
 	</footer>
 
-	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+	<script>document.querySelectorAll('.qa-item').forEach(el => {
+  const btn = el.querySelector('.qa-q');
+  btn.setAttribute('role','button');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('tabindex','0');
+  el.addEventListener('click', () => {
+    const isOpen = el.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});</script>
 </body>
 </html>

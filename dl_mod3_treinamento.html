@@ -10,24 +10,24 @@
   .top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
   .back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
   .back-btn:hover{color:var(--accent);border-color:var(--accent);}
-  .nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+  .nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
   .nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
   main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
   .mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
   .mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
   .mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
   .mod-header-block p{color:var(--muted);font-size:.95rem;}
-  .section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+  .section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
   .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-  h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
-  h3{font-size:1rem;font-weight:600;color:var(--accent);margin:1.25rem 0 .5rem;}
-  h4{font-size:.92rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
+  h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
+  h3{font-size:1.3rem;font-weight:600;color:var(--accent);margin:1.25rem 0 .5rem;}
+  h4{font-size:1rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
   p{margin-bottom:.7rem;line-height:1.7;}
-  .grid{display:grid;gap:1rem;}
+  .grid{display:grid;gap:1.25rem;}
   .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
   .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
-  .card:hover{transform:translateY(-2px);}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
   .cb{border-top:3px solid var(--accent);}
   .cg{border-top:3px solid var(--accent3);}
   .co{border-top:3px solid var(--warn);}
@@ -53,7 +53,8 @@
   .tr{background:rgba(248,113,113,.15);color:var(--red);}
   .tb{background:rgba(56,189,248,.15);color:var(--accent);}
   .to{background:rgba(251,146,60,.15);color:var(--warn);}
-  .qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+  .qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+  .qa-item:hover{border-color:var(--accent2);}
   .qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
   .qa-q:hover{background:rgba(255,255,255,.03);}
   .qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
@@ -72,11 +73,16 @@
   .act-pro{font-size:.78rem;color:var(--accent3);}
   .act-con{font-size:.78rem;color:var(--red);margin-top:.15rem;}
   @media(max-width:600px){.g2,.g3,.act-cards{grid-template-columns:1fr;}}
+  .summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+  .summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
+  .summary-box h3:first-child{margin-top:0;}
+  .summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+  .summary-box li{margin-bottom:.5rem;}
 </style>
 </head>
 <body>
 <nav class="top-nav">
-  <a href="deep_learning_p1.html" class="back-btn">← Início</a>
+  <a href="index.html" class="back-btn">← Início</a>
   <span class="nav-title">ELE2346 · Módulo 3</span>
   <span class="nav-muted">Treinamento CNN — Backprop, Ativações, BatchNorm</span>
 </nav>
@@ -515,21 +521,46 @@ Leaky ReLU: f(x) = max(0.01x, x)</div>
 
 <div class="section-label">✅ Checklist do Módulo 3</div>
 
-<ul style="list-style:none;margin-left:0;">
-  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei aplicar a regra da cadeia em um grafo computacional simples</li>
-  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Conheço o padrão de gradiente dos gates: add (distribui), mul (troca), max (roteia)</li>
-  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei comparar Sigmoid, Tanh, ReLU e Leaky ReLU (faixa, saturação, uso)</li>
-  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo o "dying ReLU" e como Leaky ReLU corrige o problema</li>
-  <li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que BatchNorm faz no treino vs. no teste e quais parâmetros ela aprende (γ, β)</li>
-</ul>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei aplicar a regra da cadeia em um grafo computacional simples</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Regra da cadeia:</strong> Se <code>L = f(g(x))</code>, então <code>dL/dx = (dL/df)·(df/dg)·(dg/dx)</code>. Em um grafo computacional, cada nó recebe um gradiente de "cima" (<em>upstream</em>) e o multiplica pela sua derivada local.</p><p style="margin-top:.5rem;"><strong>Exemplo:</strong> <code>z = (x + y)·w → L = z²</code>. Backprop: <code>dL/dz = 2z</code>, depois <code>dL/dw = dL/dz · z/w = 2z · (x+y)</code>. O grafo organiza essas multiplicações automaticamente.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Conheço o padrão de gradiente dos gates: add (distribui), mul (troca), max (roteia)</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Add gate:</strong> distribui o gradiente de saída igualmente para ambas as entradas. <code>dL/dx = dL/dz · 1</code>, <code>dL/dy = dL/dz · 1</code>.</p><p style="margin-top:.5rem;"><strong>Mul gate:</strong> "troca" os valores — gradiente em relação a x é escalado pelo valor atual de y: <code>dL/dx = dL/dz · y</code>. Isso significa que entradas grandes amplificam os gradientes.</p><p style="margin-top:.5rem;"><strong>Max gate:</strong> roteia o gradiente para a entrada que "ganhou" (a que tinha o valor maior), zerando o gradiente para as outras. <code>dL/dx = dL/dz</code> se x foi o máximo, senão 0.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei comparar Sigmoid, Tanh, ReLU e Leaky ReLU (faixa, saturação, uso)</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Sigmoid:</strong> saída (0,1), satura para entradas muito grandes/pequenas (gradiente ≈0 → vanishing), usada na camada final para classificação binária.</p><p style="margin-top:.5rem;"><strong>Tanh:</strong> saída (−1,+1), zero-centrada (melhor que sigmoid para camadas intermediárias), ainda satura.</p><p style="margin-top:.5rem;"><strong>ReLU:</strong> saída [0,+∞), sem saturação para x&gt;0, gradiente = 1 ou 0. Rápido de computar, padrão para camadas ocultas. Problema: dying ReLU.</p><p style="margin-top:.5rem;"><strong>Leaky ReLU:</strong> como ReLU, mas permite pequeno gradiente para x&lt;0 (ex: 0.01x). Resolve o dying ReLU.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Entendo o "dying ReLU" e como Leaky ReLU corrige o problema</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Dying ReLU:</strong> Um neurônio com ativação ReLU pode ficar permanentemente inativo ("morto"). Se, durante o treino, a entrada ponderada de um neurônio sempre for negativa (ex: por um update de peso muito grande), a saída sempre será 0 e o gradiente também será 0. Com gradiente zero, o peso nunca mais é atualizado — o neurônio "morre".</p><p style="margin-top:.5rem;"><strong>Leaky ReLU corrige:</strong> para x&lt;0, em vez de retornar 0, retorna αx (tipicamente α=0.01). Isso garante um gradiente pequeníssimo mesmo para ativações negativas, evitando que o neurônio fique "preso" com gradiente zero permanente.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei o que BatchNorm faz no treino vs. no teste e quais parâmetros ela aprende (γ, β)</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>No treino:</strong> Normaliza cada mini-batch para média≈0, variância≈1: <code>x̂ = (x−μ_batch)/σ_batch</code>. Depois aplica escala e deslocamento aprendíveis: <code>y = γx̂ + β</code>.</p><p style="margin-top:.5rem;"><strong>No teste/inferência:</strong> Não usa a média/variância do batch atual (que pode ter só 1 amostra). Usa as estatísticas acumuladas (running mean/variance) calculadas durante o treino. Isso é fundamental — a BatchNorm se comporta diferentemente em train vs eval.</p><p style="margin-top:.5rem;"><strong>γ (scale) e β (shift):</strong> São os únicos parâmetros aprendíveis da BatchNorm. γ controla a escala da saída normalizada; β controla o deslocamento. Eles permitem que a rede "desfaça" a normalização se isso for útil.</p></div>
+</div>
 
 <div class="nav-pills" style="margin-top:2rem;">
   <a href="dl_mod2_cnn.html" class="nav-pill">← M2 CNN</a>
-  <a href="deep_learning_p1.html" class="nav-pill">Hub P1</a>
+  <a href="index.html" class="nav-pill">Hub P1</a>
   <a href="dl_mod4_generalizacao.html" class="nav-pill">M4 Generalização →</a>
 </div>
 </main>
-<footer>ELE2346 · Módulo 3 · <a href="deep_learning_p1.html">← Voltar ao início</a></footer>
-<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+<footer>ELE2346 · Módulo 3 · <a href="index.html">← Voltar ao início</a></footer>
+<script>document.querySelectorAll('.qa-item').forEach(el => {
+  const btn = el.querySelector('.qa-q');
+  btn.setAttribute('role','button');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('tabindex','0');
+  el.addEventListener('click', () => {
+    const isOpen = el.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});</script>
 </body>
 </html>

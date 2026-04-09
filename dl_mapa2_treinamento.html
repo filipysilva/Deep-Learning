@@ -111,7 +111,7 @@
         svg {
             width: 100%;
             height: auto;
-            min-height: 600px;
+            min-height: 200px;
             display: block;
             margin: 0 auto;
         }
@@ -531,7 +531,7 @@
     <div class="container">
         <!-- Navegação -->
         <nav>
-            <a href="deep_learning_p1.html" class="nav-back">← Início</a>
+            <a href="index.html" class="nav-back">← Início</a>
             <span class="breadcrumb">ELE2346 Deep Learning / Mapas Mentais</span>
         </nav>
 
@@ -545,134 +545,65 @@
 
         <!-- Mapa Mental SVG -->
         <div class="mapa-container">
-            <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <filter id="glow">
-                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                        <feMerge>
-                            <feMergeNode in="coloredBlur"/>
-                            <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
-                    </filter>
-                </defs>
-
-                <!-- Centro: Treinamento e Otimização -->
-                <circle cx="600" cy="360" r="50" fill="#38bdf8" opacity="0.2" filter="url(#glow)"/>
-                <rect x="545" y="320" width="110" height="80" rx="8" fill="#263347" stroke="#38bdf8" stroke-width="3"/>
-                <text x="600" y="350" class="node-text node-center-text" fill="#38bdf8">Treinamento</text>
-                <text x="600" y="370" class="node-text node-center-text" fill="#38bdf8" font-size="14">e Otimização</text>
-
-                <!-- RAMO 1: Loss Functions (ACCENT - Azul) -->
-                <path d="M 500,320 Q 400,280 320,240" stroke="#38bdf8" stroke-width="2" fill="none"/>
-                <rect x="200" y="190" width="130" height="70" rx="8" fill="#263347" stroke="#38bdf8" stroke-width="2"/>
-                <text x="265" y="220" class="node-text node-main-text" fill="#38bdf8">Loss Functions</text>
-
-                <rect x="130" y="280" width="75" height="45" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="167" y="305" class="node-text node-sub-text" fill="#94a3b8">MSE</text>
-
-                <rect x="220" y="280" width="85" height="45" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="262" y="305" class="node-text node-sub-text" fill="#94a3b8">CrossEnt</text>
-
-                <rect x="320" y="280" width="75" height="45" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="357" y="305" class="node-text node-sub-text" fill="#94a3b8">Softmax</text>
-
-                <!-- RAMO 2: Otimizadores (ACCENT2 - Roxo) -->
-                <path d="M 655,325 Q 750,300 850,280" stroke="#818cf8" stroke-width="2" fill="none"/>
-                <rect x="870" y="210" width="120" height="70" rx="8" fill="#263347" stroke="#818cf8" stroke-width="2"/>
-                <text x="930" y="250" class="node-text node-main-text" fill="#818cf8">Otimizadores</text>
-
-                <rect x="800" y="300" width="60" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="830" y="325" class="node-text node-sub-text" fill="#94a3b8">SGD</text>
-
-                <rect x="870" y="300" width="75" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="907" y="325" class="node-text node-sub-text" fill="#94a3b8">Momentum</text>
-
-                <rect x="955" y="300" width="75" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="992" y="325" class="node-text node-sub-text" fill="#94a3b8">Nesterov</text>
-
-                <rect x="800" y="360" width="70" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="835" y="385" class="node-text node-sub-text" fill="#94a3b8">AdaGrad</text>
-
-                <rect x="880" y="360" width="75" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="917" y="385" class="node-text node-sub-text" fill="#94a3b8">RMSProp</text>
-
-                <rect x="965" y="360" width="60" height="45" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="995" y="385" class="node-text node-sub-text" fill="#94a3b8">Adam</text>
-
-                <!-- RAMO 3: Regularização (ACCENT3 - Verde) -->
-                <path d="M 600,440 Q 600,520 600,580" stroke="#34d399" stroke-width="2" fill="none"/>
-                <rect x="520" y="600" width="120" height="70" rx="8" fill="#263347" stroke="#34d399" stroke-width="2"/>
-                <text x="580" y="640" class="node-text node-main-text" fill="#34d399">Regularização</text>
-
-                <rect x="430" y="685" width="50" height="40" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
-                <text x="455" y="707" class="node-text node-sub-text" fill="#94a3b8">L1/L2</text>
-
-                <rect x="490" y="685" width="60" height="40" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
-                <text x="520" y="707" class="node-text node-sub-text" fill="#94a3b8">Dropout</text>
-
-                <rect x="560" y="685" width="70" height="40" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
-                <text x="595" y="707" class="node-text node-sub-text" fill="#94a3b8">EarlyStop</text>
-
-                <rect x="640" y="685" width="70" height="40" rx="6" fill="#263347" stroke="#34d399" stroke-width="1.5"/>
-                <text x="675" y="707" class="node-text node-sub-text" fill="#94a3b8">DataAug</text>
-
-                <!-- RAMO 4: Generalização (ACCENT2 variant - Roxo claro) -->
-                <path d="M 680,400 Q 750,430 800,480" stroke="#a78bfa" stroke-width="2" fill="none"/>
-                <rect x="820" y="500" width="110" height="70" rx="8" fill="#263347" stroke="#a78bfa" stroke-width="2"/>
-                <text x="875" y="535" class="node-text node-main-text" fill="#a78bfa">Generalização</text>
-
-                <rect x="770" y="590" width="85" height="45" rx="6" fill="#263347" stroke="#a78bfa" stroke-width="1.5"/>
-                <text x="812" y="615" class="node-text node-sub-text" fill="#94a3b8">Bias-Variance</text>
-
-                <rect x="870" y="590" width="75" height="45" rx="6" fill="#263347" stroke="#a78bfa" stroke-width="1.5"/>
-                <text x="907" y="615" class="node-text node-sub-text" fill="#94a3b8">Overfitting</text>
-
-                <!-- RAMO 5: Transfer Learning (WARN - Laranja) -->
-                <path d="M 520,380 Q 460,410 420,450" stroke="#fb923c" stroke-width="2" fill="none"/>
-                <rect x="300" y="480" width="140" height="70" rx="8" fill="#263347" stroke="#fb923c" stroke-width="2"/>
-                <text x="370" y="520" class="node-text node-main-text" fill="#fb923c">Transfer Learning</text>
-
-                <rect x="270" y="570" width="90" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
-                <text x="315" y="595" class="node-text node-sub-text" fill="#94a3b8">Fine-tuning</text>
-
-                <rect x="370" y="570" width="100" height="45" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1.5"/>
-                <text x="420" y="595" class="node-text node-sub-text" fill="#94a3b8">Feature Extr</text>
-
-                <!-- RAMO 6: Batch Normalization (RED - Vermelho) -->
-                <path d="M 545,390 Q 500,430 460,470" stroke="#f87171" stroke-width="2" fill="none"/>
-                <rect x="330" y="490" width="130" height="70" rx="8" fill="#263347" stroke="#f87171" stroke-width="2"/>
-                <text x="395" y="525" class="node-text node-main-text" fill="#f87171">Batch Normalization</text>
-
-                <rect x="280" y="575" width="80" height="40" rx="6" fill="#263347" stroke="#f87171" stroke-width="1.5"/>
-                <text x="320" y="595" class="node-text node-sub-text" fill="#94a3b8">Normaliz</text>
-
-                <rect x="370" y="575" width="80" height="40" rx="6" fill="#263347" stroke="#f87171" stroke-width="1.5"/>
-                <text x="410" y="595" class="node-text node-sub-text" fill="#94a3b8">γ, β aprend</text>
-
-                <!-- Legenda -->
-                <g transform="translate(10, 710)">
-                    <rect x="0" y="0" width="280" height="80" rx="6" fill="rgba(30, 41, 59, 0.8)" stroke="#334155" stroke-width="1"/>
-                    <text x="10" y="18" class="node-text" fill="#e2e8f0" font-weight="700" font-size="12">LEGENDA</text>
-
-                    <circle cx="15" cy="38" r="3" fill="#38bdf8"/>
-                    <text x="24" y="42" class="node-text" fill="#94a3b8" font-size="10" text-anchor="start">Loss</text>
-
-                    <circle cx="15" cy="56" r="3" fill="#818cf8"/>
-                    <text x="24" y="60" class="node-text" fill="#94a3b8" font-size="10" text-anchor="start">Otimizadores</text>
-
-                    <circle cx="15" cy="74" r="3" fill="#34d399"/>
-                    <text x="24" y="78" class="node-text" fill="#94a3b8" font-size="10" text-anchor="start">Regularização</text>
-
-                    <circle cx="140" cy="38" r="3" fill="#a78bfa"/>
-                    <text x="149" y="42" class="node-text" fill="#94a3b8" font-size="10" text-anchor="start">Generalização</text>
-
-                    <circle cx="140" cy="56" r="3" fill="#fb923c"/>
-                    <text x="149" y="60" class="node-text" fill="#94a3b8" font-size="10" text-anchor="start">Transfer Learning</text>
-
-                    <circle cx="140" cy="74" r="3" fill="#f87171"/>
-                    <text x="149" y="78" class="node-text" fill="#94a3b8" font-size="10" text-anchor="start">Batch Norm</text>
-                </g>
-            </svg>
+            <svg viewBox="0 0 900 478" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+  <defs><filter id="glow2"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="310" y="190" width="280" height="80" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <text x="450" y="218" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="800" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Treinamento</text>
+  <text x="450" y="240" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="800" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">e Otimização</text>
+  <text x="450" y="258" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">ELE2346 · M3–M5</text>
+  <path d="M 310,212 C 260,212 260,58 200,58" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M 310,230 C 260,230 260,228 200,228" stroke="#34d399" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M 310,248 C 260,248 260,398 200,398" stroke="#fb923c" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M 590,212 C 640,212 640,58 700,58" stroke="#818cf8" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M 590,230 C 640,230 640,228 700,228" stroke="#a78bfa" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M 590,248 C 640,248 640,398 700,398" stroke="#f87171" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <rect x="10" y="30" width="190" height="56" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="105" y="58" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Loss Functions</text>
+  <rect x="10" y="96" width="90" height="28" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1"/>
+  <text x="55" y="110" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">MSE</text>
+  <rect x="110" y="96" width="90" height="28" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1"/>
+  <text x="155" y="110" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Cross-Entropy</text>
+  <rect x="10" y="132" width="190" height="28" rx="6" fill="#263347" stroke="#38bdf8" stroke-width="1"/>
+  <text x="105" y="146" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Softmax</text>
+  <rect x="10" y="200" width="190" height="56" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="105" y="228" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Regularização</text>
+  <rect x="10" y="266" width="90" height="28" rx="6" fill="#263347" stroke="#34d399" stroke-width="1"/>
+  <text x="55" y="280" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">L1 / L2</text>
+  <rect x="110" y="266" width="90" height="28" rx="6" fill="#263347" stroke="#34d399" stroke-width="1"/>
+  <text x="155" y="280" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Dropout</text>
+  <rect x="10" y="302" width="90" height="28" rx="6" fill="#263347" stroke="#34d399" stroke-width="1"/>
+  <text x="55" y="316" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Early Stop</text>
+  <rect x="110" y="302" width="90" height="28" rx="6" fill="#263347" stroke="#34d399" stroke-width="1"/>
+  <text x="155" y="316" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Data Aug</text>
+  <rect x="10" y="370" width="190" height="56" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2"/>
+  <text x="105" y="398" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#fb923c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Transfer Learning</text>
+  <rect x="10" y="436" width="90" height="28" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1"/>
+  <text x="55" y="450" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Fine-tuning</text>
+  <rect x="110" y="436" width="90" height="28" rx="6" fill="#263347" stroke="#fb923c" stroke-width="1"/>
+  <text x="155" y="450" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Feature Extr</text>
+  <rect x="700" y="30" width="190" height="56" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <text x="795" y="58" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#818cf8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Otimizadores</text>
+  <rect x="700" y="96" width="90" height="28" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1"/>
+  <text x="745" y="110" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">SGD/Momentum</text>
+  <rect x="800" y="96" width="90" height="28" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1"/>
+  <text x="845" y="110" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Adam</text>
+  <rect x="700" y="132" width="90" height="28" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1"/>
+  <text x="745" y="146" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">RMSProp</text>
+  <rect x="800" y="132" width="90" height="28" rx="6" fill="#263347" stroke="#818cf8" stroke-width="1"/>
+  <text x="845" y="146" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">AdaGrad</text>
+  <rect x="700" y="200" width="190" height="56" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="795" y="228" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#a78bfa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Generalização</text>
+  <rect x="700" y="266" width="90" height="28" rx="6" fill="#263347" stroke="#a78bfa" stroke-width="1"/>
+  <text x="745" y="280" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Bias-Variance</text>
+  <rect x="800" y="266" width="90" height="28" rx="6" fill="#263347" stroke="#a78bfa" stroke-width="1"/>
+  <text x="845" y="280" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Overfitting</text>
+  <rect x="700" y="370" width="190" height="56" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+  <text x="795" y="398" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#f87171" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Batch Norm</text>
+  <rect x="700" y="436" width="90" height="28" rx="6" fill="#263347" stroke="#f87171" stroke-width="1"/>
+  <text x="745" y="450" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">Normalização</text>
+  <rect x="800" y="436" width="90" height="28" rx="6" fill="#263347" stroke="#f87171" stroke-width="1"/>
+  <text x="845" y="450" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">γ / β aprend</text>
+</svg>
         </div>
 
         <!-- 3 Ideias que Não Pode Esquecer -->
@@ -891,7 +822,7 @@
         <!-- Footer -->
         <footer>
             <p>ELE2346 Deep Learning - PUC-Rio |
-                <a href="deep_learning_p1.html">← Voltar ao Hub</a>
+                <a href="index.html">← Voltar ao Hub</a>
             </p>
         </footer>
     </div>

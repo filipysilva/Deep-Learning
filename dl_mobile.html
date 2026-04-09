@@ -440,6 +440,24 @@
       text-decoration: line-through;
     }
 
+    .checklist-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .checklist-hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      opacity: 0.8;
+    }
+
+    .checklist-item.checked .checklist-hint {
+      opacity: 0.5;
+    }
+
     /* Footer */
     .footer {
       background: var(--surface);
@@ -556,8 +574,8 @@
         </a>
         <a href="dl_mapa3_seq_deteccao.html" class="map-card">
           <div class="map-content">
-            <div class="map-title">Sequências & Detecção</div>
-            <div class="map-subtitle">RNN, LSTM e object detection</div>
+            <div class="map-title">Sequências, Segmentação & Detecção</div>
+            <div class="map-subtitle">RNN, LSTM, segmentação e detecção de objetos</div>
           </div>
           <div class="map-icon">🎯</div>
         </a>
@@ -696,21 +714,21 @@
     ];
 
     const concepts = [
-      'Gradient descent e backpropagation',
-      'Convolução e filtros 2D',
-      'Pooling e stride',
-      'Ativações (ReLU, Sigmoid, Tanh)',
-      'Batch normalization',
-      'Dropout e regularização L1/L2',
-      'Cross-entropy loss',
-      'Vanishing gradient problem',
-      'LSTM cells e gates',
-      'Attention mechanism',
-      'Object detection (YOLO, R-CNN)',
-      'Semantic segmentation',
-      'Transfer learning',
-      'Data augmentation',
-      'Overfitting vs Underfitting'
+      { label: 'Gradient descent e backpropagation', hint: 'Loss↓ na direção do gradiente negativo; backprop propaga erro via chain rule' },
+      { label: 'Convolução e filtros 2D', hint: 'Produto escalar local; filtro desliza com stride, produz feature map' },
+      { label: 'Pooling e stride', hint: 'Max/avg pooling reduz resolução; stride controla deslocamento do filtro' },
+      { label: 'Ativações (ReLU, Sigmoid, Tanh)', hint: 'ReLU f(x)=max(0,x); Sigmoid → [0,1]; Tanh → [-1,1]; ReLU domina por eficiência' },
+      { label: 'Batch Normalization', hint: 'Normaliza ativações por mini-batch; parâmetros γ,β aprendíveis; acelera treino' },
+      { label: 'Dropout e regularização L1/L2', hint: 'Dropout desativa neurônios aleatoriamente em treino; L2 penaliza ‖W‖², L1 promove sparsidade' },
+      { label: 'Cross-entropy loss', hint: 'L = −Σ y·log(ŷ); mede distância entre distribuições; combinada com softmax' },
+      { label: 'Vanishing gradient problem', hint: 'Gradientes diminuem multiplicativamente em redes profundas; ReLU e ResNets mitigam' },
+      { label: 'LSTM: gates e cell state', hint: 'Forget/Input/Output gates controlam informação; cell state = "rodovia" de gradiente' },
+      { label: 'Skip connections (ResNet)', hint: 'H(x)=F(x)+x; rede aprende resíduo; resolve degradação em redes muito profundas' },
+      { label: 'Object detection (YOLO, R-CNN)', hint: 'YOLO: grid 1-stage, prediz [x,y,w,h,conf,classes]; R-CNN: 2-stage com region proposals' },
+      { label: 'Segmentação semântica (FCN, U-Net)', hint: 'FCN: FC→Conv, prediz pixel a pixel; U-Net: encoder-decoder com skip concat' },
+      { label: 'Transfer learning', hint: 'Reusa pesos pré-treinados (ImageNet); congela base, treina head para nova tarefa' },
+      { label: 'IoU e mAP', hint: 'IoU = |A∩B|/|A∪B|; mAP = média da AP por classe; mAP50-95 mais exigente' },
+      { label: 'Overfitting vs Underfitting', hint: 'Overfit: treino↓ val↑; Underfit: ambos altos; bias-variance tradeoff' }
     ];
 
     // Initialize on load
@@ -769,11 +787,22 @@
     function renderChecklist() {
       const container = document.getElementById('checklistItems');
       container.innerHTML = concepts.map((concept, idx) => `
-        <div class="checklist-item" data-concept="${idx}" onclick="toggleChecklist(${idx})">
+        <label class="checklist-item" for="chk-${idx}" data-concept="${idx}">
+          <input type="checkbox" id="chk-${idx}" class="checklist-checkbox-input" onchange="syncChecklist(${idx}, this.checked)" style="position:absolute;opacity:0;width:0;height:0;">
           <div class="checklist-checkbox">✓</div>
-          <span class="checklist-label">${concept}</span>
-        </div>
+          <div class="checklist-text">
+            <span class="checklist-label">${concept.label}</span>
+            <span class="checklist-hint">${concept.hint}</span>
+          </div>
+        </label>
       `).join('');
+    }
+
+    function syncChecklist(idx, checked) {
+      const item = document.querySelector(`[data-concept="${idx}"]`);
+      if (checked) item.classList.add('checked');
+      else item.classList.remove('checked');
+      saveState();
     }
 
     // Toggle progress item
@@ -784,10 +813,12 @@
       updateProgress();
     }
 
-    // Toggle checklist item
+    // Toggle checklist item (kept for backward compat, but main handler is syncChecklist)
     function toggleChecklist(idx) {
       const item = document.querySelector(`[data-concept="${idx}"]`);
-      item.classList.toggle('checked');
+      const input = document.getElementById(`chk-${idx}`);
+      const isChecked = item.classList.toggle('checked');
+      if (input) input.checked = isChecked;
       saveState();
     }
 
@@ -826,6 +857,8 @@
         if (checked) {
           const item = document.querySelector(`[data-concept="${idx}"]`);
           if (item) item.classList.add('checked');
+          const input = document.getElementById(`chk-${idx}`);
+          if (input) input.checked = true;
         }
       });
 

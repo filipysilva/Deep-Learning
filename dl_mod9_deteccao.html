@@ -10,25 +10,25 @@
   .top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
   .back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
   .back-btn:hover{color:var(--accent);border-color:var(--accent);}
-  .nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+  .nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
   .nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
   main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
   .mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
   .mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
   .mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
   .mod-header-block p{color:var(--muted);font-size:.95rem;}
-  .section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+  .section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
   .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-  h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--text);}
-  h3{font-size:1rem;font-weight:600;color:var(--accent);margin:1.25rem 0 .5rem;}
-  h4{font-size:.92rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
+  h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
+  h3{font-size:1.3rem;font-weight:600;color:var(--accent);margin:1.25rem 0 .5rem;}
+  h4{font-size:1rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
   p{margin-bottom:.7rem;line-height:1.7;}
   ul,ol{padding-left:1.4rem;margin-bottom:.7rem;}
   li{margin-bottom:.35rem;line-height:1.6;font-size:.9rem;}
-  .grid{display:grid;gap:1rem;}
+  .grid{display:grid;gap:1.25rem;}
   .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
   .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
   .card:hover{transform:translateY(-2px);}
   .cb{border-top:3px solid var(--accent);}
   .cg{border-top:3px solid var(--accent3);}
@@ -56,7 +56,7 @@
   .tr{background:rgba(248,113,113,.15);color:var(--red);}
   .tb{background:rgba(56,189,248,.15);color:var(--accent);}
   .tp{background:rgba(129,140,248,.15);color:var(--accent2);}
-  .qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+  .qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
   .qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
   .qa-q:hover{background:rgba(255,255,255,.03);}
   .qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
@@ -86,7 +86,7 @@
 </head>
 <body>
 <nav class="top-nav">
-  <a href="deep_learning_p1.html" class="back-btn">← Início</a>
+  <a href="index.html" class="back-btn">← Início</a>
   <span class="nav-title">ELE2346 · Módulo 9</span>
   <span class="nav-muted">Detecção de Objetos & YOLO</span>
 </nav>
@@ -98,7 +98,7 @@
   <p>De sliding windows ineficientes à detecção em tempo real com YOLO. Métricas de avaliação (IoU, mAP), a ideia da grade, anchor boxes, NMS e a evolução do YOLO v1 → v12.</p>
   <div class="nav-pills">
     <a href="dl_mod8_rnn.html" class="nav-pill">← M8 RNN</a>
-    <a href="deep_learning_p1.html" class="nav-pill">Hub P1</a>
+    <a href="index.html" class="nav-pill">Hub P1</a>
   </div>
 </div>
 
@@ -122,7 +122,7 @@
 <div>
   <h3>Hierarquia das tarefas de visão computacional</h3>
   <div class="svg-box">
-    <svg viewBox="0 0 340 150" width="100%">
+    <svg viewBox="0 0 340 170" width="100%">
       <!-- Imagem base -->
       <rect x="10" y="20" width="70" height="70" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
       <circle cx="30" cy="40" r="10" fill="#334155"/>
@@ -183,7 +183,7 @@
 </div>
 <div>
   <div class="svg-box">
-    <svg viewBox="0 0 280 160" width="100%">
+    <svg viewBox="0 0 280 178" width="100%">
       <!-- Imagem -->
       <rect x="10" y="10" width="140" height="130" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
       <!-- Objetos na imagem -->
@@ -330,7 +330,7 @@ K = número de classes</div>
   <p>A imagem é dividida em uma grade <code>S×S</code> (ex: 3×3 ou 7×7 ou 13×13). Para cada célula da grade, o modelo é responsável por detectar objetos cujo <strong>centro cai dentro daquela célula</strong>.</p>
 
   <div class="svg-box">
-    <svg viewBox="0 0 200 200" width="100%">
+    <svg viewBox="0 0 200 220" width="100%">
       <!-- Fundo da imagem -->
       <rect x="10" y="10" width="180" height="180" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
       <!-- Grade 3×3 -->
@@ -403,7 +403,7 @@ C = número de classes</div>
 
 <div>
   <div class="svg-box">
-    <svg viewBox="0 0 260 170" width="100%">
+    <svg viewBox="0 0 260 188" width="100%">
       <!-- Imagem de fundo -->
       <rect x="10" y="10" width="150" height="130" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
       <!-- Objeto (carro) -->
@@ -788,18 +788,49 @@ Mantém ou melhora accuracy</div>
   </div>
 </div>
 
+<div class="section-label">✅ Checklist do Módulo 9</div>
+
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei explicar a diferença entre detecção one-stage e two-stage</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>Two-stage (R-CNN, Fast R-CNN, Faster R-CNN):</strong> Etapa 1 = propõe regiões candidatas (Region Proposal Network). Etapa 2 = classifica e refina cada região. Mais preciso mas mais lento (~5-7 fps no Faster R-CNN).</p><p style="margin-top:.5rem;"><strong>One-stage (YOLO, SSD):</strong> A rede faz previsão direta de boxes e classes em uma única passagem. O problema é reformulado como regressão: a rede aprende diretamente {x, y, w, h, confiança, classe} para cada célula/anchor. Muito mais rápido (45+ fps) com custo em precisão em objetos pequenos.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei calcular IoU e para que serve no NMS</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>IoU:</strong> <code>IoU = Área(Interseção) / Área(União)</code>. Mede o grau de sobreposição entre duas bounding boxes. IoU=1 = boxes idênticas. IoU=0 = sem sobreposição.</p><p style="margin-top:.5rem;"><strong>No NMS (Non-Maximum Suppression):</strong> após o detector propor múltiplas boxes para o mesmo objeto, o NMS: (1) ordena por confiança; (2) mantém a de maior confiança; (3) descarta todas com IoU ≥ threshold (tipicamente 0.5) em relação à box mantida; (4) repete. O IoU threshold controla o nível de supressão — mais alto = mais boxes sobrevivem.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Entendo como YOLO divide a imagem em grid e o que cada célula prediz</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p>YOLO divide a imagem em uma grade S×S (ex: 7×7 no YOLOv1, 13×13 no YOLOv3). Cada célula da grade é responsável por detectar objetos cujo centro cai nessa célula.</p><p style="margin-top:.5rem;">Para cada célula, a rede prediz B bounding boxes. Cada box tem 5 valores: <code>(x, y, w, h, confiança)</code> + C probabilidades de classe. <strong>x, y:</strong> centro relativo à célula. <strong>w, h:</strong> relativo ao tamanho da imagem. <strong>Confiança:</strong> P(objeto) × IoU.</p><p style="margin-top:.5rem;">Output final do YOLOv1: tensor S×S×(B×5+C). Com S=7, B=2, C=20: tensor 7×7×30.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Sei o que é mAP e como ele resume a qualidade de um detector</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>AP (Average Precision):</strong> área sob a curva Precision-Recall para uma classe específica, com IoU threshold fixo. Sumariza o tradeoff P/R em um único número.</p><p style="margin-top:.5rem;"><strong>mAP (mean Average Precision):</strong> média do AP sobre todas as classes. mAP50 usa IoU=0.5. mAP50-95 usa IoU de 0.50 a 0.95 em passos de 0.05 (padrão COCO, mais rigoroso).</p><p style="margin-top:.5rem;"><strong>Interpretação:</strong> mAP=1.0 = detector perfeito em precisão E localização para todas as classes. mAP=0.5 = performance mediana. mAP50-95 &gt; mAP50 = modelo localiza bem, não só classifica.</p></div>
+</div>
+<div class="qa-item">
+  <div class="qa-q"><span>✦ Consigo comparar R-CNN, Fast R-CNN, Faster R-CNN e YOLO</span><div class="qa-toggle">▼</div></div>
+  <div class="qa-a"><p><strong>R-CNN (2014):</strong> ~2000 propostas de região → CNN em cada uma. 49s/imagem, inviável para produção.</p><p><strong>Fast R-CNN (2015):</strong> CNN processa a imagem inteira uma vez, extrai features, aplica RoI Pooling. 2s/imagem.</p><p><strong>Faster R-CNN (2015):</strong> introduz RPN (Region Proposal Network) que aprende as propostas. 5-7 fps. Two-stage mais eficiente.</p><p><strong>YOLO (2016):</strong> one-stage, regride diretamente boxes. 45+ fps em tempo real. Menos preciso em objetos muito pequenos. YOLOv5/v8 = estado da arte em velocidade/precisão para aplicações reais.</p></div>
+</div>
+
 <div class="nav-pills" style="margin-top:2rem">
   <a href="dl_mod8_rnn.html" class="nav-pill">← M8 RNN</a>
-  <a href="deep_learning_p1.html" class="nav-pill">Hub P1</a>
+  <a href="index.html" class="nav-pill">Hub P1</a>
 </div>
 </main>
 
-<footer>ELE2346 · Módulo 9 · Object Detection & YOLO · <a href="deep_learning_p1.html" style="color:var(--muted)">← Voltar ao início</a></footer>
+<footer>ELE2346 · Módulo 9 · Object Detection & YOLO · <a href="index.html" style="color:var(--muted)">← Voltar ao início</a></footer>
 
 <script>
-  document.querySelectorAll('.qa-item').forEach(item => {
-    item.addEventListener('click', function() {
-      this.classList.toggle('open');
+  document.querySelectorAll('.qa-item').forEach(el => {
+    const btn = el.querySelector('.qa-q');
+    btn.setAttribute('role','button');
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('tabindex','0');
+    el.addEventListener('click', () => {
+      const isOpen = el.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
     });
   });
 </script>

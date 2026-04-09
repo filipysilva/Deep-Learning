@@ -11,26 +11,26 @@
 		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
 		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
 		.back-btn:hover{color:var(--accent);border-color:var(--accent);}
-		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
 		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
 		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
 		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
 		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
 		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2.5rem 0 .9rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
 		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
-		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent);}
-		h4{font-size:.92rem;font-weight:600;color:var(--accent3);margin:1rem 0 .4rem;}
+		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
+		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent);}
+		h4{font-size:1rem;font-weight:600;color:var(--accent3);margin:1rem 0 .4rem;}
 		p{margin-bottom:.7rem;line-height:1.7;}
 		ul,ol{margin-left:1.5rem;margin-bottom:.8rem;}
 		li{margin-bottom:.3rem;line-height:1.65;}
-		.grid{display:grid;gap:1rem;}
+		.grid{display:grid;gap:1.25rem;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
 		.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
 		.card:hover{transform:translateY(-2px);}
 		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
 		.ai{font-size:1.1rem;flex-shrink:0;margin-top:.1rem;}
@@ -54,7 +54,7 @@
 		.t-warn{background:rgba(251,146,60,.15);color:var(--warn);}
 		.t-red{background:rgba(248,113,113,.15);color:var(--red);}
 		.t-purple{background:rgba(129,140,248,.15);color:var(--accent2);}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
 		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
 		.qa-q:hover{background:rgba(255,255,255,.03);}
 		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
@@ -84,9 +84,9 @@
 </head>
 <body>
 	<div class="top-nav">
-		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
-		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
-		<span class="nav-muted">Módulo 7</span>
+		<a href="index.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 · Módulo 7</span>
+		<span class="nav-muted">Segmentação Semântica — FCN, U-Net, Atrous Conv</span>
 	</div>
 
 	<main>
@@ -372,7 +372,7 @@
 
 		<!-- U-Net SVG -->
 		<div class="svg-box">
-			<svg viewBox="0 0 780 260" width="100%" style="max-width:780px;min-height:230px;">
+			<svg viewBox="0 0 780 280" width="100%" style="max-width:780px;min-height:250px;">
 				<defs>
 					<marker id="a7u1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
 						<path d="M0,0 L0,6 L7,3 z" fill="rgba(56,189,248,.8)"/>
@@ -720,7 +720,7 @@
 
 		<!-- ASPP SVG -->
 		<div class="svg-box">
-			<svg viewBox="0 0 760 210" width="100%" style="max-width:760px;min-height:185px;">
+			<svg viewBox="0 0 760 230" width="100%" style="max-width:760px;min-height:185px;">
 				<defs>
 					<marker id="a7aspp" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
 						<path d="M0,0 L0,6 L7,3 z" fill="rgba(56,189,248,.8)"/>
@@ -1158,19 +1158,30 @@
 
 		<div class="section-label">✅ Checklist do Módulo 7</div>
 
-		<ul class="checklist">
-			<li><div class="chk"></div>Sei explicar a diferença entre classificação, detecção, segmentação semântica e de instâncias</li>
-			<li><div class="chk"></div>Entendo por que FCN substitui FC layers por convoluções e o que isso permite</li>
-			<li><div class="chk"></div>Consigo explicar como SegNet usa pooling indices no decoder</li>
-			<li><div class="chk"></div>Sei diferenciar U-Net de SegNet (concatenação de features vs indices)</li>
-			<li><div class="chk"></div>Entendo o conceito de atrous convolution e como r afeta o campo receptivo</li>
-			<li><div class="chk"></div>Sei o que é ASPP e por que ele usa múltiplas dilation rates em paralelo</li>
-			<li><div class="chk"></div>Consigo descrever a evolução DeepLab v1 → v2 → v3 → v3+</li>
-			<li><div class="chk"></div>Sei o que Dense CRF faz e por que foi removido no v3</li>
-			<li><div class="chk"></div>Entendo o Pyramid Pooling Module do PSPNet</li>
-			<li><div class="chk"></div>Sei calcular IoU e explicar por que é melhor que pixel accuracy</li>
-			<li><div class="chk"></div>Conheço as diferenças entre Cross-Entropy, Dice Loss e Focal Loss</li>
-		</ul>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei explicar a diferença entre classificação, detecção, segmentação semântica e de instâncias</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Classificação:</strong> uma label por imagem inteira ("tem gato"). Não localiza.</p><p><strong>Detecção:</strong> bounding boxes + label para cada objeto ("gato em [x,y,w,h]"). Localiza mas não segmenta.</p><p><strong>Segmentação semântica:</strong> label por pixel, sem distinguir instâncias. Todos os gatos são classe "gato" — não sabe se são 2 ou 3 gatos diferentes.</p><p><strong>Segmentação de instâncias:</strong> label por pixel E distingue instâncias separadas. "Gato 1", "Gato 2" em pixels diferentes. Requer detecção + segmentação (ex: Mask R-CNN).</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Entendo por que FCN substitui FC layers por convoluções e o que isso permite</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p>Uma camada FC de 4096 neurônios sobre um feature map 7×7×512 é equivalente a uma Conv 7×7×512→4096 filters. Ao substituir FCs por convoluções, o modelo: (1) aceita <strong>qualquer tamanho de entrada</strong> (a convolução se aplica a qualquer H×W), (2) preserva localização espacial — o output ainda é um mapa 2D em vez de um vetor, (3) permite fazer predição pixel-a-pixel via upsampling do feature map final.</p><p style="margin-top:.5rem;">Resultado: a rede pode gerar um mapa de segmentação do tamanho da imagem original, em vez de apenas uma classe global.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei diferenciar U-Net de SegNet (concatenação de features vs pooling indices)</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>SegNet:</strong> Durante o encoder, salva os índices de onde veio cada máximo no MaxPooling. No decoder, usa esses índices para fazer unpooling (colocar cada valor de volta na posição correta). Sem skip de features — apenas posicional. Mais leve em memória.</p><p style="margin-top:.5rem;"><strong>U-Net:</strong> As skip connections transferem os feature maps inteiros do encoder para o decoder (via concatenação). Isso traz tanto informação posicional quanto semântica de baixo nível. Resultado: bordas mais nítidas e detalhes finos melhor preservados. Mais memória, mas qualidade superior. Padrão em segmentação médica.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Entendo atrous convolution e o que é ASPP</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Atrous (dilated) convolution:</strong> Inserção de zeros entre os pesos do filtro. Com dilation rate r, um filtro 3×3 cobre uma região de (2r+1)×(2r+1) sem aumentar parâmetros. r=1: 3×3 normal. r=2: cobre 5×5. r=6: cobre 13×13. Isso aumenta o campo receptivo sem reduzir resolução.</p><p style="margin-top:.5rem;"><strong>ASPP (Atrous Spatial Pyramid Pooling):</strong> aplica convoluções atrous com vários valores de r em paralelo (ex: r=1,6,12,18) sobre o mesmo feature map. Cada ramo captura contexto em escala diferente. As saídas são concatenadas. Isso permite ao modelo entender tanto detalhes locais quanto contexto global sem reduzir resolução espacial — inovação central do DeepLab.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei calcular IoU e por que é melhor que pixel accuracy</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>IoU (Intersection over Union) por classe:</strong> <code>IoU = |predito ∩ real| / |predito ∪ real|</code>. Mede quanto a máscara predita sobrepõe a real.</p><p style="margin-top:.5rem;"><strong>Por que IoU &gt; pixel accuracy:</strong> Pixel accuracy pode ser enganosa em datasets desbalanceados. Exemplo: imagem com 95% fundo e 5% objeto. Um modelo que prediz tudo como "fundo" tem 95% de pixel accuracy mas é inútil. IoU penaliza isso — previsão "tudo fundo" teria IoU=0 para a classe objeto.</p><p style="margin-top:.5rem;"><strong>mIoU (mean IoU):</strong> média do IoU sobre todas as classes. Métrica padrão para benchmarks de segmentação semântica.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Conheço as diferenças entre Cross-Entropy, Dice Loss e Focal Loss</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Cross-Entropy (pixel-wise):</strong> loss padrão, trata cada pixel independentemente. Problema: em dados desbalanceados (fundo >> objeto), a loss é dominada pelos pixels fáceis do fundo.</p><p style="margin-top:.5rem;"><strong>Dice Loss:</strong> baseada diretamente no coeficiente Dice (similar ao IoU): <code>Dice = 2|P∩G|/(|P|+|G|)</code>. Otimiza diretamente a sobreposição das máscaras. Melhor para classes raras/desbalanceadas. Comum em segmentação médica.</p><p style="margin-top:.5rem;"><strong>Focal Loss:</strong> modifica a Cross-Entropy para focar em exemplos difíceis. Reduz a contribuição dos exemplos fáceis (bem classificados) via fator (1-p)^γ. Desenvolvida para detecção de objetos (RetinaNet) mas útil em segmentação desbalanceada.</p></div>
+		</div>
 
 		<!-- Navigation -->
 		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
@@ -1185,6 +1196,18 @@
 		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
 	</footer>
 
-	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+	<script>document.querySelectorAll('.qa-item').forEach(el => {
+  const btn = el.querySelector('.qa-q');
+  btn.setAttribute('role','button');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('tabindex','0');
+  el.addEventListener('click', () => {
+    const isOpen = el.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});</script>
 </body>
 </html>

@@ -11,24 +11,24 @@
 		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
 		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
 		.back-btn:hover{color:var(--accent2);border-color:var(--accent2);}
-		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
 		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
 		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
 		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
 		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
 		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
 		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
-		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent2);}
-		h4{font-size:.92rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
+		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
+		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent2);}
+		h4{font-size:1rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
 		p{margin-bottom:.7rem;line-height:1.7;}
-		.grid{display:grid;gap:1rem;}
+		.grid{display:grid;gap:1.25rem;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
-		.card:hover{transform:translateY(-2px);}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
+		.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
 		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
 		.ai{font-size:1.1rem;flex-shrink:0;}
 		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
@@ -44,7 +44,8 @@
 		tr:last-child td{border-bottom:none;}
 		tr:hover td{background:rgba(255,255,255,.02);}
 		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+  .qa-item:hover{border-color:var(--accent2);}
 		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
 		.qa-q:hover{background:rgba(255,255,255,.03);}
 		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
@@ -57,13 +58,18 @@
 		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
 		.nav-pill:hover{border-color:var(--accent2);}
 		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-	</style>
+	  .summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+  .summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
+  .summary-box h3:first-child{margin-top:0;}
+  .summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+  .summary-box li{margin-bottom:.5rem;}
+</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
-		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
-		<span class="nav-muted">Módulo 2</span>
+		<a href="index.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 · Módulo 2</span>
+		<span class="nav-muted">Redes Convolucionais (CNN) — Convolução, Pooling, Feature Maps</span>
 	</div>
 
 	<main>
@@ -403,6 +409,18 @@
 		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
 	</footer>
 
-	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+	<script>document.querySelectorAll('.qa-item').forEach(el => {
+  const btn = el.querySelector('.qa-q');
+  btn.setAttribute('role','button');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('tabindex','0');
+  el.addEventListener('click', () => {
+    const isOpen = el.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});</script>
 </body>
 </html>

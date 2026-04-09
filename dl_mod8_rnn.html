@@ -11,23 +11,23 @@
 		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
 		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
 		.back-btn:hover{color:var(--yellow);border-color:var(--yellow);}
-		.nav-title{color:var(--text);font-size:.88rem;font-weight:600;}
+		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
 		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
 		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
 		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
 		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
 		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem;}
+		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
 		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.15rem;font-weight:700;margin:1.5rem 0 .75rem;}
-		h3{font-size:1rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--yellow);}
-		h4{font-size:.92rem;font-weight:600;color:var(--yellow);margin:1rem 0 .4rem;}
+		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
+		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--yellow);}
+		h4{font-size:1rem;font-weight:600;color:var(--yellow);margin:1rem 0 .4rem;}
 		p{margin-bottom:.7rem;line-height:1.7;}
-		.grid{display:grid;gap:1rem;}
+		.grid{display:grid;gap:1.25rem;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:transform .2s;}
+		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
 		.card:hover{transform:translateY(-2px);}
 		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
 		.ai{font-size:1.1rem;flex-shrink:0;}
@@ -44,7 +44,7 @@
 		tr:last-child td{border-bottom:none;}
 		tr:hover td{background:rgba(255,255,255,.02);}
 		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;}
+		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
 		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
 		.qa-q:hover{background:rgba(255,255,255,.03);}
 		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
@@ -57,13 +57,19 @@
 		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
 		.nav-pill:hover{border-color:var(--yellow);}
 		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
+		.summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+		.summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
+		.summary-box h3:first-child{margin-top:0;}
+		.summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+		.summary-box li{margin-bottom:.5rem;}
+		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;}
 	</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="deep_learning_p1.html" class="back-btn">← Voltar</a>
-		<span class="nav-title">ELE2346 – Deep Learning (Prof. Patrick Happ)</span>
-		<span class="nav-muted">Módulo 8</span>
+		<a href="index.html" class="back-btn">← Voltar</a>
+		<span class="nav-title">ELE2346 · Módulo 8</span>
+		<span class="nav-muted">Redes Recorrentes (RNN/LSTM) — Sequências, BPTT, Gates</span>
 	</div>
 
 	<main>
@@ -449,19 +455,19 @@
 				<!-- Input x_t -->
 				<g>
 					<rect x="30" y="100" width="50" height="50" class="gate-box"></rect>
-					<text x="55" y="130" class="label-lstm" text-anchor="middle">x<sub>t</sub></text>
+					<text x="55" y="130" class="label-lstm" text-anchor="middle">x<tspan dy="3" font-size="8">t</tspan></text>
 				</g>
 
 				<!-- h_{t-1} -->
 				<g>
 					<rect x="30" y="200" width="50" height="50" class="gate-box"></rect>
-					<text x="55" y="230" class="label-lstm" text-anchor="middle">h<sub>t-1</sub></text>
+					<text x="55" y="230" class="label-lstm" text-anchor="middle">h<tspan dy="3" font-size="8">t-1</tspan></text>
 				</g>
 
 				<!-- c_{t-1} -->
 				<g>
 					<rect x="30" y="300" width="50" height="50" class="cell-box"></rect>
-					<text x="55" y="330" class="label-lstm" text-anchor="middle">c<sub>t-1</sub></text>
+					<text x="55" y="330" class="label-lstm" text-anchor="middle">c<tspan dy="3" font-size="8">t-1</tspan></text>
 				</g>
 
 				<!-- Forget Gate -->
@@ -495,13 +501,13 @@
 				<!-- Cell State c_t -->
 				<g>
 					<circle cx="580" cy="330" r="35" class="cell-box"></circle>
-					<text x="580" y="335" class="label-lstm" text-anchor="middle" style="font-weight:600;">c<sub>t</sub></text>
+					<text x="580" y="335" class="label-lstm" text-anchor="middle" style="font-weight:600;">c<tspan dy="3" font-size="8">t</tspan></text>
 				</g>
 
 				<!-- Hidden State h_t -->
 				<g>
 					<circle cx="720" cy="150" r="30" fill="rgba(52,211,153,.2)" stroke="rgba(52,211,153,.7)" stroke-width="1.5"></circle>
-					<text x="720" y="155" class="label-lstm" text-anchor="middle" style="font-weight:600;">h<sub>t</sub></text>
+					<text x="720" y="155" class="label-lstm" text-anchor="middle" style="font-weight:600;">h<tspan dy="3" font-size="8">t</tspan></text>
 				</g>
 
 				<!-- Connections -->
@@ -931,16 +937,30 @@
 
 		<div class="section-label">✅ Checklist do Módulo 8</div>
 
-		<ul style="list-style:none;margin-left:0;">
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei escrever a equação do estado oculto de uma RNN simples</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo por que RNNs compartilham parâmetros e as vantagens disso</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei o que é BPTT e como ele difere do backprop normal</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Consigo explicar o vanishing gradient em termos de produto de Jacobianos</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei os 3 gates do LSTM (forget, input, output) e o que cada um faz</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Entendo como o cell state evita vanishing gradient (adição vs. multiplicação)</li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Sei os 2 gates do GRU (update, reset) e a fórmula de interpolação</div></li>
-			<li style="display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;"><div style="width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;"></div>Consigo comparar RNN vs LSTM vs GRU em parâmetros, performance e quando usar</li>
-		</ul>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei escrever a equação do estado oculto de uma RNN simples</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Equação:</strong> <code>h_t = tanh(W_h · h_{t-1} + W_x · x_t + b)</code></p><p style="margin-top:.5rem;"><strong>h_t:</strong> estado oculto no tempo t — o "resumo" de tudo que a rede viu até agora. <strong>h_{t-1}:</strong> estado anterior (memória). <strong>x_t:</strong> entrada atual. <strong>W_h, W_x:</strong> matrizes de pesos compartilhadas em todos os timesteps. A mesma RNN processa t=1, t=2, ... t=T com os mesmos parâmetros.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei o que é BPTT e como difere do backprop normal</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Backpropagation Through Time (BPTT):</strong> aplica a regra da cadeia no grafo computacional "desrolado" da RNN ao longo do tempo. Em vez de propagar gradientes apenas em profundidade (como em CNNs), propaga tanto em profundidade quanto em tempo.</p><p style="margin-top:.5rem;"><strong>Diferença central:</strong> O gradiente em relação a W_h precisa somar contribuições de todos os timesteps: <code>∂L/∂W_h = Σₜ ∂L_t/∂W_h</code>. Isso cria caminhos de gradiente de comprimento T (número de timesteps), que podem envolver multiplicações repetidas de W_h — causando exploding ou vanishing gradients.</p><p style="margin-top:.5rem;"><strong>Truncated BPTT:</strong> para sequences longas, propaga gradientes apenas k timesteps para trás para controlar custo computacional.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Consigo explicar o vanishing gradient em RNNs em termos de Jacobianos</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p>O gradiente de <code>h_T</code> em relação a <code>h_1</code> envolve o produto de Jacobianos: <code>∂h_T/∂h_1 = Π_{t=2}^{T} ∂h_t/∂h_{t-1}</code>.</p><p style="margin-top:.5rem;">Cada Jacobiano <code>∂h_t/∂h_{t-1}</code> é uma matriz com norma espectral (maior valor singular). Se essa norma for &lt;1 consistentemente, o produto de T matrizes → 0 exponencialmente (vanishing). Se &gt;1, o produto cresce exponencialmente (exploding).</p><p style="margin-top:.5rem;">Em sequências longas (T grande), mesmo uma norma ligeiramente &lt;1 por passo causa vanishing. Isso impede o aprendizado de dependências de longo alcance — a rede "esquece" o que aconteceu muitos timesteps atrás.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Sei os 3 gates do LSTM e o que cada um faz</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Forget gate (f_t):</strong> decide o que apagar do cell state anterior. <code>f_t = σ(W_f·[h_{t-1}, x_t] + b_f)</code>. Valores próximos a 0 = apagar; próximos a 1 = manter.</p><p style="margin-top:.5rem;"><strong>Input gate (i_t) + candidato (C̃_t):</strong> decide o que adicionar ao cell state. <code>i_t = σ(...)</code> controla "quanta" informação nova entra. <code>C̃_t = tanh(...)</code> é o conteúdo candidato. Juntos: <code>C_t = f_t⊙C_{t-1} + i_t⊙C̃_t</code>.</p><p style="margin-top:.5rem;"><strong>Output gate (o_t):</strong> decide o que expor do cell state como saída (hidden state). <code>h_t = o_t ⊙ tanh(C_t)</code>. O cell state passa por tanh e é filtrado pelo output gate.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Entendo como o cell state do LSTM evita vanishing gradient</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>Cell state = "highway" do gradiente:</strong> A atualização do cell state é via adição: <code>C_t = f_t⊙C_{t-1} + i_t⊙C̃_t</code>. Durante o backprop, o gradiente que flui pelo cell state passa por uma operação de adição (não multiplicação de matrizes), o que cria um caminho de gradiente quase constante.</p><p style="margin-top:.5rem;"><strong>Contraste com RNN simples:</strong> Na RNN, o gradiente passa por tanh(W·h_{t-1}+...) — uma multiplicação matricial que pode comprimir o gradiente. No LSTM, o cell state cria um "atalho" de gradiente direto de C_t → C_{t-1}, similar às skip connections do ResNet, permitindo aprender dependências de centenas de timesteps.</p></div>
+		</div>
+		<div class="qa-item">
+			<div class="qa-q"><span>✦ Consigo comparar RNN vs LSTM vs GRU: parâmetros, performance e quando usar</span><div class="qa-toggle">▼</div></div>
+			<div class="qa-a"><p><strong>RNN simples:</strong> 2 matrizes de pesos (W_h, W_x). Mínimo de parâmetros. Só funciona para dependências curtas.</p><p><strong>LSTM:</strong> 4 gates × 2 matrizes = 8× mais parâmetros que RNN. Excelente para sequências longas, contexto longo (tradução, geração de texto).</p><p><strong>GRU:</strong> 3 gates (update z_t, reset r_t, conteúdo h̃_t). ~66% dos parâmetros do LSTM. Performance comparável ao LSTM em muitas tarefas. Mais simples de implementar e treinar. Preferido quando dados são limitados.</p><p style="margin-top:.5rem;"><strong>Quando usar:</strong> RNN = sequências curtas simples. GRU = recurso limitado ou sequências médias. LSTM = dependências longas ou tarefas complexas (tradutor, legenda de imagem).</p></div>
+		</div>
 
 		<!-- ==================== Navigation ==================== -->
 		<div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
@@ -955,6 +975,18 @@
 		Deep Learning (ELE2346) – PUC-Rio | Prof. Patrick Happ | Study Guide
 	</footer>
 
-	<script>document.querySelectorAll('.qa-item').forEach(i=>i.addEventListener('click',function(){this.classList.toggle('open')}));</script>
+	<script>document.querySelectorAll('.qa-item').forEach(el => {
+  const btn = el.querySelector('.qa-q');
+  btn.setAttribute('role','button');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('tabindex','0');
+  el.addEventListener('click', () => {
+    const isOpen = el.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});</script>
 </body>
 </html>
