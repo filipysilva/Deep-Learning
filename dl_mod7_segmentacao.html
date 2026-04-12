@@ -7,84 +7,103 @@
 	<style>
 		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
 		*{box-sizing:border-box;margin:0;padding:0;}
-		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
-		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
-		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
-		.back-btn:hover{color:var(--accent);border-color:var(--accent);}
-		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
-		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;}
+		.top-nav{position:sticky;top:0;background-color:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;gap:1.5rem;z-index:100;}
+		.back-btn{background:none;border:none;color:var(--accent);font-size:1.2rem;cursor:pointer;padding:.5rem;border-radius:6px;transition:background-color .2s;}
+		.back-btn:hover{background-color:var(--card);}
+		.nav-title{font-size:.875rem;font-weight:600;color:var(--accent2);letter-spacing:.05em;}
+		.nav-muted{font-size:.875rem;color:var(--muted);margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
-		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
-		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
-		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
-		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
-		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent);}
-		h4{font-size:1rem;font-weight:600;color:var(--accent3);margin:1rem 0 .4rem;}
-		p{margin-bottom:.7rem;line-height:1.7;}
-		ul,ol{margin-left:1.5rem;margin-bottom:.8rem;}
-		li{margin-bottom:.3rem;line-height:1.65;}
-		.grid{display:grid;gap:1.25rem;}
+		.mod-badge{display:inline-block;background-color:var(--accent2);color:var(--bg);padding:.4rem .8rem;border-radius:6px;font-size:.75rem;font-weight:700;letter-spacing:.05em;margin-bottom:1rem;}
+		.mod-header-block{margin-bottom:3rem;}
+		.mod-header-block h1{font-size:2.5rem;font-weight:700;margin:.5rem 0 1rem;color:var(--text);line-height:1.2;}
+		.mod-header-block p{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:700px;}
+		.section-label{font-size:.875rem;font-weight:700;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin:2.5rem 0 1.5rem;display:flex;align-items:center;gap:1rem;}
+		.section-label::after{content:'';flex:1;height:1px;background-color:var(--border);}
+		h2{font-size:1.875rem;font-weight:700;margin:2rem 0 1rem;color:var(--accent2);line-height:1.3;}
+		h3{font-size:1.5rem;font-weight:600;margin:1.5rem 0 .75rem;color:var(--accent);line-height:1.3;}
+		h4{font-size:1.125rem;font-weight:600;margin:1rem 0 .5rem;color:var(--text);}
+		p{margin-bottom:1rem;line-height:1.7;color:var(--text);}
+		ul,ol{padding-left:1.5rem;margin-bottom:1rem;}
+		li{margin-bottom:.4rem;line-height:1.7;}
+		.grid{display:grid;gap:1.5rem;margin:1.5rem 0;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
-		.card:hover{transform:translateY(-2px);}
-		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
-		.ai{font-size:1.1rem;flex-shrink:0;margin-top:.1rem;}
-		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
-		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
-		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
-		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
-		.ap{background:rgba(129,140,248,.08);border-color:var(--accent2);}
-		.ay{background:rgba(251,191,36,.08);border-color:var(--yellow);}
-		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
-		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
-		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin:.75rem 0;}
-		table{width:100%;border-collapse:collapse;}
-		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
-		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;line-height:1.55;}
-		tr:last-child td{border-bottom:none;}
-		tr:hover td{background:rgba(255,255,255,.02);}
-		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.t-blue{background:rgba(56,189,248,.15);color:var(--accent);}
-		.t-green{background:rgba(52,211,153,.15);color:var(--accent3);}
-		.t-warn{background:rgba(251,146,60,.15);color:var(--warn);}
-		.t-red{background:rgba(248,113,113,.15);color:var(--red);}
-		.t-purple{background:rgba(129,140,248,.15);color:var(--accent2);}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
-		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
-		.qa-q:hover{background:rgba(255,255,255,.03);}
-		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
-		.qa-item.open .qa-a{display:block;}
-		.qa-item.open .qa-q{color:var(--accent);}
-		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+		.card{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:transform .2s ease,box-shadow .2s ease;}
+		.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+		.cb{border-top:3px solid var(--accent);}
+		.cg{border-top:3px solid var(--accent3);}
+		.co{border-top:3px solid var(--warn);}
+		.cp{border-top:3px solid var(--accent2);}
+		.cr{border-top:3px solid var(--red);}
+		.cy{border-top:3px solid var(--yellow);}
+		.alert{padding:1rem 1.5rem;border-radius:8px;margin:1.5rem 0;border-left:4px solid var(--border);display:flex;gap:.75rem;align-items:flex-start;}
+		.alert.ab,.ab{background-color:rgba(56,189,248,.1);border-left-color:var(--accent);}
+		.alert.ag,.ag{background-color:rgba(52,211,153,.1);border-left-color:var(--accent3);}
+		.alert.ao,.ao{background-color:rgba(251,146,60,.1);border-left-color:var(--warn);}
+		.alert.ar,.ar{background-color:rgba(248,113,113,.1);border-left-color:var(--red);}
+		.alert.ap,.ap{background-color:rgba(129,140,248,.1);border-left-color:var(--accent2);}
+		.alert.ay,.ay{background-color:rgba(251,191,36,.1);border-left-color:var(--yellow);}
+		.ai{font-size:1.1rem;flex-shrink:0;margin-top:.05rem;}
+		.formula{font-family:'Monaco','Menlo','Ubuntu Mono',monospace;background-color:rgba(0,0,0,.3);color:var(--accent3);padding:.5rem .8rem;border-radius:6px;font-size:.9rem;overflow-x:auto;margin:.75rem 0;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .35rem;border-radius:4px;font-family:'Monaco','Menlo','Ubuntu Mono',monospace;font-size:.88em;}
+		.table-wrap{overflow-x:auto;margin:1.5rem 0;}
+		table{width:100%;border-collapse:collapse;background-color:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+		th{background-color:rgba(129,140,248,.1);padding:1rem;text-align:left;font-weight:700;color:var(--accent2);border-bottom:1px solid var(--border);}
+		td{padding:.875rem 1rem;border-bottom:1px solid var(--border);color:var(--text);}
+		tr:hover{background-color:rgba(56,189,248,.05);}
+		.timeline{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.5rem 0;}
+		.timeline-item{position:relative;padding-left:2rem;margin-bottom:1.5rem;border-left:2px solid var(--accent2);padding-bottom:1.5rem;}
+		.timeline-item:last-child{margin-bottom:0;border-left-color:transparent;}
+		.timeline-item::before{content:'';position:absolute;left:-8px;top:0;width:12px;height:12px;border-radius:50%;background-color:var(--accent2);border:2px solid var(--surface);}
+		.timeline-item h4{color:var(--accent2);margin-bottom:.5rem;}
+		.qa-item{background-color:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:1rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+		.qa-item:hover{border-color:var(--accent2);}
+		.qa-q{padding:1.25rem 1.5rem;font-weight:600;color:var(--accent2);display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+		.qa-toggle{font-size:1.25rem;transition:transform .3s ease;}
 		.qa-item.open .qa-toggle{transform:rotate(180deg);}
-		.summary-box{background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.25);border-radius:14px;padding:1.5rem;margin:1.5rem 0;}
-		.summary-box h3{color:var(--accent);margin-bottom:.85rem;}
-		.checklist{list-style:none;margin-left:0;}
-		.checklist li{display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;border-bottom:1px solid rgba(51,65,85,.3);}
-		.checklist li:last-child{border-bottom:none;}
+		.qa-a{display:none;padding:0 1.5rem 1.25rem;color:var(--text);line-height:1.7;border-top:1px solid var(--border);}
+		.qa-item.open .qa-a{display:block;}
+		.summary-box{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+		.summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;line-height:1.3;}
+		.summary-box h3:first-child{margin-top:0;}
+		.summary-box p{line-height:1.8;}
+		.summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+		.summary-box li{margin-bottom:.5rem;color:var(--text);}
+		.checklist li::before{content:'☐ ';color:var(--accent2);font-weight:700;margin-right:.5rem;}
+		.nav-pills{display:flex;justify-content:center;gap:2rem;margin:3rem 0;flex-wrap:wrap;}
+		.nav-pill{color:var(--accent);text-decoration:none;font-weight:600;transition:color .2s;padding:.5rem 1rem;}
+		.nav-pill:hover{color:var(--accent2);}
+		.tag{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:600;margin-top:.5rem;margin-right:.5rem;}
+		.tag.tg,.tg{background-color:rgba(52,211,153,.2);color:var(--accent3);}
+		.tag.tb,.tb{background-color:rgba(56,189,248,.2);color:var(--accent);}
+		.tag.to,.to{background-color:rgba(251,146,60,.2);color:var(--warn);}
+		.tag.tp,.tp{background-color:rgba(129,140,248,.2);color:var(--accent2);}
+		.tag.tr,.tr{background-color:rgba(248,113,113,.2);color:var(--red);}
+		.tag.ty,.ty{background-color:rgba(251,191,36,.2);color:var(--yellow);}
+		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;overflow-x:auto;margin-bottom:1.5rem;}
+		.timeline-svg-wrap{overflow-x:auto;margin:2rem 0;padding:1.5rem;background-color:var(--card);border-radius:12px;border:1px solid var(--border);}
+		.diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin:2rem 0;}
+		.diagram-box{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;justify-content:center;}
+		footer{text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);margin-top:3rem;}
+		@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}.mod-header-block h1{font-size:1.75rem;}.timeline-svg-wrap{overflow-x:auto;}.diagram-grid{grid-template-columns:1fr;}}
 		.chk{width:1.1rem;height:1.1rem;border:2px solid var(--accent3);border-radius:.25rem;flex-shrink:0;margin-top:.15rem;}
-		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;}
-		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
-		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
-		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
-		.nav-pill:hover{border-color:var(--accent);}
 		.arch-timeline{display:flex;flex-direction:column;gap:.75rem;margin:.75rem 0;}
 		.arch-item{display:flex;gap:1rem;align-items:flex-start;}
 		.arch-year{font-size:.75rem;font-weight:700;color:var(--warn);min-width:2.5rem;padding-top:.2rem;}
 		.arch-dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex-shrink:0;margin-top:.35rem;}
 		.arch-line{width:2px;background:rgba(251,146,60,.3);flex-shrink:0;min-height:100%;}
-		.arch-body{flex:1;}
-		@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+		.t-blue{background:rgba(56,189,248,.15);color:var(--accent);}
+		.t-green{background:rgba(52,211,153,.15);color:var(--accent3);}
+		.t-warn{background:rgba(251,146,60,.15);color:var(--warn);}
+		.t-red{background:rgba(248,113,113,.15);color:var(--red);}
+		.t-purple{background:rgba(129,140,248,.15);color:var(--accent2);}
 	</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="index.html" class="back-btn">← Voltar</a>
+		<button class="back-btn" onclick="window.location.href='index.html'">← Voltar</button>
 		<span class="nav-title">ELE2346 · Módulo 7</span>
 		<span class="nav-muted">Segmentação Semântica — FCN, U-Net, Atrous Conv</span>
 	</div>
@@ -317,51 +336,173 @@
 
 		<!-- SegNet vs FCN mini-SVG -->
 		<div class="svg-box">
-			<svg viewBox="0 0 720 150" width="100%" style="max-width:720px;min-height:130px;">
-				<!-- FCN side -->
-				<text x="170" y="18" font-size="11" fill="rgba(56,189,248,.9)" text-anchor="middle" font-weight="700">FCN Upsampling</text>
-				<rect x="30" y="28" width="30" height="90" rx="5" fill="rgba(56,189,248,.2)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
-				<text x="45" y="76" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">8×8</text>
-				<text x="45" y="87" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">×512</text>
-				<!-- bilinear -->
-				<text x="100" y="70" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">bilinear</text>
-				<text x="100" y="82" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">×32 ↑</text>
-				<line x1="65" y1="73" x2="130" y2="73" stroke="rgba(56,189,248,.5)" stroke-width="1.5" stroke-dasharray="4,3"/>
-				<rect x="133" y="28" width="72" height="90" rx="5" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.35)" stroke-width="1.5"/>
-				<text x="169" y="72" font-size="8" fill="rgba(56,189,248,.8)" text-anchor="middle">256×256</text>
-				<text x="169" y="85" font-size="8" fill="rgba(56,189,248,.8)" text-anchor="middle">×K</text>
-				<text x="100" y="135" font-size="9" fill="rgba(248,113,113,.7)" text-anchor="middle">Output borrado</text>
+			<svg viewBox="0 0 740 290" width="100%" style="min-height:260px;">
+  <defs>
+    <marker id="mFcnB" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(56,189,248,.8)"/>
+    </marker>
+    <marker id="mFcnR" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(248,113,113,.8)"/>
+    </marker>
+    <marker id="mFcnP" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(129,140,248,.8)"/>
+    </marker>
+    <marker id="mFcnG" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(52,211,153,.8)"/>
+    </marker>
+    <marker id="mFcnY" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(251,191,36,.8)"/>
+    </marker>
+  </defs>
 
-				<!-- Divider -->
-				<line x1="360" y1="15" x2="360" y2="145" stroke="rgba(51,65,85,.6)" stroke-width="1" stroke-dasharray="5,4"/>
+  <!-- ══════ TITLES ══════ -->
+  <text x="175" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(56,189,248,.95)" font-family="sans-serif">FCN — Upsampling Bilinear</text>
+  <text x="555" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(129,140,248,.95)" font-family="sans-serif">SegNet — Unpooling com Índices</text>
+  <!-- divider -->
+  <line x1="368" y1="20" x2="368" y2="280" stroke="rgba(51,65,85,.7)" stroke-width="1" stroke-dasharray="5,4"/>
 
-				<!-- SegNet side -->
-				<text x="545" y="18" font-size="11" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="700">SegNet Unpooling c/ Índices</text>
-				<rect x="385" y="28" width="30" height="90" rx="5" fill="rgba(129,140,248,.2)" stroke="rgba(129,140,248,.5)" stroke-width="1.5"/>
-				<text x="400" y="76" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">8×8</text>
-				<text x="400" y="87" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle">×512</text>
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- FCN SIDE (left, x=10..360)                        -->
+  <!-- ══════════════════════════════════════════════════ -->
 
-				<!-- Stored indices boxes -->
-				<rect x="425" y="35" width="45" height="20" rx="4" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.5)" stroke-width="1"/>
-				<text x="447" y="49" font-size="8" fill="rgba(251,191,36,.9)" text-anchor="middle">índices Pool 3</text>
-				<rect x="425" y="60" width="45" height="20" rx="4" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.5)" stroke-width="1"/>
-				<text x="447" y="74" font-size="8" fill="rgba(251,191,36,.9)" text-anchor="middle">índices Pool 2</text>
-				<rect x="425" y="85" width="45" height="20" rx="4" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.5)" stroke-width="1"/>
-				<text x="447" y="99" font-size="8" fill="rgba(251,191,36,.9)" text-anchor="middle">índices Pool 1</text>
+  <!-- Labels row -->
+  <text x="32" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Input</text>
+  <text x="73" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool1</text>
+  <text x="108" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool2</text>
+  <text x="140" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool3</text>
+  <text x="166" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool4</text>
+  <text x="193" y="30" text-anchor="middle" font-size="7.5" fill="rgba(148,163,184,.7)" font-family="sans-serif">Bottom</text>
 
-				<!-- Arrows from indices -->
-				<line x1="473" y1="73" x2="488" y2="73" stroke="rgba(251,191,36,.6)" stroke-width="1.5"/>
+  <!-- ENCODER blocks (FCN) — getting narrower as we go right -->
+  <!-- Each block height ∝ feature map spatial size; width = fixed depth indicator -->
+  <!-- Input: 224×224 -->
+  <rect x="18" y="35" width="28" height="156" rx="4" fill="rgba(56,189,248,.2)" stroke="rgba(56,189,248,.55)" stroke-width="1.5"/>
+  <text x="32" y="118" text-anchor="middle" font-size="7.5" fill="rgba(56,189,248,.85)" transform="rotate(-90,32,118)" font-family="sans-serif">224×224</text>
+  <!-- Pool1: 112×112 -->
+  <rect x="55" y="57" width="24" height="112" rx="4" fill="rgba(56,189,248,.18)" stroke="rgba(56,189,248,.5)" stroke-width="1.3"/>
+  <text x="67" y="120" text-anchor="middle" font-size="7" fill="rgba(56,189,248,.75)" transform="rotate(-90,67,120)" font-family="sans-serif">112×112</text>
+  <!-- Pool2: 56×56 -->
+  <rect x="86" y="78" width="20" height="70" rx="4" fill="rgba(56,189,248,.15)" stroke="rgba(56,189,248,.45)" stroke-width="1.3"/>
+  <text x="96" y="118" text-anchor="middle" font-size="7" fill="rgba(56,189,248,.7)" transform="rotate(-90,96,118)" font-family="sans-serif">56×56</text>
+  <!-- Pool3: 28×28 -->
+  <rect x="113" y="95" width="16" height="36" rx="4" fill="rgba(56,189,248,.13)" stroke="rgba(56,189,248,.4)" stroke-width="1.3"/>
+  <text x="121" y="120" text-anchor="middle" font-size="6.5" fill="rgba(56,189,248,.65)" transform="rotate(-90,121,120)" font-family="sans-serif">28×28</text>
+  <!-- Pool4: 14×14 -->
+  <rect x="135" y="107" width="13" height="22" rx="3" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.35)" stroke-width="1.2"/>
+  <!-- Bottleneck: 7×7 -->
+  <rect x="157" y="112" width="10" height="12" rx="3" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.3)" stroke-width="1.2"/>
 
-				<!-- Decoder with index guidance -->
-				<rect x="490" y="28" width="38" height="90" rx="5" fill="rgba(129,140,248,.12)" stroke="rgba(129,140,248,.35)" stroke-width="1.5"/>
-				<text x="509" y="68" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">↑ unpool</text>
-				<text x="509" y="80" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">(guided)</text>
+  <!-- FCN: SINGLE BIG bilinear upsample arrow -->
+  <text x="230" y="95" text-anchor="middle" font-size="10" fill="rgba(248,113,113,.85)" font-family="sans-serif" font-weight="600">× 32</text>
+  <text x="230" y="110" text-anchor="middle" font-size="9" fill="rgba(248,113,113,.7)" font-family="sans-serif">bilinear ↑</text>
+  <text x="230" y="123" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.6)" font-family="sans-serif">(interpolação)</text>
+  <path d="M167,118 C195,118 200,113 218,113" stroke="rgba(248,113,113,.65)" stroke-width="2" fill="none" marker-end="url(#mFcnR)" stroke-dasharray="6,3"/>
 
-				<rect x="540" y="28" width="72" height="90" rx="5" fill="rgba(129,140,248,.1)" stroke="rgba(129,140,248,.35)" stroke-width="1.5"/>
-				<text x="576" y="72" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">256×256</text>
-				<text x="576" y="85" font-size="8" fill="rgba(129,140,248,.8)" text-anchor="middle">×K</text>
-				<text x="545" y="135" font-size="9" fill="rgba(52,211,153,.7)" text-anchor="middle">Output mais nítido</text>
-			</svg>
+  <!-- FCN output block -->
+  <rect x="260" y="35" width="85" height="156" rx="5" fill="rgba(248,113,113,.1)" stroke="rgba(248,113,113,.45)" stroke-width="1.5"/>
+  <text x="302" y="103" text-anchor="middle" font-size="9" fill="rgba(248,113,113,.85)" font-family="sans-serif">224×224</text>
+  <text x="302" y="117" text-anchor="middle" font-size="9" fill="rgba(248,113,113,.75)" font-family="sans-serif">×K classes</text>
+  <!-- Blur effect lines to suggest blurry output -->
+  <line x1="268" y1="50" x2="337" y2="55" stroke="rgba(248,113,113,.15)" stroke-width="6"/>
+  <line x1="268" y1="68" x2="337" y2="63" stroke="rgba(248,113,113,.12)" stroke-width="5"/>
+  <line x1="268" y1="80" x2="337" y2="86" stroke="rgba(248,113,113,.1)" stroke-width="7"/>
+  <line x1="268" y1="100" x2="337" y2="95" stroke="rgba(248,113,113,.12)" stroke-width="5"/>
+  <line x1="268" y1="120" x2="337" y2="125" stroke="rgba(248,113,113,.1)" stroke-width="6"/>
+  <line x1="268" y1="145" x2="337" y2="140" stroke="rgba(248,113,113,.08)" stroke-width="7"/>
+  <line x1="268" y1="165" x2="337" y2="168" stroke="rgba(248,113,113,.1)" stroke-width="5"/>
+
+  <!-- FCN labels bottom -->
+  <rect x="220" y="205" width="130" height="42" rx="5" fill="rgba(248,113,113,.08)" stroke="rgba(248,113,113,.3)" stroke-width="1"/>
+  <text x="285" y="220" text-anchor="middle" font-size="9" font-weight="600" fill="rgba(248,113,113,.9)" font-family="sans-serif">⚠ Saída Borrada</text>
+  <text x="285" y="234" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.75)" font-family="sans-serif">detalhes espaciais perdidos</text>
+  <text x="285" y="246" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.65)" font-family="sans-serif">bordas imprecisas</text>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- SegNet SIDE (right, x=378..735)                   -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- Labels row -->
+  <text x="410" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Input</text>
+  <text x="448" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool1</text>
+  <text x="481" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool2</text>
+  <text x="512" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool3</text>
+  <text x="537" y="30" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">Pool4</text>
+  <text x="563" y="30" text-anchor="middle" font-size="7.5" fill="rgba(148,163,184,.7)" font-family="sans-serif">Bottom</text>
+  <!-- Decoder labels -->
+  <text x="590" y="30" text-anchor="middle" font-size="8" fill="rgba(251,191,36,.7)" font-family="sans-serif">↑idx4</text>
+  <text x="615" y="30" text-anchor="middle" font-size="8" fill="rgba(251,191,36,.7)" font-family="sans-serif">↑idx3</text>
+  <text x="641" y="30" text-anchor="middle" font-size="8" fill="rgba(251,191,36,.7)" font-family="sans-serif">↑idx2</text>
+  <text x="668" y="30" text-anchor="middle" font-size="8" fill="rgba(251,191,36,.7)" font-family="sans-serif">↑idx1</text>
+
+  <!-- ENCODER blocks (SegNet, same shape as FCN) -->
+  <rect x="396" y="35" width="28" height="156" rx="4" fill="rgba(129,140,248,.2)" stroke="rgba(129,140,248,.55)" stroke-width="1.5"/>
+  <text x="410" y="118" text-anchor="middle" font-size="7.5" fill="rgba(129,140,248,.85)" transform="rotate(-90,410,118)" font-family="sans-serif">224×224</text>
+  <rect x="433" y="57" width="24" height="112" rx="4" fill="rgba(129,140,248,.18)" stroke="rgba(129,140,248,.5)" stroke-width="1.3"/>
+  <text x="445" y="120" text-anchor="middle" font-size="7" fill="rgba(129,140,248,.75)" transform="rotate(-90,445,120)" font-family="sans-serif">112×112</text>
+  <rect x="464" y="78" width="20" height="70" rx="4" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.45)" stroke-width="1.3"/>
+  <rect x="491" y="95" width="16" height="36" rx="4" fill="rgba(129,140,248,.13)" stroke="rgba(129,140,248,.4)" stroke-width="1.3"/>
+  <rect x="513" y="107" width="13" height="22" rx="3" fill="rgba(129,140,248,.1)" stroke="rgba(129,140,248,.35)" stroke-width="1.2"/>
+  <!-- Bottleneck -->
+  <rect x="532" y="112" width="12" height="12" rx="3" fill="rgba(129,140,248,.1)" stroke="rgba(129,140,248,.3)" stroke-width="1.2"/>
+
+  <!-- Pool indices (small gold boxes above the path, labeled) -->
+  <!-- idx1 from Pool1 -->
+  <rect x="435" y="172" width="22" height="12" rx="3" fill="rgba(251,191,36,.2)" stroke="rgba(251,191,36,.6)" stroke-width="1"/>
+  <text x="446" y="181" text-anchor="middle" font-size="7" fill="rgba(251,191,36,.9)" font-family="sans-serif">idx1</text>
+  <!-- idx2 from Pool2 -->
+  <rect x="465" y="152" width="22" height="12" rx="3" fill="rgba(251,191,36,.2)" stroke="rgba(251,191,36,.6)" stroke-width="1"/>
+  <text x="476" y="161" text-anchor="middle" font-size="7" fill="rgba(251,191,36,.9)" font-family="sans-serif">idx2</text>
+  <!-- idx3 from Pool3 -->
+  <rect x="492" y="135" width="22" height="12" rx="3" fill="rgba(251,191,36,.2)" stroke="rgba(251,191,36,.6)" stroke-width="1"/>
+  <text x="503" y="144" text-anchor="middle" font-size="7" fill="rgba(251,191,36,.9)" font-family="sans-serif">idx3</text>
+  <!-- idx4 from Pool4 -->
+  <rect x="515" y="132" width="22" height="12" rx="3" fill="rgba(251,191,36,.2)" stroke="rgba(251,191,36,.6)" stroke-width="1"/>
+  <text x="526" y="141" text-anchor="middle" font-size="7" fill="rgba(251,191,36,.9)" font-family="sans-serif">idx4</text>
+
+  <!-- DECODER blocks (mirrored, growing right) using indices -->
+  <!-- Unpool4: 14×14 -->
+  <rect x="577" y="107" width="14" height="22" rx="3" fill="rgba(52,211,153,.13)" stroke="rgba(52,211,153,.5)" stroke-width="1.2"/>
+  <!-- Arrow from idx4 → unpool4 -->
+  <path d="M537,137 Q557,137 577,118" stroke="rgba(251,191,36,.55)" stroke-width="1.2" fill="none" stroke-dasharray="3,2" marker-end="url(#mFcnY)"/>
+  <!-- Unpool3: 28×28 -->
+  <rect x="602" y="95" width="16" height="36" rx="4" fill="rgba(52,211,153,.13)" stroke="rgba(52,211,153,.5)" stroke-width="1.3"/>
+  <!-- Arrow from idx3 -->
+  <path d="M514,140 Q558,140 602,113" stroke="rgba(251,191,36,.5)" stroke-width="1.2" fill="none" stroke-dasharray="3,2" marker-end="url(#mFcnY)"/>
+  <!-- Unpool2: 56×56 -->
+  <rect x="629" y="78" width="20" height="70" rx="4" fill="rgba(52,211,153,.13)" stroke="rgba(52,211,153,.5)" stroke-width="1.3"/>
+  <!-- Arrow from idx2 -->
+  <path d="M487,158 Q558,158 629,113" stroke="rgba(251,191,36,.45)" stroke-width="1.2" fill="none" stroke-dasharray="3,2" marker-end="url(#mFcnY)"/>
+  <!-- Unpool1: 112×112 -->
+  <rect x="658" y="57" width="24" height="112" rx="4" fill="rgba(52,211,153,.13)" stroke="rgba(52,211,153,.5)" stroke-width="1.3"/>
+  <!-- Arrow from idx1 -->
+  <path d="M457,178 Q558,178 658,113" stroke="rgba(251,191,36,.4)" stroke-width="1.2" fill="none" stroke-dasharray="3,2" marker-end="url(#mFcnY)"/>
+
+  <!-- Output block (SegNet) -->
+  <!-- Final Output -->
+  <rect x="693" y="35" width="32" height="156" rx="4" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.55)" stroke-width="1.5"/>
+  <text x="709" y="109" text-anchor="middle" font-size="7.5" fill="rgba(52,211,153,.85)" transform="rotate(-90,709,109)" font-family="sans-serif">224×224 ×K</text>
+
+  <!-- SegNet "nítido" label box -->
+  <rect x="575" y="205" width="148" height="42" rx="5" fill="rgba(52,211,153,.08)" stroke="rgba(52,211,153,.3)" stroke-width="1"/>
+  <text x="649" y="220" text-anchor="middle" font-size="9" font-weight="600" fill="rgba(52,211,153,.9)" font-family="sans-serif">✓ Saída Mais Nítida</text>
+  <text x="649" y="234" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.75)" font-family="sans-serif">índices preservam estrutura espacial</text>
+  <text x="649" y="246" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.65)" font-family="sans-serif">bordas mais precisas</text>
+
+  <!-- ══════ BOTTOM LEGEND ══════ -->
+  <rect x="10" y="258" width="718" height="26" rx="5" fill="rgba(15,23,42,.55)" stroke="rgba(51,65,85,.4)" stroke-width="1"/>
+  <!-- FCN legend items -->
+  <rect x="22" y="265" width="12" height="12" rx="2" fill="rgba(56,189,248,.25)" stroke="rgba(56,189,248,.6)" stroke-width="1"/>
+  <text x="38" y="275" font-size="8.5" fill="rgba(148,163,184,.85)" font-family="sans-serif">Encoder (FCN)</text>
+  <line x1="120" y1="271" x2="140" y2="271" stroke="rgba(248,113,113,.7)" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="144" y="275" font-size="8.5" fill="rgba(148,163,184,.85)" font-family="sans-serif">Bilinear ×32</text>
+  <!-- SegNet legend items -->
+  <rect x="250" y="265" width="12" height="12" rx="2" fill="rgba(129,140,248,.25)" stroke="rgba(129,140,248,.6)" stroke-width="1"/>
+  <text x="266" y="275" font-size="8.5" fill="rgba(148,163,184,.85)" font-family="sans-serif">Encoder (SegNet)</text>
+  <rect x="378" y="265" width="12" height="12" rx="2" fill="rgba(251,191,36,.2)" stroke="rgba(251,191,36,.6)" stroke-width="1"/>
+  <text x="394" y="275" font-size="8.5" fill="rgba(148,163,184,.85)" font-family="sans-serif">Índices de Pooling</text>
+  <rect x="510" y="265" width="12" height="12" rx="2" fill="rgba(52,211,153,.2)" stroke="rgba(52,211,153,.6)" stroke-width="1"/>
+  <text x="526" y="275" font-size="8.5" fill="rgba(148,163,184,.85)" font-family="sans-serif">Decoder (Unpooling guiado)</text>
+</svg>
 		</div>
 
 		<!-- ==================== SECTION 4: U-Net + ResUNet ==================== -->
@@ -372,7 +513,7 @@
 
 		<!-- U-Net SVG -->
 		<div class="svg-box">
-			<svg viewBox="0 0 780 280" width="100%" style="max-width:780px;min-height:250px;">
+			<svg viewBox="0 0 780 295" width="100%" style="max-width:780px;min-height:268px;">
 				<defs>
 					<marker id="a7u1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
 						<path d="M0,0 L0,6 L7,3 z" fill="rgba(56,189,248,.8)"/>
@@ -385,102 +526,87 @@
 					</marker>
 				</defs>
 
-				<!-- Title -->
-				<text x="390" y="17" font-size="11" fill="rgba(148,163,184,.7)" text-anchor="middle" font-weight="600">Arquitetura U-Net (Forma de U)</text>
+				<text x="390" y="16" font-size="11" fill="rgba(148,163,184,.7)" text-anchor="middle" font-weight="600">Arquitetura U-Net (Forma de U)</text>
 
-				<!-- ENCODER (left side, going down = compressing) -->
-				<!-- Level 1 (full res) -->
-				<rect x="30" y="30" width="75" height="55" rx="7" fill="rgba(56,189,248,.12)" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
-				<text x="67" y="52" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace" font-weight="600">572×572</text>
-				<text x="67" y="66" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×64</text>
-				<text x="67" y="100" font-size="8.5" fill="rgba(56,189,248,.8)" text-anchor="middle">CONV×2</text>
+				<!-- ═══ ENCODER — left column, x=18, w=73 ═══ -->
+				<rect x="18" y="22" width="73" height="48" rx="7" fill="rgba(56,189,248,.12)" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+				<text x="54" y="41" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace" font-weight="600">572×572</text>
+				<text x="54" y="54" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×64  CONV×2</text>
+				<line x1="54" y1="72" x2="54" y2="81" stroke="rgba(56,189,248,.55)" stroke-width="1.5" marker-end="url(#a7u1)"/>
 
-				<!-- Pool down -->
-				<line x1="67" y1="87" x2="67" y2="108" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a7u1)"/>
-				<text x="80" y="103" font-size="8" fill="rgba(148,163,184,.6)">Pool↓</text>
+				<rect x="18" y="83" width="73" height="38" rx="7" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
+				<text x="54" y="99" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">284×284</text>
+				<text x="54" y="112" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×128</text>
+				<line x1="54" y1="123" x2="54" y2="132" stroke="rgba(56,189,248,.55)" stroke-width="1.5" marker-end="url(#a7u1)"/>
 
-				<!-- Level 2 -->
-				<rect x="30" y="110" width="75" height="45" rx="7" fill="rgba(56,189,248,.1)" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
-				<text x="67" y="128" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">284×284</text>
-				<text x="67" y="141" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×128</text>
+				<rect x="18" y="134" width="73" height="30" rx="7" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.4)" stroke-width="1.5"/>
+				<text x="54" y="149" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">142×142</text>
+				<text x="54" y="160" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×256</text>
+				<line x1="54" y1="166" x2="54" y2="175" stroke="rgba(56,189,248,.55)" stroke-width="1.5" marker-end="url(#a7u1)"/>
 
-				<line x1="67" y1="157" x2="67" y2="175" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a7u1)"/>
-				<text x="80" y="170" font-size="8" fill="rgba(148,163,184,.6)">Pool↓</text>
+				<!-- L4 encoder — ALIGNED with L1-3 (same x=18) -->
+				<rect x="18" y="177" width="73" height="24" rx="5" fill="rgba(56,189,248,.06)" stroke="rgba(56,189,248,.33)" stroke-width="1.5"/>
+				<text x="54" y="193" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle" font-family="monospace">56×56 × 512</text>
 
-				<!-- Level 3 -->
-				<rect x="30" y="177" width="75" height="38" rx="7" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.4)" stroke-width="1.5"/>
-				<text x="67" y="193" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">142×142</text>
-				<text x="67" y="206" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×256</text>
+				<!-- L4 enc → Bottleneck (gentle diagonal — only encoder-to-bottleneck path) -->
+				<line x1="93" y1="189" x2="302" y2="228" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7u1)"/>
+				<text x="185" y="215" font-size="7.5" fill="rgba(148,163,184,.5)" text-anchor="middle">Pool ↓</text>
 
-				<line x1="67" y1="217" x2="67" y2="233" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a7u1)"/>
-				<text x="80" y="228" font-size="8" fill="rgba(148,163,184,.6)">Pool↓</text>
+				<!-- ═══ BOTTLENECK ═══ -->
+				<rect x="305" y="213" width="170" height="35" rx="7" fill="rgba(251,191,36,.18)" stroke="rgba(251,191,36,.7)" stroke-width="2"/>
+				<text x="390" y="228" font-size="9" fill="rgba(251,191,36,.95)" text-anchor="middle" font-family="monospace" font-weight="700">28×28 × 1024</text>
+				<text x="390" y="242" font-size="8.5" fill="rgba(251,191,36,.7)" text-anchor="middle">Bottleneck</text>
 
-				<!-- BOTTLENECK -->
-				<rect x="330" y="222" width="120" height="30" rx="7" fill="rgba(251,191,36,.18)" stroke="rgba(251,191,36,.7)" stroke-width="2"/>
-				<text x="390" y="236" font-size="9" fill="rgba(251,191,36,.95)" text-anchor="middle" font-family="monospace" font-weight="700">28×28 × 1024</text>
-				<text x="390" y="257" font-size="9" fill="rgba(251,191,36,.7)" text-anchor="middle">Bottleneck</text>
+				<!-- Bottleneck → L4 dec (gentle diagonal, symmetric to encoder path) -->
+				<line x1="477" y1="228" x2="686" y2="189" stroke="rgba(52,211,153,.5)" stroke-width="1.5" marker-end="url(#a7u2)"/>
+				<text x="595" y="215" font-size="7.5" fill="rgba(148,163,184,.5)" text-anchor="middle">Up ↑</text>
 
-				<!-- Encoder level 4 -->
-				<rect x="200" y="215" width="110" height="32" rx="7" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.35)" stroke-width="1.5"/>
-				<text x="255" y="229" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">56×56 × 512</text>
-				<text x="255" y="242" font-size="8" fill="rgba(56,189,248,.7)" text-anchor="middle">Encoder L4</text>
+				<!-- ═══ DECODER — right column, x=689, w=73 ═══ -->
+				<!-- L4 decoder — same y as enc L4 -->
+				<rect x="689" y="177" width="73" height="24" rx="5" fill="rgba(52,211,153,.08)" stroke="rgba(52,211,153,.38)" stroke-width="1.5"/>
+				<text x="725" y="193" font-size="8" fill="rgba(226,232,240,.8)" text-anchor="middle" font-family="monospace">56×56 × 512</text>
+				<line x1="725" y1="175" x2="725" y2="166" stroke="rgba(52,211,153,.55)" stroke-width="1.5" marker-end="url(#a7u2)"/>
 
-				<!-- Arrows to bottleneck -->
-				<line x1="67" y1="237" x2="195" y2="237" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7u1)"/>
-				<line x1="313" y1="237" x2="327" y2="237" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7u1)"/>
+				<!-- L3 decoder — y=134, same as enc L3 → skip connection is horizontal! -->
+				<rect x="689" y="134" width="73" height="30" rx="7" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.45)" stroke-width="1.5"/>
+				<text x="725" y="149" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">142×142</text>
+				<text x="725" y="160" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×256</text>
+				<line x1="725" y1="132" x2="725" y2="123" stroke="rgba(52,211,153,.55)" stroke-width="1.5" marker-end="url(#a7u2)"/>
 
-				<!-- DECODER (right side, going up = expanding) -->
-				<!-- Decode Level 4 -->
-				<rect x="450" y="215" width="110" height="32" rx="7" fill="rgba(52,211,153,.08)" stroke="rgba(52,211,153,.4)" stroke-width="1.5"/>
-				<text x="505" y="229" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">56×56 × 512</text>
-				<text x="505" y="242" font-size="8" fill="rgba(52,211,153,.7)" text-anchor="middle">Decoder L4</text>
+				<!-- L2 decoder — y=83, same as enc L2 → skip connection is horizontal! -->
+				<rect x="689" y="83" width="73" height="38" rx="7" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
+				<text x="725" y="99" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">284×284</text>
+				<text x="725" y="112" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×128</text>
+				<line x1="725" y1="81" x2="725" y2="72" stroke="rgba(52,211,153,.55)" stroke-width="1.5" marker-end="url(#a7u2)"/>
 
-				<line x1="453" y1="237" x2="465" y2="237" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
-				<line x1="563" y1="237" x2="670" y2="177" stroke="rgba(52,211,153,.5)" stroke-width="1.5" marker-end="url(#a7u2)"/>
+				<!-- L1 decoder — y=22, same as enc L1 → skip connection is horizontal! -->
+				<rect x="689" y="22" width="73" height="48" rx="7" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
+				<text x="725" y="41" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace" font-weight="600">572×572 ×K</text>
+				<text x="725" y="56" font-size="8.5" fill="rgba(52,211,153,.8)" text-anchor="middle">OUTPUT</text>
 
-				<!-- Decode Level 3 -->
-				<rect x="675" y="155" width="75" height="38" rx="7" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.45)" stroke-width="1.5"/>
-				<text x="712" y="171" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">142×142</text>
-				<text x="712" y="185" font-size="8.5" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×256</text>
+				<!-- ═══ SKIP CONNECTIONS — all perfectly horizontal ═══ -->
+				<!-- Skip L1: y=46 (center of L1 blocks) -->
+				<line x1="93" y1="46" x2="687" y2="46" stroke="rgba(251,191,36,.7)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
+				<rect x="335" y="37" width="110" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
+				<text x="390" y="49" font-size="8.5" fill="rgba(251,191,36,.9)" text-anchor="middle" font-weight="600">skip concat 572×572</text>
 
-				<line x1="712" y1="153" x2="712" y2="135" stroke="rgba(52,211,153,.6)" stroke-width="1.5" marker-end="url(#a7u2)"/>
+				<!-- Skip L2: y=102 (center of L2 blocks) -->
+				<line x1="93" y1="102" x2="687" y2="102" stroke="rgba(251,191,36,.55)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
+				<rect x="335" y="93" width="110" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.35)" stroke-width="1"/>
+				<text x="390" y="105" font-size="8.5" fill="rgba(251,191,36,.75)" text-anchor="middle">skip concat 284×284</text>
 
-				<!-- Decode Level 2 -->
-				<rect x="675" y="88" width="75" height="45" rx="7" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
-				<text x="712" y="108" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">284×284</text>
-				<text x="712" y="121" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×128</text>
+				<!-- Skip L3: y=149 (center of L3 blocks) -->
+				<line x1="93" y1="149" x2="687" y2="149" stroke="rgba(251,191,36,.45)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
+				<rect x="335" y="140" width="110" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.3)" stroke-width="1"/>
+				<text x="390" y="152" font-size="8.5" fill="rgba(251,191,36,.65)" text-anchor="middle">skip concat 142×142</text>
 
-				<line x1="712" y1="86" x2="712" y2="67" stroke="rgba(52,211,153,.6)" stroke-width="1.5" marker-end="url(#a7u2)"/>
-
-				<!-- Decode Level 1 (output) -->
-				<rect x="675" y="30" width="75" height="55" rx="7" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
-				<text x="712" y="52" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace" font-weight="600">572×572</text>
-				<text x="712" y="66" font-size="9" fill="rgba(226,232,240,.9)" text-anchor="middle" font-family="monospace">×K</text>
-				<text x="712" y="100" font-size="8.5" fill="rgba(52,211,153,.8)" text-anchor="middle">OUTPUT</text>
-
-				<!-- SKIP CONNECTIONS (horizontal arrows with labels) -->
-				<!-- Skip 1 (Level 1) -->
-				<line x1="107" y1="57" x2="673" y2="57" stroke="rgba(251,191,36,.7)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
-				<rect x="340" y="48" width="100" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
-				<text x="390" y="59" font-size="8.5" fill="rgba(251,191,36,.9)" text-anchor="middle" font-weight="600">skip concat (572×572)</text>
-
-				<!-- Skip 2 (Level 2) -->
-				<line x1="107" y1="135" x2="673" y2="113" stroke="rgba(251,191,36,.55)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
-				<rect x="340" y="106" width="100" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.35)" stroke-width="1"/>
-				<text x="390" y="117" font-size="8.5" fill="rgba(251,191,36,.75)" text-anchor="middle">skip concat (284×284)</text>
-
-				<!-- Skip 3 (Level 3) -->
-				<line x1="107" y1="197" x2="673" y2="178" stroke="rgba(251,191,36,.45)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#a7skip)"/>
-				<rect x="340" y="168" width="100" height="16" rx="4" fill="rgba(15,23,42,.85)" stroke="rgba(251,191,36,.3)" stroke-width="1"/>
-				<text x="390" y="179" font-size="8.5" fill="rgba(251,191,36,.65)" text-anchor="middle">skip concat (142×142)</text>
-
-				<!-- Skip legend -->
-				<line x1="30" y1="248" x2="55" y2="248" stroke="rgba(251,191,36,.7)" stroke-width="2" stroke-dasharray="5,3"/>
-				<text x="60" y="252" font-size="9" fill="rgba(251,191,36,.8)">Skip Connection (concatenação)</text>
-				<line x1="30" y1="262" x2="55" y2="262" stroke="rgba(56,189,248,.7)" stroke-width="2"/>
-				<text x="60" y="266" font-size="9" fill="rgba(56,189,248,.7)">Encoder path</text>
-				<line x1="200" y1="262" x2="225" y2="262" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
-				<text x="230" y="266" font-size="9" fill="rgba(52,211,153,.7)">Decoder path</text>
+				<!-- ═══ LEGEND ═══ -->
+				<line x1="18" y1="268" x2="43" y2="268" stroke="rgba(251,191,36,.7)" stroke-width="2" stroke-dasharray="5,3"/>
+				<text x="47" y="272" font-size="9" fill="rgba(251,191,36,.8)">Skip Connection (concatenação)</text>
+				<line x1="18" y1="282" x2="43" y2="282" stroke="rgba(56,189,248,.7)" stroke-width="2"/>
+				<text x="47" y="286" font-size="9" fill="rgba(56,189,248,.7)">Encoder path</text>
+				<line x1="195" y1="282" x2="220" y2="282" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
+				<text x="224" y="286" font-size="9" fill="rgba(52,211,153,.7)">Decoder path</text>
 			</svg>
 		</div>
 
@@ -518,7 +644,7 @@
 
 		<!-- Atrous Convolution SVG -->
 		<div class="svg-box">
-			<svg viewBox="0 0 700 200" width="100%" style="max-width:700px;min-height:175px;">
+			<svg viewBox="0 0 700 210" width="100%" style="max-width:700px;min-height:185px;">
 				<text x="350" y="17" font-size="11" fill="rgba(148,163,184,.7)" text-anchor="middle" font-weight="600">Atrous Convolution – Efeito da Dilation Rate</text>
 
 				<!-- Standard conv (dilation=1) -->
@@ -628,8 +754,8 @@
 					<text x="52" y="127" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">ainda 9 parâmetros!</text>
 				</g>
 
-				<!-- Formula at bottom -->
-				<text x="350" y="190" font-size="10" fill="rgba(251,191,36,.8)" text-anchor="middle">campo receptivo (dilation=r, kernel=k): k + (k-1)×(r-1) | ex: k=3, r=4 → campo = 9×9</text>
+				<!-- Formula at bottom — y=197 gives 13px clearance in 210-height viewBox -->
+				<text x="350" y="197" font-size="10" fill="rgba(251,191,36,.8)" text-anchor="middle">campo receptivo (dilation=r, kernel=k): k + (k-1)×(r-1) | ex: k=3, r=4 → campo = 9×9</text>
 			</svg>
 		</div>
 
@@ -742,7 +868,7 @@
 				<line x1="92" y1="110" x2="170" y2="130" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7aspp)"/>
 				<line x1="92" y1="120" x2="170" y2="170" stroke="rgba(56,189,248,.5)" stroke-width="1.5" marker-end="url(#a7aspp)"/>
 				<line x1="92" y1="107" x2="132" y2="107" stroke="rgba(56,189,248,.5)" stroke-width="1.5"/>
-				<line x1="132" y1="107" x2="168" y2="210" stroke="rgba(56,189,248,.4)" stroke-width="1" stroke-dasharray="4,3"/>
+				<line x1="132" y1="107" x2="170" y2="207" stroke="rgba(56,189,248,.4)" stroke-width="1" stroke-dasharray="4,3"/>
 
 				<!-- Branch 1: 1×1 conv -->
 				<rect x="173" y="28" width="120" height="35" rx="6" fill="rgba(248,113,113,.12)" stroke="rgba(248,113,113,.5)" stroke-width="1.5"/>
@@ -764,16 +890,17 @@
 				<text x="233" y="172" font-size="9.5" fill="rgba(56,189,248,.9)" text-anchor="middle" font-weight="600">Atrous r=18</text>
 				<text x="233" y="186" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">contexto amplo</text>
 
-				<!-- Branch 5: global avg pool -->
-				<rect x="173" y="198" width="120" height="12" rx="5" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.5)" stroke-width="1.5"/>
-				<text x="233" y="208" font-size="8.5" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="600">Global AvgPool</text>
+				<!-- Branch 5: global avg pool — enlarged to h=28 so text fits -->
+				<rect x="173" y="193" width="120" height="28" rx="5" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.5)" stroke-width="1.5"/>
+				<text x="233" y="207" font-size="8.5" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="600">Global AvgPool</text>
+				<text x="233" y="218" font-size="8" fill="rgba(148,163,184,.6)" text-anchor="middle">contexto global</text>
 
-				<!-- Arrows to concat -->
-				<line x1="295" y1="45" x2="445" y2="100" stroke="rgba(56,189,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
-				<line x1="295" y1="89" x2="445" y2="103" stroke="rgba(251,146,60,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<!-- Arrows to concat — spread across 38px (y=88–126) to avoid crowding -->
+				<line x1="295" y1="45" x2="445" y2="88" stroke="rgba(248,113,113,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<line x1="295" y1="89" x2="445" y2="97" stroke="rgba(251,146,60,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
 				<line x1="295" y1="132" x2="445" y2="107" stroke="rgba(52,211,153,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
-				<line x1="295" y1="175" x2="445" y2="110" stroke="rgba(56,189,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
-				<line x1="295" y1="204" x2="445" y2="113" stroke="rgba(129,140,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<line x1="295" y1="175" x2="445" y2="117" stroke="rgba(56,189,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
+				<line x1="295" y1="207" x2="445" y2="126" stroke="rgba(129,140,248,.4)" stroke-width="1.5" marker-end="url(#a7aspp2)"/>
 
 				<!-- Concat block -->
 				<rect x="448" y="80" width="75" height="55" rx="7" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.6)" stroke-width="1.5"/>
@@ -822,6 +949,34 @@
 			</div>
 		</div>
 
+		<!-- ==================== SECTION: InternImage ==================== -->
+		<div class="section-label">🔮 InternImage — Convoluções Deformáveis em Larga Escala (2022)</div>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>O que é InternImage?</h4>
+				<p>InternImage é um backbone moderno para visão computacional que usa <strong>convolução deformável (deformable convolution)</strong> como operador central — em vez de atenção (como nos Vision Transformers) ou convolução regular com grade fixa.</p>
+				<p style="margin-top:.5rem;">A ideia central: <strong>a posição dos pontos de amostragem do filtro é aprendida</strong>, não fixa. A rede aprende onde "olhar" para cada posição da imagem.</p>
+				<div class="formula" style="font-size:.79rem;">Conv regular: amostra pontos em grade S×S fixa
+Conv deformável: pontos = grade + offsets Δp_k aprendidos
+→ campo receptivo se adapta ao conteúdo da imagem</div>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent)">
+				<h4>Por que é relevante para segmentação?</h4>
+				<p><strong>vs CNNs regulares:</strong> campo receptivo <em>adaptativo</em> — o modelo foca nas regiões relevantes do objeto e ignora o fundo, melhorando segmentação de formas irregulares.</p>
+				<p style="margin-top:.5rem;"><strong>vs Vision Transformers:</strong> mais eficiente computacionalmente. Atenção é O(n²) em tokens; a convolução deformável é local e escala linearmente.</p>
+				<div class="alert ag" style="margin-top:.75rem">
+					<span class="ai">🏆</span>
+					<div style="font-size:.82rem"><strong>Desempenho:</strong> InternImage-H atingiu estado-da-arte em ADE20K (benchmark padrão de segmentação semântica), mostrando que CNNs bem projetadas ainda competem com Transformers de grande escala em tarefas densas.</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="alert ap">
+			<span class="ai">📌</span>
+			<div><strong>Conceito-chave:</strong> A convolução deformável não fixa as posições dos filtros — aprende offsets (Δx, Δy) por posição, moldando o campo receptivo ao objeto. É o equivalente CNN da "atenção local aprendida".</div>
+		</div>
+
 		<!-- ==================== SECTION 9: Loss Functions ==================== -->
 		<div class="section-label">📉 Loss Functions para Segmentação</div>
 
@@ -847,6 +1002,48 @@
 			<div class="ai">✓</div>
 			<div>
 				<strong>Combinação comum:</strong> Na prática usa-se <code>Cross-Entropy + Dice Loss</code> juntos. Cross-entropy ajuda com classe por pixel, Dice garante que a sobreposição total seja boa. Complementam-se.
+			</div>
+		</div>
+
+		<!-- ==================== SECTION: Practical Remarks ==================== -->
+		<div class="section-label">🔧 Observações Práticas — Implementação e Avaliação</div>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--warn)">
+				<h4>Desbalanceamento de Classes</h4>
+				<p>O problema mais frequente: a classe "fundo" domina (ex: 95% fundo, 5% objeto). Soluções:</p>
+				<ul>
+					<li><strong>Dice Loss</strong> ou <strong>Focal Loss</strong> em vez de Cross-Entropy pura</li>
+					<li><strong>Class weighting:</strong> penalizar mais os erros nas classes raras</li>
+					<li><strong>Oversampling</strong> de imagens com classes raras no treino</li>
+				</ul>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent)">
+				<h4>Resolução e Stride</h4>
+				<p>Segmentação exige saída de alta resolução — muito downsampling perde detalhes:</p>
+				<ul>
+					<li>Classificação: stride 32 (perda de resolução severa)</li>
+					<li>DeepLab: stride 8 ou 16 via atrous convolution</li>
+					<li>U-Net: skip connections restauram resolução do encoder</li>
+					<li>SegNet: pooling indices restauram posições dos maxima</li>
+				</ul>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent3)">
+				<h4>Métrica Principal — mIoU</h4>
+				<p>A métrica padrão em segmentação semântica é o <strong>mIoU (mean Intersection over Union)</strong>:</p>
+				<div class="formula" style="font-size:.78rem;">IoU_c = |Pred_c ∩ GT_c| / |Pred_c ∪ GT_c|
+mIoU = (1/C) × Σ IoU_c</div>
+				<p style="margin-top:.5rem;font-size:.87rem;">Calcula o IoU para cada classe individualmente e faz a média. Penaliza igualmente FP e FN. Um modelo que ignora uma classe inteira tem IoU=0 para ela.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>Transfer Learning é Essencial</h4>
+				<p>Datasets de segmentação são <strong>caros de anotar</strong> (rótulo pixel a pixel). Por isso:</p>
+				<ul>
+					<li>Backbone pré-treinado no ImageNet é ponto de partida padrão</li>
+					<li>Fine-tuning com learning rate menor nas camadas iniciais</li>
+					<li>Data augmentation: flip, crop, color jitter, rotação</li>
+					<li>Sem pre-training: convergência muito mais lenta e resultados piores</li>
+				</ul>
 			</div>
 		</div>
 

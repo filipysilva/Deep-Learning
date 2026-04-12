@@ -44,9 +44,9 @@
 
     /* Header */
     .header {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--card) 100%);
-      border-bottom: 2px solid var(--border);
-      padding: 20px 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #1a1c2e 50%, #0f172a 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 18px 16px 14px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -56,28 +56,48 @@
     .header-content {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .header-badge-pill {
+      display: inline-block;
+      background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.35);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
     }
 
     .header-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #fff;
     }
 
+    .header-title span { color: var(--accent); }
+
     .header-progress {
-      background: var(--card);
+      background: rgba(52,211,153,0.12);
       color: var(--accent3);
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 13px;
       font-weight: 600;
-      border: 1px solid var(--accent3);
+      border: 1px solid rgba(52,211,153,0.35);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .header-subtitle {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -485,6 +505,86 @@
       margin-top: 12px;
     }
 
+    /* Mode switcher */
+    .mode-switcher-mobile {
+      background: linear-gradient(90deg, rgba(129,140,248,.08), rgba(56,189,248,.06));
+      border-bottom: 1px solid rgba(129,140,248,.2);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .mode-switcher-mobile a,
+    .mode-switcher-mobile span {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; border: 1.5px solid; text-decoration: none;
+      transition: all .2s;
+    }
+    .mode-switcher-mobile .msm-desktop {
+      background: rgba(129,140,248,.15); border-color: rgba(129,140,248,.4); color: var(--accent2);
+    }
+    .mode-switcher-mobile .msm-active {
+      background: rgba(56,189,248,.1); border-color: rgba(56,189,248,.35); color: var(--accent);
+      cursor: default;
+    }
+    .msm-div { width: 1px; height: 18px; background: var(--border); flex-shrink: 0; }
+
+    /* Module description & tags */
+    .module-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .module-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Flash cards */
+    .flash-section {
+      margin-bottom: 32px;
+    }
+    .flash-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .flash-item {
+      background: var(--card);
+      border-radius: 8px;
+      border-left: 4px solid var(--accent2);
+      padding: 10px 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .flash-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent2);
+      flex-shrink: 0;
+      min-width: 90px;
+    }
+    .flash-val {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     /* Safe area for notch/rounded corners */
     @supports (padding: max(0px)) {
       .header {
@@ -522,8 +622,9 @@
   <header class="header">
     <div class="header-content">
       <div>
-        <h1 class="header-title">📚 ELE2346 · Deep Learning P1</h1>
-        <p class="header-subtitle">PUC-Rio | Guia de estudos mobile</p>
+        <div class="header-badge-pill">ELE2346 · PUC-Rio</div>
+        <h1 class="header-title">Deep Learning — <span>P1</span></h1>
+        <p class="header-subtitle">Prof. Patrick Happ · Guia de estudos mobile</p>
       </div>
       <div class="header-progress" id="progressBadge">0/10</div>
     </div>
@@ -532,15 +633,14 @@
     </div>
   </header>
 
+  <!-- Mode switcher -->
+  <div class="mode-switcher-mobile">
+    <a href="index.html" class="msm-desktop">🖥️ Versão Desktop</a>
+    <div class="msm-div"></div>
+    <span class="msm-active">📱 Mobile</span>
+  </div>
+
   <div class="container">
-    <!-- Progress section -->
-    <section class="progress-container">
-      <h2 class="section-header">
-        <span class="section-header-icon">✅</span>
-        <span>Seus módulos</span>
-      </h2>
-      <div class="progress-list" id="progressList"></div>
-    </section>
 
     <!-- Modules section -->
     <section>
@@ -582,6 +682,28 @@
       </div>
     </section>
 
+    <!-- Flash cards -->
+    <section class="flash-section">
+      <h2 class="section-header">
+        <span class="section-header-icon">⚡</span>
+        <span>Flash Cards</span>
+      </h2>
+      <div class="flash-grid">
+        <div class="flash-item"><span class="flash-label">Backprop</span><span class="flash-val">Regra da cadeia no grafo computacional</span></div>
+        <div class="flash-item"><span class="flash-label">ReLU</span><span class="flash-val">max(0,x) — não satura em positivo</span></div>
+        <div class="flash-item"><span class="flash-label">Sigmoid ❌</span><span class="flash-val">Satura + não é zero-centrado</span></div>
+        <div class="flash-item"><span class="flash-label">Dropout</span><span class="flash-val">Desliga neurônios no treino; escala no teste</span></div>
+        <div class="flash-item"><span class="flash-label">Overfitting</span><span class="flash-val">Train loss ↓↓ / Val loss ↑↑</span></div>
+        <div class="flash-item"><span class="flash-label">Adam</span><span class="flash-val">Momentum + RMSProp = padrão atual</span></div>
+        <div class="flash-item"><span class="flash-label">ResNet</span><span class="flash-val">F(x) + x — identidade + residual</span></div>
+        <div class="flash-item"><span class="flash-label">RNN hidden</span><span class="flash-val">h_t = tanh(W_h·h_{t-1} + W_x·x_t)</span></div>
+        <div class="flash-item"><span class="flash-label">Transfer L.</span><span class="flash-val">Features pré-aprendidas → fine-tune</span></div>
+        <div class="flash-item"><span class="flash-label">U-Net</span><span class="flash-val">Encoder-decoder + skip connections</span></div>
+        <div class="flash-item"><span class="flash-label">Loss + Reg.</span><span class="flash-val">L(W) = data_loss + λR(W)</span></div>
+        <div class="flash-item"><span class="flash-label">Batch Norm</span><span class="flash-val">Normaliza ativações → treino estável</span></div>
+      </div>
+    </section>
+
     <!-- Quick review checklist -->
     <section>
       <div class="checklist-container">
@@ -590,6 +712,17 @@
         <div class="checklist-items" id="checklistItems"></div>
       </div>
     </section>
+
+    <!-- Module progress (bottom) -->
+    <section class="progress-container">
+      <h2 class="section-header">
+        <span class="section-header-icon">✅</span>
+        <span>Módulos Estudados</span>
+      </h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Marque os módulos que você já estudou · sincronizado com a versão desktop</p>
+      <div class="progress-list" id="progressList"></div>
+    </section>
+
   </div>
 
   <!-- Footer -->
@@ -602,114 +735,84 @@
     // Data structure for modules
     const modules = [
       {
-        id: 0,
-        title: 'Pré-requisitos & Fundamentos',
-        badge: 'M0',
+        id: 0, title: 'Pré-Requisitos & Fundamentos', badge: 'M0',
         topics: 'Álgebra linear, Cálculo, Probabilidade, Python',
-        priority: 'media',
-        color: 'mod0',
-        links: [
-          { text: 'Pré-req', href: 'dl_prereq.html' }
-        ]
+        desc: 'Matemática essencial (vetores, matrizes, derivadas, gradiente), otimização e conceitos de ML para quem parte do zero.',
+        tags: ['Gradiente', 'Derivadas', 'Loss', 'ML Básico'],
+        priority: 'media', color: 'mod0',
+        links: [{ text: 'Pré-req', href: 'dl_prereq.html' }]
       },
       {
-        id: 1,
-        title: 'Introdução ao Deep Learning',
-        badge: 'M1',
-        topics: 'História, Neurônio artificial, Perceptron, Backprop',
-        priority: 'media',
-        color: 'mod1',
-        links: [
-          { text: 'Intro', href: 'dl_mod1_intro.html' }
-        ]
+        id: 1, title: 'Introdução ao Deep Learning', badge: 'M1',
+        topics: 'Neurônio artificial, Perceptron, Backprop, Forward pass',
+        desc: 'Neurônio artificial, perceptron, arquitetura de redes, forward pass, loss function e por que DL supera ML clássico.',
+        tags: ['Neurônio', 'Forward Pass', 'Loss', 'Feature Learning'],
+        priority: 'media', color: 'mod1',
+        links: [{ text: 'Intro', href: 'dl_mod1_intro.html' }]
       },
       {
-        id: 2,
-        title: 'Redes Convolucionais (CNNs)',
-        badge: 'M2',
+        id: 2, title: 'Redes Convolucionais (CNN)', badge: 'M2',
         topics: 'Filtros, Pooling, Arquiteturas, ImageNet',
-        priority: 'alta',
-        color: 'mod2',
-        links: [
-          { text: 'CNN', href: 'dl_mod2_cnn.html' }
-        ]
+        desc: 'Operação de convolução, filtros, feature maps, max pooling, stride, padding e a arquitetura CONV→RELU→POOL→FC.',
+        tags: ['Convolução', 'Filtros', 'Pooling', 'Feature Maps'],
+        priority: 'alta', color: 'mod2',
+        links: [{ text: 'CNN', href: 'dl_mod2_cnn.html' }]
       },
       {
-        id: 3,
-        title: 'Treinamento de Redes',
-        badge: 'M3',
-        topics: 'Loss functions, Otimizadores, Regularização, Batch Norm',
-        priority: 'critico',
-        color: 'mod3',
-        links: [
-          { text: 'Treinar', href: 'dl_mod3_treinamento.html' }
-        ]
+        id: 3, title: 'Treinamento CNN', badge: 'M3',
+        topics: 'Backprop, Ativações, Batch Norm, Inicialização',
+        desc: 'Backpropagation via regra da cadeia, funções de ativação (sigmoid, tanh, ReLU), Batch Normalization e inicialização.',
+        tags: ['🔥 Crítico', 'Backprop', 'ReLU', 'BatchNorm'],
+        priority: 'critico', color: 'mod3',
+        links: [{ text: 'Treinar', href: 'dl_mod3_treinamento.html' }]
       },
       {
-        id: 4,
-        title: 'Generalização & Overfitting',
-        badge: 'M4',
+        id: 4, title: 'Generalização & Regularização', badge: 'M4',
         topics: 'Dropout, Data augmentation, Early stopping, Validação',
-        priority: 'critico',
-        color: 'mod4',
-        links: [
-          { text: 'General.', href: 'dl_mod4_generalizacao.html' }
-        ]
+        desc: 'Overfitting vs. underfitting, L1/L2 regularization, Dropout, Data Augmentation, Early Stopping e Transfer Learning.',
+        tags: ['🔥 Crítico', 'Dropout', 'L1/L2', 'Transfer Learning'],
+        priority: 'critico', color: 'mod4',
+        links: [{ text: 'General.', href: 'dl_mod4_generalizacao.html' }]
       },
       {
-        id: 5,
-        title: 'Otimização Avançada',
-        badge: 'M5',
+        id: 5, title: 'Algoritmos de Otimização', badge: 'M5',
         topics: 'Adam, RMSprop, Momentum, Learning rate scheduling',
-        priority: 'media',
-        color: 'mod5',
-        links: [
-          { text: 'Otimiz.', href: 'dl_mod5_otimizacao.html' }
-        ]
+        desc: 'SGD e seus problemas, Momentum, Nesterov, AdaGrad, RMSProp e Adam — o padrão atual da indústria.',
+        tags: ['SGD', 'Momentum', 'Adam', 'Learning Rate'],
+        priority: 'media', color: 'mod5',
+        links: [{ text: 'Otimiz.', href: 'dl_mod5_otimizacao.html' }]
       },
       {
-        id: 6,
-        title: 'Arquiteturas Modernas',
-        badge: 'M6',
-        topics: 'ResNet, VGG, Inception, DenseNet, EfficientNet',
-        priority: 'alta',
-        color: 'mod6',
-        links: [
-          { text: 'Arquit.', href: 'dl_mod6_arquiteturas.html' }
-        ]
+        id: 6, title: 'Arquiteturas CNN Famosas', badge: 'M6',
+        topics: 'ResNet, VGG, Inception, DenseNet',
+        desc: 'Evolução histórica: AlexNet → VGG → GoogLeNet → ResNet. Skip connections residuais e redes mais profundas.',
+        tags: ['AlexNet', 'VGG', 'ResNet', 'Skip Connections'],
+        priority: 'alta', color: 'mod6',
+        links: [{ text: 'Arquit.', href: 'dl_mod6_arquiteturas.html' }]
       },
       {
-        id: 7,
-        title: 'Segmentação Semântica',
-        badge: 'M7',
+        id: 7, title: 'Segmentação Semântica', badge: 'M7',
         topics: 'FCN, U-Net, DeepLab, Pixel-level classification',
-        priority: 'media',
-        color: 'mod7',
-        links: [
-          { text: 'Segm.', href: 'dl_mod7_segmentacao.html' }
-        ]
+        desc: 'Fully Convolutional Networks, U-Net com encoder-decoder, upsampling, atrous convolution (ASPP), DeepLab e métricas mIoU.',
+        tags: ['FCN', 'U-Net', 'mIoU', 'DeepLab', 'Atrous Conv'],
+        priority: 'media', color: 'mod7',
+        links: [{ text: 'Segm.', href: 'dl_mod7_segmentacao.html' }]
       },
       {
-        id: 8,
-        title: 'Redes Recorrentes (RNNs)',
-        badge: 'M8',
-        topics: 'LSTM, GRU, Sequence modeling, Attention',
-        priority: 'critico',
-        color: 'mod8',
-        links: [
-          { text: 'RNN', href: 'dl_mod8_rnn.html' }
-        ]
+        id: 8, title: 'Redes Recorrentes (RNN)', badge: 'M8',
+        topics: 'LSTM, GRU, Bidirectional RNN, Sequências, BPTT',
+        desc: 'Hidden state, compartilhamento de parâmetros, variantes many-to-many/one-to-many, BPTT, gates do LSTM e RNN bidirecional.',
+        tags: ['🔥 Crítico', 'LSTM', 'GRU', 'BiRNN', 'BPTT'],
+        priority: 'critico', color: 'mod8',
+        links: [{ text: 'RNN', href: 'dl_mod8_rnn.html' }]
       },
       {
-        id: 9,
-        title: 'Detecção de Objetos',
-        badge: 'M9',
+        id: 9, title: 'Detecção de Objetos & YOLO', badge: 'M9',
         topics: 'YOLO, R-CNN, SSD, Bounding boxes, NMS',
-        priority: 'alta',
-        color: 'mod9',
-        links: [
-          { text: 'Detect.', href: 'dl_mod9_deteccao.html' }
-        ]
+        desc: 'Sliding window vs. YOLO, métricas (IoU, Precision, Recall, mAP), grade S×S, anchor boxes, NMS e evolução YOLOv1→v12.',
+        tags: ['IoU / mAP', 'YOLO Grid', 'Anchor Boxes', 'NMS'],
+        priority: 'alta', color: 'mod9',
+        links: [{ text: 'Detect.', href: 'dl_mod9_deteccao.html' }]
       }
     ];
 
@@ -761,7 +864,10 @@
             <h3 class="module-title">${mod.title}</h3>
             <span class="module-arrow">→</span>
           </div>
-          <p class="module-topics">${mod.topics}</p>
+          <p class="module-desc">${mod.desc}</p>
+          <div class="module-tags">
+            ${mod.tags.map(t => `<span class="module-tag">${t}</span>`).join('')}
+          </div>
           <div class="module-footer">
             <span class="module-priority priority-${mod.priority}">${mod.priority}</span>
             <div class="module-links">

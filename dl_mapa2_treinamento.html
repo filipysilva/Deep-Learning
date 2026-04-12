@@ -616,6 +616,17 @@
             </ul>
         </div>
 
+        <!-- PREPROCESSING + INICIALIZAÇÃO -->
+        <div style="background: rgba(251, 146, 60, 0.08); border: 2px solid rgba(251, 146, 60, 0.3); border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                <span style="font-size: 20px;">🔧</span>
+                <strong style="color: var(--warn); font-size: 16px;">Preprocessing + Inicialização de Pesos</strong>
+            </div>
+            <p style="color: var(--text); font-size: 14px; line-height: 1.6; margin: 0;">
+                <strong>Data Preprocessing:</strong> Normalizar inputs (zero-mean, unit-variance) facilita convergência e estabiliza gradientes. Sem normalização, diferentes features têm escalas distintas, causando otimização assimétrica. <strong>Inicialização de Pesos:</strong> Nunca inicializar tudo com zero (quebra simetria—todos neurônios aprendem o mesmo). <strong>He Init</strong> (var=2/fan_in) para ReLU; <strong>Xavier Init</strong> (var=1/(fan_in+fan_out)) para sigmoid/tanh. Inicialização apropriada acelera convergência e evita saturação.
+            </p>
+        </div>
+
         <!-- Pontos-Chave -->
         <div class="pontos-chave">
             <h2 class="pontos-titulo">📌 Conceitos Principais</h2>

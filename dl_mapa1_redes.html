@@ -559,6 +559,17 @@
             </div>
         </div>
 
+        <!-- CONCEITO-PONTE: Linear Classifier → CNN -->
+        <div style="background: rgba(56, 189, 248, 0.08); border: 2px solid rgba(56, 189, 248, 0.3); border-radius: 10px; padding: 20px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                <span style="font-size: 20px;">🌉</span>
+                <strong style="color: var(--accent); font-size: 16px;">De Classificador Linear a CNN</strong>
+            </div>
+            <p style="color: var(--text); font-size: 14px; line-height: 1.6; margin: 0;">
+                O ponto de partida do Deep Learning é o <strong>classificador linear</strong>: score = W·x + b. Funciona bem para dados estruturados, mas <strong>falha em imagens</strong> porque não captura estrutura espacial (pixéis vizinhos são correlated). <strong>Softmax</strong> converte scores em probabilidades; <strong>Cross-Entropy</strong> mede o erro de forma probabilística. <strong>CNNs</strong> resolvem essa limitação fundamental ao aprender filtros locais com <strong>compartilhamento de pesos</strong>—o mesmo filtro se aplica a toda a imagem, reduzindo parâmetros e permitindo aprender features hierárquicas.
+            </p>
+        </div>
+
         <!-- Pontos-Chave por Ramo -->
         <div class="pontos-chave">
             <h2 class="pontos-titulo">📌 Pontos-Chave por Ramo</h2>

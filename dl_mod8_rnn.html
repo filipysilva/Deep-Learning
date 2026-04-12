@@ -7,67 +7,92 @@
 	<style>
 		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
 		*{box-sizing:border-box;margin:0;padding:0;}
-		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
-		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
-		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
-		.back-btn:hover{color:var(--yellow);border-color:var(--yellow);}
-		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
-		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;}
+		.top-nav{position:sticky;top:0;background-color:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;gap:1.5rem;z-index:100;}
+		.back-btn{background:none;border:none;color:var(--accent);font-size:1.2rem;cursor:pointer;padding:.5rem;border-radius:6px;transition:background-color .2s;}
+		.back-btn:hover{background-color:var(--card);}
+		.nav-title{font-size:.875rem;font-weight:600;color:var(--accent2);letter-spacing:.05em;}
+		.nav-muted{font-size:.875rem;color:var(--muted);margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
-		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
-		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
-		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
-		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
-		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--yellow);}
-		h4{font-size:1rem;font-weight:600;color:var(--yellow);margin:1rem 0 .4rem;}
-		p{margin-bottom:.7rem;line-height:1.7;}
-		.grid{display:grid;gap:1.25rem;}
+		.mod-badge{display:inline-block;background-color:var(--accent2);color:var(--bg);padding:.4rem .8rem;border-radius:6px;font-size:.75rem;font-weight:700;letter-spacing:.05em;margin-bottom:1rem;}
+		.mod-header-block{margin-bottom:3rem;}
+		.mod-header-block h1{font-size:2.5rem;font-weight:700;margin:.5rem 0 1rem;color:var(--text);line-height:1.2;}
+		.mod-header-block p{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:700px;}
+		.section-label{font-size:.875rem;font-weight:700;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin:2.5rem 0 1.5rem;display:flex;align-items:center;gap:1rem;}
+		.section-label::after{content:'';flex:1;height:1px;background-color:var(--border);}
+		h2{font-size:1.875rem;font-weight:700;margin:2rem 0 1rem;color:var(--accent2);line-height:1.3;}
+		h3{font-size:1.5rem;font-weight:600;margin:1.5rem 0 .75rem;color:var(--yellow);line-height:1.3;}
+		h4{font-size:1.125rem;font-weight:600;margin:1rem 0 .5rem;color:var(--text);}
+		p{margin-bottom:1rem;line-height:1.7;color:var(--text);}
+		ul,ol{padding-left:1.5rem;margin-bottom:1rem;}
+		li{margin-bottom:.4rem;line-height:1.7;}
+		.grid{display:grid;gap:1.5rem;margin:1.5rem 0;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
-		.card:hover{transform:translateY(-2px);}
-		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
-		.ai{font-size:1.1rem;flex-shrink:0;}
-		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
-		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
-		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
-		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
-		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
-		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
-		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
-		table{width:100%;border-collapse:collapse;}
-		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
-		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
-		tr:last-child td{border-bottom:none;}
-		tr:hover td{background:rgba(255,255,255,.02);}
-		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
-		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
-		.qa-q:hover{background:rgba(255,255,255,.03);}
-		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
-		.qa-item.open .qa-a{display:block;}
-		.qa-item.open .qa-q{color:var(--yellow);}
-		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+		.card{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:transform .2s ease,box-shadow .2s ease;}
+		.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+		.cb{border-top:3px solid var(--accent);}
+		.cg{border-top:3px solid var(--accent3);}
+		.co{border-top:3px solid var(--warn);}
+		.cp{border-top:3px solid var(--accent2);}
+		.cr{border-top:3px solid var(--red);}
+		.cy{border-top:3px solid var(--yellow);}
+		.alert{padding:1rem 1.5rem;border-radius:8px;margin:1.5rem 0;border-left:4px solid var(--border);display:flex;gap:.75rem;align-items:flex-start;}
+		.alert.ab,.ab{background-color:rgba(56,189,248,.1);border-left-color:var(--accent);}
+		.alert.ag,.ag{background-color:rgba(52,211,153,.1);border-left-color:var(--accent3);}
+		.alert.ao,.ao{background-color:rgba(251,146,60,.1);border-left-color:var(--warn);}
+		.alert.ar,.ar{background-color:rgba(248,113,113,.1);border-left-color:var(--red);}
+		.alert.ap,.ap{background-color:rgba(129,140,248,.1);border-left-color:var(--accent2);}
+		.alert.ay,.ay{background-color:rgba(251,191,36,.1);border-left-color:var(--yellow);}
+		.ai{font-size:1.1rem;flex-shrink:0;margin-top:.05rem;}
+		.formula{font-family:'Monaco','Menlo','Ubuntu Mono',monospace;background-color:rgba(0,0,0,.3);color:var(--accent3);padding:.5rem .8rem;border-radius:6px;font-size:.9rem;overflow-x:auto;margin:.75rem 0;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .35rem;border-radius:4px;font-family:'Monaco','Menlo','Ubuntu Mono',monospace;font-size:.88em;}
+		.table-wrap{overflow-x:auto;margin:1.5rem 0;}
+		table{width:100%;border-collapse:collapse;background-color:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+		th{background-color:rgba(129,140,248,.1);padding:1rem;text-align:left;font-weight:700;color:var(--accent2);border-bottom:1px solid var(--border);}
+		td{padding:.875rem 1rem;border-bottom:1px solid var(--border);color:var(--text);}
+		tr:hover{background-color:rgba(56,189,248,.05);}
+		.timeline{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.5rem 0;}
+		.timeline-item{position:relative;padding-left:2rem;margin-bottom:1.5rem;border-left:2px solid var(--accent2);padding-bottom:1.5rem;}
+		.timeline-item:last-child{margin-bottom:0;border-left-color:transparent;}
+		.timeline-item::before{content:'';position:absolute;left:-8px;top:0;width:12px;height:12px;border-radius:50%;background-color:var(--accent2);border:2px solid var(--surface);}
+		.timeline-item h4{color:var(--accent2);margin-bottom:.5rem;}
+		.qa-item{background-color:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:1rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+		.qa-item:hover{border-color:var(--accent2);}
+		.qa-q{padding:1.25rem 1.5rem;font-weight:600;color:var(--accent2);display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+		.qa-toggle{font-size:1.25rem;transition:transform .3s ease;}
 		.qa-item.open .qa-toggle{transform:rotate(180deg);}
-		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
-		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
-		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
-		.nav-pill:hover{border-color:var(--yellow);}
-		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-		.summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
-		.summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
+		.qa-a{display:none;padding:0 1.5rem 1.25rem;color:var(--text);line-height:1.7;border-top:1px solid var(--border);}
+		.qa-item.open .qa-a{display:block;}
+		.summary-box{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+		.summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;line-height:1.3;}
 		.summary-box h3:first-child{margin-top:0;}
+		.summary-box p{line-height:1.8;}
 		.summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
-		.summary-box li{margin-bottom:.5rem;}
-		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;}
+		.summary-box li{margin-bottom:.5rem;color:var(--text);}
+		.checklist li::before{content:'☐ ';color:var(--accent2);font-weight:700;margin-right:.5rem;}
+		.nav-pills{display:flex;justify-content:center;gap:2rem;margin:3rem 0;flex-wrap:wrap;}
+		.nav-pill{color:var(--accent);text-decoration:none;font-weight:600;transition:color .2s;padding:.5rem 1rem;}
+		.nav-pill:hover{color:var(--accent2);}
+		.tag{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:600;margin-top:.5rem;margin-right:.5rem;}
+		.tag.tg,.tg{background-color:rgba(52,211,153,.2);color:var(--accent3);}
+		.tag.tb,.tb{background-color:rgba(56,189,248,.2);color:var(--accent);}
+		.tag.to,.to{background-color:rgba(251,146,60,.2);color:var(--warn);}
+		.tag.tp,.tp{background-color:rgba(129,140,248,.2);color:var(--accent2);}
+		.tag.tr,.tr{background-color:rgba(248,113,113,.2);color:var(--red);}
+		.tag.ty,.ty{background-color:rgba(251,191,36,.2);color:var(--yellow);}
+		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;overflow-x:auto;margin-bottom:1.5rem;}
+		.timeline-svg-wrap{overflow-x:auto;margin:2rem 0;padding:1.5rem;background-color:var(--card);border-radius:12px;border:1px solid var(--border);}
+		.diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin:2rem 0;}
+		.diagram-box{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;justify-content:center;}
+		footer{text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);margin-top:3rem;}
+		@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}.mod-header-block h1{font-size:1.75rem;}.timeline-svg-wrap{overflow-x:auto;}.diagram-grid{grid-template-columns:1fr;}}
 	</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="index.html" class="back-btn">← Voltar</a>
+		<button class="back-btn" onclick="window.location.href='index.html'">← Voltar</button>
 		<span class="nav-title">ELE2346 · Módulo 8</span>
 		<span class="nav-muted">Redes Recorrentes (RNN/LSTM) — Sequências, BPTT, Gates</span>
 	</div>
@@ -144,16 +169,16 @@
 
 		<h3>Visualização: Compact vs Unrolled</h3>
 		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
-			<svg viewBox="0 0 900 350" width="100%" style="min-height:350px;">
+			<svg viewBox="0 0 900 365" width="100%" style="min-height:340px;">
 				<defs>
 					<style>
 						.node-circle { fill: rgba(30,41,59,.95); stroke-width: 2; }
-						.node-input { stroke: rgba(56,189,248,.7); }
+						.node-input  { stroke: rgba(56,189,248,.7); }
 						.node-hidden { stroke: rgba(129,140,248,.7); }
 						.node-output { stroke: rgba(52,211,153,.7); }
-						.edge-forward { stroke: rgba(56,189,248,.6); stroke-width: 1.8; }
-						.edge-recurrent { stroke: rgba(248,113,113,.6); stroke-width: 1.8; }
-						.label-text { font-size: 10px; font-family: monospace; fill: rgba(226,232,240,.9); }
+						.edge-forward   { stroke: rgba(56,189,248,.6); stroke-width: 1.8; fill: none; }
+						.edge-recurrent { stroke: rgba(248,113,113,.6); stroke-width: 1.8; fill: none; }
+						.label-text { font-size: 11px; font-family: monospace; fill: rgba(226,232,240,.9); }
 						.title-text { font-size: 13px; font-weight: 600; fill: rgba(226,232,240,.9); }
 					</style>
 					<marker id="arrowFwd" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -277,18 +302,18 @@
 						<path d="M570,220 Q605,175 640,155" class="edge-recurrent" marker-end="url(#arrowRec)"></path>
 					</g>
 
-					<!-- Note -->
-					<text x="550" y="330" class="label-text" style="font-size:10px;fill:rgba(226,232,240,.75);">Mesmos pesos W_h, W_x, b em todos os timesteps!</text>
+					<!-- Note moved to y=307 — above the legend so it doesn't get covered -->
+					<text x="550" y="307" class="label-text" style="font-size:10px;fill:rgba(226,232,240,.75);">Mesmos pesos W_h, W_x, b em todos os timesteps!</text>
 				</g>
 
-				<!-- Legend -->
+				<!-- Legend — moved down to y=322, with 8px clearance at bottom of 365-height viewBox -->
 				<g style="opacity:.8">
-					<rect x="360" y="320" width="180" height="30" fill="rgba(0,0,0,.3)" rx="4"></rect>
-					<line x1="370" y1="330" x2="395" y2="330" class="edge-forward"></line>
-					<text x="405" y="335" class="label-text" style="font-size:9px;">Forward</text>
+					<rect x="360" y="322" width="180" height="30" fill="rgba(0,0,0,.3)" rx="4"></rect>
+					<line x1="370" y1="332" x2="395" y2="332" class="edge-forward"></line>
+					<text x="405" y="337" class="label-text" style="font-size:9px;">Forward</text>
 
-					<line x1="500" y1="330" x2="525" y2="330" class="edge-recurrent" stroke-dasharray="3,3"></line>
-					<text x="535" y="335" class="label-text" style="font-size:9px;">Recurrent</text>
+					<line x1="500" y1="332" x2="525" y2="332" class="edge-recurrent" stroke-dasharray="3,3"></line>
+					<text x="535" y="337" class="label-text" style="font-size:9px;">Recurrent</text>
 				</g>
 			</svg>
 		</div>
@@ -337,6 +362,57 @@
 					</tr>
 				</tbody>
 			</table>
+		</div>
+
+		<!-- ==================== SECTION: RNN Extensions ==================== -->
+		<div class="section-label">🔀 Extensões da Arquitetura RNN</div>
+
+		<h3>RNN Bidirecional</h3>
+		<div class="grid g2">
+			<div>
+				<p>Uma RNN padrão processa a sequência apenas <strong>de trás para frente</strong> no tempo (passado → futuro). A <strong>Bidirectional RNN</strong> usa duas RNNs em paralelo: uma processa esquerda→direita, outra direita→esquerda. Os hidden states são <strong>concatenados</strong> em cada posição temporal.</p>
+				<div class="formula" style="font-size:.82rem;">h_t → = f(x_t, h_{t-1}→)   [forward]
+h_t ← = f(x_t, h_{t+1}←)   [backward]
+h_t = concat(h_t→, h_t←)   [saída final]</div>
+				<p style="margin-top:.75rem;"><strong>Por que importa:</strong> Para entender o centro de uma frase, o contexto futuro importa tanto quanto o passado. Ex: "O banco do <u>___</u> estava cheio." — "banco" pode ser financeiro ou físico, dependendo do que vem depois.</p>
+			</div>
+			<div>
+				<div class="alert ab">
+					<span class="ai">✓</span>
+					<div>
+						<strong>Quando usar:</strong> Tarefas onde toda a sequência já está disponível — NLP (classificação, POS tagging, tradução), reconhecimento de fala offline.<br><br>
+						<strong>Quando NÃO usar:</strong> Geração online/causal (texto gerado token por token) — o "futuro" ainda não existe.
+					</div>
+				</div>
+				<div class="alert ao" style="margin-top:1rem">
+					<span class="ai">⚠️</span>
+					<div><strong>Custo:</strong> ~2× os parâmetros de uma RNN unidirecional. Hidden state tem dimensão 2H (H forward + H backward).</div>
+				</div>
+			</div>
+		</div>
+
+		<h3>Deep RNN e CNN + RNN</h3>
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4>Deep RNN — Camadas Empilhadas</h4>
+				<p>Pode-se <strong>empilhar múltiplas camadas RNN</strong>: a saída h_t da camada L vira a entrada da camada L+1. Cada camada aprende representações de mais alto nível da sequência.</p>
+				<div class="formula" style="font-size:.78rem;">h_t^(1) = f(x_t, h_{t-1}^(1))
+h_t^(2) = f(h_t^(1), h_{t-1}^(2))
+...</div>
+				<p style="margin-top:.6rem;font-size:.87rem;">Na prática, 2–4 camadas são suficientes. Mais camadas aumentam expressividade mas também o risco de vanishing gradient.</p>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent3)">
+				<h4>CNN + RNN — Combinação Espaciotemporal</h4>
+				<p>Para dados com <strong>estrutura espacial E temporal</strong> (vídeo, sequências de imagens, legenda automática):</p>
+				<ul>
+					<li><strong>CNN:</strong> extrai um vetor de features de cada frame/imagem</li>
+					<li><strong>LSTM/GRU:</strong> processa a sequência de vetores ao longo do tempo</li>
+				</ul>
+				<div class="alert ag" style="margin-top:.75rem">
+					<span class="ai">🎬</span>
+					<div style="font-size:.82rem"><strong>Image Captioning:</strong> CNN processa a imagem → vetor de features → LSTM gera a legenda palavra por palavra. O vetor CNN inicializa ou condiciona o hidden state da LSTM.</div>
+				</div>
+			</div>
 		</div>
 
 		<!-- ==================== SECTION 4: Training & Problems ==================== -->
@@ -426,171 +502,148 @@
 
 		<h3>Diagrama Visual dos Gates LSTM</h3>
 		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
-			<svg viewBox="0 0 800 400" width="100%" style="min-height:400px;">
-				<defs>
-					<style>
-						.lstm-box { fill: rgba(30,41,59,.85); stroke: rgba(129,140,248,.7); stroke-width: 1.5; }
-						.gate-box { fill: rgba(129,140,248,.15); stroke: rgba(129,140,248,.6); stroke-width: 1.2; }
-						.cell-box { fill: rgba(52,211,153,.15); stroke: rgba(52,211,153,.6); stroke-width: 1.5; }
-						.arrow { stroke: rgba(56,189,248,.7); stroke-width: 2; }
-						.arrow-add { stroke: rgba(52,211,153,.7); stroke-width: 2; }
-						.arrow-mult { stroke: rgba(248,113,113,.7); stroke-width: 2; }
-						.label-lstm { font-size: 11px; font-family: monospace; fill: rgba(226,232,240,.9); }
-						.title-lstm { font-size: 13px; font-weight: 600; fill: rgba(226,232,240,.9); }
-						.gate-label { font-size: 10px; font-weight: 600; fill: rgba(226,232,240,.85); }
-					</style>
-					<marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
-						<path d="M0,0 L0,5 L7,2.5 z" fill="rgba(56,189,248,.7)"></path>
-					</marker>
-					<marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
-						<path d="M0,0 L0,5 L7,2.5 z" fill="rgba(52,211,153,.7)"></path>
-					</marker>
-					<marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
-						<path d="M0,0 L0,5 L7,2.5 z" fill="rgba(248,113,113,.7)"></path>
-					</marker>
-				</defs>
+			<svg viewBox="0 0 760 305" width="100%" style="min-height:280px;">
+  <defs>
+    <!-- Arrow markers -->
+    <marker id="mG" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(52,211,153,.85)"/>
+    </marker>
+    <marker id="mR" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(248,113,113,.85)"/>
+    </marker>
+    <marker id="mB" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(56,189,248,.85)"/>
+    </marker>
+    <marker id="mP" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(129,140,248,.85)"/>
+    </marker>
+    <marker id="mGU" markerWidth="7" markerHeight="7" refX="3.5" refY="0" orient="auto">
+      <path d="M0,7 L3.5,0 L7,7 Z" fill="rgba(52,211,153,.85)"/>
+    </marker>
+    <marker id="mRU" markerWidth="7" markerHeight="7" refX="3.5" refY="0" orient="auto">
+      <path d="M0,7 L3.5,0 L7,7 Z" fill="rgba(248,113,113,.85)"/>
+    </marker>
+    <marker id="mBU" markerWidth="7" markerHeight="7" refX="3.5" refY="0" orient="auto">
+      <path d="M0,7 L3.5,0 L7,7 Z" fill="rgba(56,189,248,.85)"/>
+    </marker>
+  </defs>
 
-				<text x="400" y="25" class="title-lstm" text-anchor="middle">Arquitetura LSTM — Fluxo de Dados e Gates</text>
+  <!-- ══════════════ TÍTULO ══════════════ -->
+  <text x="380" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(226,232,240,.9)" font-family="sans-serif">Arquitetura LSTM — Fluxo pelos Gates</text>
 
-				<!-- Input x_t -->
-				<g>
-					<rect x="30" y="100" width="50" height="50" class="gate-box"></rect>
-					<text x="55" y="130" class="label-lstm" text-anchor="middle">x<tspan dy="3" font-size="8">t</tspan></text>
-				</g>
+  <!-- ═══════════════════════════════════ -->
+  <!-- CELL STATE HIGHWAY (topo, verde)   -->
+  <!-- ═══════════════════════════════════ -->
+  <!-- c_{t-1} input box -->
+  <rect x="8" y="34" width="58" height="26" rx="5" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.65)" stroke-width="1.5"/>
+  <text x="37" y="52" text-anchor="middle" font-size="10" font-family="monospace" fill="rgba(226,232,240,.9)">c<tspan dy="3" font-size="7">t-1</tspan></text>
 
-				<!-- h_{t-1} -->
-				<g>
-					<rect x="30" y="200" width="50" height="50" class="gate-box"></rect>
-					<text x="55" y="230" class="label-lstm" text-anchor="middle">h<tspan dy="3" font-size="8">t-1</tspan></text>
-				</g>
+  <!-- c_{t-1} → ×f -->
+  <line x1="66" y1="47" x2="127" y2="47" stroke="rgba(52,211,153,.7)" stroke-width="2" marker-end="url(#mG)"/>
 
-				<!-- c_{t-1} -->
-				<g>
-					<rect x="30" y="300" width="50" height="50" class="cell-box"></rect>
-					<text x="55" y="330" class="label-lstm" text-anchor="middle">c<tspan dy="3" font-size="8">t-1</tspan></text>
-				</g>
+  <!-- ×f  (Forget gate multiplies cell state) -->
+  <circle cx="143" cy="47" r="16" fill="rgba(248,113,113,.18)" stroke="rgba(248,113,113,.7)" stroke-width="1.5"/>
+  <text x="143" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="rgba(248,113,113,.9)" font-family="sans-serif">×</text>
 
-				<!-- Forget Gate -->
-				<g>
-					<rect x="140" y="270" width="80" height="60" class="gate-box" rx="4"></rect>
-					<text x="180" y="295" class="gate-label" text-anchor="middle">Forget</text>
-					<text x="180" y="315" class="label-lstm" text-anchor="middle" style="font-size:9px;">σ</text>
-				</g>
+  <!-- ×f → + -->
+  <line x1="159" y1="47" x2="362" y2="47" stroke="rgba(52,211,153,.7)" stroke-width="2" marker-end="url(#mG)"/>
 
-				<!-- Input Gate -->
-				<g>
-					<rect x="280" y="70" width="80" height="60" class="gate-box" rx="4"></rect>
-					<text x="320" y="95" class="gate-label" text-anchor="middle">Input</text>
-					<text x="320" y="115" class="label-lstm" text-anchor="middle" style="font-size:9px;">σ</text>
-				</g>
+  <!-- + (add new memories to cell state) -->
+  <circle cx="378" cy="47" r="16" fill="rgba(52,211,153,.18)" stroke="rgba(52,211,153,.7)" stroke-width="1.5"/>
+  <text x="378" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="rgba(52,211,153,.9)" font-family="sans-serif">+</text>
 
-				<!-- Candidate C_tilde -->
-				<g>
-					<rect x="280" y="150" width="80" height="60" class="cell-box" rx="4"></rect>
-					<text x="320" y="175" class="gate-label" text-anchor="middle">Candidate</text>
-					<text x="320" y="195" class="label-lstm" text-anchor="middle" style="font-size:9px;">tanh</text>
-				</g>
+  <!-- + → c_t box -->
+  <line x1="394" y1="47" x2="548" y2="47" stroke="rgba(52,211,153,.7)" stroke-width="2" marker-end="url(#mG)"/>
 
-				<!-- Output Gate -->
-				<g>
-					<rect x="420" y="270" width="80" height="60" class="gate-box" rx="4"></rect>
-					<text x="460" y="295" class="gate-label" text-anchor="middle">Output</text>
-					<text x="460" y="315" class="label-lstm" text-anchor="middle" style="font-size:9px;">σ</text>
-				</g>
+  <!-- c_t output box -->
+  <rect x="556" y="34" width="58" height="26" rx="5" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.65)" stroke-width="1.5"/>
+  <text x="585" y="52" text-anchor="middle" font-size="10" font-family="monospace" fill="rgba(226,232,240,.9)">c<tspan dy="3" font-size="7">t</tspan></text>
 
-				<!-- Cell State c_t -->
-				<g>
-					<circle cx="580" cy="330" r="35" class="cell-box"></circle>
-					<text x="580" y="335" class="label-lstm" text-anchor="middle" style="font-weight:600;">c<tspan dy="3" font-size="8">t</tspan></text>
-				</g>
+  <!-- c_t → tanh (goes right then down) -->
+  <path d="M614,47 Q650,47 650,120" stroke="rgba(52,211,153,.55)" stroke-width="1.8" fill="none" stroke-dasharray="5,3" marker-end="url(#mGU)"/>
 
-				<!-- Hidden State h_t -->
-				<g>
-					<circle cx="720" cy="150" r="30" fill="rgba(52,211,153,.2)" stroke="rgba(52,211,153,.7)" stroke-width="1.5"></circle>
-					<text x="720" y="155" class="label-lstm" text-anchor="middle" style="font-weight:600;">h<tspan dy="3" font-size="8">t</tspan></text>
-				</g>
+  <!-- tanh node (reads cell state for output) -->
+  <circle cx="650" cy="148" r="20" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.6)" stroke-width="1.5"/>
+  <text x="650" y="151" text-anchor="middle" font-size="9" fill="rgba(129,140,248,.9)" font-family="sans-serif" font-weight="600">tanh</text>
 
-				<!-- Connections -->
-				<!-- To forget gate -->
-				<path d="M80,125 L140,290" class="arrow" marker-end="url(#arrowBlue)"></path>
-				<path d="M80,225 L140,300" class="arrow" marker-end="url(#arrowBlue)"></path>
+  <!-- tanh → ×h -->
+  <line x1="650" y1="168" x2="650" y2="198" stroke="rgba(52,211,153,.6)" stroke-width="1.8" marker-end="url(#mGU)"/>
 
-				<!-- To input and candidate -->
-				<path d="M80,125 L280,100" class="arrow" marker-end="url(#arrowBlue)"></path>
-				<path d="M80,225 L280,180" class="arrow" marker-end="url(#arrowBlue)"></path>
+  <!-- ×h (output gate × tanh(c_t) = h_t) -->
+  <circle cx="650" cy="216" r="16" fill="rgba(56,189,248,.15)" stroke="rgba(56,189,248,.65)" stroke-width="1.5"/>
+  <text x="650" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="rgba(56,189,248,.9)" font-family="sans-serif">×</text>
 
-				<!-- To output gate -->
-				<path d="M80,125 L420,290" class="arrow" marker-end="url(#arrowBlue)"></path>
-				<path d="M80,225 L420,300" class="arrow" marker-end="url(#arrowBlue)"></path>
+  <!-- ×h → h_t box -->
+  <line x1="666" y1="216" x2="696" y2="216" stroke="rgba(56,189,248,.7)" stroke-width="2" marker-end="url(#mB)"/>
+  <rect x="698" y="203" width="52" height="26" rx="5" fill="rgba(56,189,248,.15)" stroke="rgba(56,189,248,.65)" stroke-width="1.5"/>
+  <text x="724" y="220" text-anchor="middle" font-size="10" font-family="monospace" fill="rgba(226,232,240,.9)">h<tspan dy="3" font-size="7">t</tspan></text>
 
-				<!-- c_{t-1} to forget multiply -->
-				<path d="M80,325 L140,280" class="arrow-mult" marker-end="url(#arrowRed)"></path>
+  <!-- ═══════════════════════════════════ -->
+  <!-- GATE BOXES (middle zone)           -->
+  <!-- ═══════════════════════════════════ -->
 
-				<!-- Forget output to multiply -->
-				<path d="M220,300 L240,310" class="arrow-mult" marker-end="url(#arrowRed)" stroke-dasharray="3,3"></path>
+  <!-- ── FORGET GATE ── -->
+  <rect x="103" y="96" width="82" height="52" rx="6" fill="rgba(248,113,113,.12)" stroke="rgba(248,113,113,.6)" stroke-width="1.5"/>
+  <text x="144" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="rgba(248,113,113,.95)" font-family="sans-serif">🚫 Forget</text>
+  <text x="144" y="130" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.8)" font-family="monospace">σ(W_f·[h,x])</text>
+  <text x="144" y="142" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">f_t ∈ [0,1]</text>
+  <!-- Forget → ×f (up) -->
+  <line x1="144" y1="96" x2="144" y2="65" stroke="rgba(248,113,113,.75)" stroke-width="1.8" marker-end="url(#mRU)"/>
+  <text x="152" y="83" font-size="8" fill="rgba(248,113,113,.7)" font-family="sans-serif">f_t</text>
 
-				<!-- Cell multiply and add -->
-				<g>
-					<!-- Forget × c_{t-1} -->
-					<circle cx="260" cy="310" r="12" fill="rgba(248,113,113,.3)" stroke="rgba(248,113,113,.7)" stroke-width="1"></circle>
-					<text x="260" y="315" style="font-size:10px;text-anchor:middle;fill:rgba(226,232,240,.8);">×</text>
-				</g>
+  <!-- ── INPUT GATE ── -->
+  <rect x="205" y="96" width="82" height="52" rx="6" fill="rgba(129,140,248,.12)" stroke="rgba(129,140,248,.6)" stroke-width="1.5"/>
+  <text x="246" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="rgba(129,140,248,.95)" font-family="sans-serif">📥 Input</text>
+  <text x="246" y="130" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.8)" font-family="monospace">σ(W_i·[h,x])</text>
+  <text x="246" y="142" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">i_t ∈ [0,1]</text>
 
-				<!-- Input × Candidate -->
-				<g>
-					<circle cx="360" cy="115" r="12" fill="rgba(52,211,153,.3)" stroke="rgba(52,211,153,.7)" stroke-width="1"></circle>
-					<text x="360" y="120" style="font-size:10px;text-anchor:middle;fill:rgba(226,232,240,.8);">×</text>
+  <!-- ── CANDIDATE ── -->
+  <rect x="205" y="164" width="82" height="52" rx="6" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
+  <text x="246" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="rgba(52,211,153,.95)" font-family="sans-serif">✏️ Candidate</text>
+  <text x="246" y="198" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.8)" font-family="monospace">tanh(W_c·[h,x])</text>
+  <text x="246" y="210" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">C̃_t ∈ [-1,1]</text>
 
-					<path d="M360,100 L360,85" class="arrow" marker-end="url(#arrowBlue)"></path>
-					<path d="M360,155 L360,130" class="arrow" marker-end="url(#arrowGreen)"></path>
-					<path d="M370,115 L410,250" class="arrow-add" marker-end="url(#arrowGreen)" stroke-dasharray="3,3"></path>
-				</g>
+  <!-- ×ic: i_t × C̃_t -->
+  <circle cx="338" cy="190" r="16" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.65)" stroke-width="1.5"/>
+  <text x="338" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="rgba(52,211,153,.9)" font-family="sans-serif">×</text>
 
-				<!-- Cell state sum -->
-				<g>
-					<circle cx="480" cy="330" r="14" fill="rgba(52,211,153,.3)" stroke="rgba(52,211,153,.7)" stroke-width="1.2"></circle>
-					<text x="480" y="337" style="font-size:11px;text-anchor:middle;fill:rgba(226,232,240,.8);font-weight:600;">+</text>
+  <!-- Input → ×ic -->
+  <path d="M287,130 Q317,130 322,174" stroke="rgba(129,140,248,.65)" stroke-width="1.8" fill="none" marker-end="url(#mP)"/>
+  <!-- Candidate → ×ic -->
+  <line x1="287" y1="190" x2="320" y2="190" stroke="rgba(52,211,153,.65)" stroke-width="1.8" marker-end="url(#mG)"/>
+  <!-- ×ic → + on highway -->
+  <path d="M354,190 Q378,190 378,65" stroke="rgba(52,211,153,.65)" stroke-width="1.8" fill="none" marker-end="url(#mGU)"/>
+  <!-- label -->
+  <text x="386" y="135" font-size="8" fill="rgba(52,211,153,.7)" font-family="sans-serif">i⊙C̃</text>
 
-					<!-- From forget multiply -->
-					<path d="M280,310 L466,330" class="arrow-add" marker-end="url(#arrowGreen)" stroke-dasharray="3,3"></path>
+  <!-- ── OUTPUT GATE ── -->
+  <rect x="444" y="130" width="82" height="52" rx="6" fill="rgba(56,189,248,.12)" stroke="rgba(56,189,248,.6)" stroke-width="1.5"/>
+  <text x="485" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="rgba(56,189,248,.95)" font-family="sans-serif">📤 Output</text>
+  <text x="485" y="164" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.8)" font-family="monospace">σ(W_o·[h,x])</text>
+  <text x="485" y="176" text-anchor="middle" font-size="8" fill="rgba(148,163,184,.7)" font-family="sans-serif">o_t ∈ [0,1]</text>
+  <!-- Output gate → ×h -->
+  <path d="M526,156 Q650,156 650,200" stroke="rgba(56,189,248,.65)" stroke-width="1.8" fill="none" marker-end="url(#mBU)"/>
+  <text x="580" y="148" font-size="8" fill="rgba(56,189,248,.7)" font-family="sans-serif">o_t</text>
 
-					<!-- From input multiply -->
-					<path d="M370,115 L460,320" class="arrow-add" marker-end="url(#arrowGreen)" stroke-dasharray="3,3"></path>
+  <!-- ═══════════════════════════════════ -->
+  <!-- SHARED INPUT BAR [x_t, h_{t-1}]   -->
+  <!-- ═══════════════════════════════════ -->
+  <rect x="60" y="248" width="490" height="24" rx="6" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.25)" stroke-width="1"/>
+  <text x="305" y="264" text-anchor="middle" font-size="9.5" fill="rgba(56,189,248,.75)" font-family="sans-serif">[x_t ,  h_{t-1}]  — alimenta todos os gates</text>
+  <!-- Dashed lines to each gate -->
+  <line x1="144" y1="248" x2="144" y2="150" stroke="rgba(56,189,248,.35)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#mBU)"/>
+  <line x1="246" y1="248" x2="246" y2="218" stroke="rgba(56,189,248,.35)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#mBU)"/>
+  <line x1="485" y1="248" x2="485" y2="184" stroke="rgba(56,189,248,.35)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#mBU)"/>
 
-					<!-- To c_t -->
-					<path d="M494,330 L545,330" class="arrow-add" marker-end="url(#arrowGreen)"></path>
-				</g>
-
-				<!-- Output path -->
-				<g>
-					<!-- tanh(c_t) -->
-					<circle cx="620" cy="210" r="12" fill="rgba(129,140,248,.3)" stroke="rgba(129,140,248,.7)" stroke-width="1"></circle>
-					<text x="620" y="215" style="font-size:9px;text-anchor:middle;fill:rgba(226,232,240,.8);font-weight:600;">tanh</text>
-
-					<path d="M580,295 Q600,250 620,225" class="arrow" marker-end="url(#arrowBlue)"></path>
-
-					<!-- Output × tanh(c_t) -->
-					<circle cx="670" cy="180" r="12" fill="rgba(52,211,153,.3)" stroke="rgba(52,211,153,.7)" stroke-width="1"></circle>
-					<text x="670" y="185" style="font-size:10px;text-anchor:middle;fill:rgba(226,232,240,.8);">×</text>
-
-					<path d="M500,300 Q650,240 658,180" class="arrow" marker-end="url(#arrowBlue)"></path>
-					<path d="M632,210 L658,180" class="arrow-add" marker-end="url(#arrowGreen)"></path>
-					<path d="M682,170 L705,155" class="arrow-add" marker-end="url(#arrowGreen)"></path>
-				</g>
-
-				<!-- Legend -->
-				<g style="opacity:.8">
-					<text x="50" y="370" class="label-lstm" style="font-size:10px;font-weight:600;fill:rgba(148,163,184,.9);">Legenda:</text>
-					<line x1="160" y1="375" x2="190" y2="375" class="arrow" marker-end="url(#arrowBlue)"></line>
-					<text x="200" y="380" class="label-lstm" style="font-size:9px;">Dados</text>
-
-					<line x1="300" y1="375" x2="330" y2="375" class="arrow-mult" marker-end="url(#arrowRed)"></line>
-					<text x="340" y="380" class="label-lstm" style="font-size:9px;">Multiplicação</text>
-
-					<line x1="480" y1="375" x2="510" y2="375" class="arrow-add" marker-end="url(#arrowGreen)"></line>
-					<text x="520" y="380" class="label-lstm" style="font-size:9px;">Adição</text>
-				</g>
-			</svg>
+  <!-- ═══════════════════════════════════ -->
+  <!-- LEGENDA                             -->
+  <!-- ═══════════════════════════════════ -->
+  <rect x="8" y="277" width="742" height="24" rx="5" fill="rgba(15,23,42,.5)" stroke="rgba(51,65,85,.4)" stroke-width="1"/>
+  <text x="20" y="292" font-size="8.5" font-weight="700" fill="rgba(148,163,184,.9)" font-family="sans-serif">Equações:</text>
+  <text x="88" y="292" font-size="8.5" fill="rgba(148,163,184,.8)" font-family="monospace">c_t = f_t⊙c_{t-1} + i_t⊙C̃_t</text>
+  <text x="320" y="292" font-size="8.5" fill="rgba(148,163,184,.8)" font-family="monospace">h_t = o_t⊙tanh(c_t)</text>
+  <text x="510" y="292" font-size="8" fill="rgba(148,163,184,.6)" font-family="sans-serif">σ = sigmoid · ⊙ = produto elementwise</text>
+</svg>
 		</div>
 
 		<h3>Por que LSTM Resolve Vanishing Gradient</h3>
@@ -760,57 +813,104 @@
 
 		<!-- GRU vs LSTM Diagram -->
 		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
-			<svg viewBox="0 0 760 200" width="100%" style="max-width:760px;min-height:175px;">
+			<svg viewBox="0 0 860 320" width="100%" style="min-height:300px;">
 				<defs>
-					<marker id="a8gru" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-						<path d="M0,0 L0,6 L7,3 z" fill="rgba(129,140,248,.8)"/>
+					<marker id="a8gru" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,6 L9,3 z" fill="rgba(129,140,248,.85)"/>
+					</marker>
+					<marker id="a8grub" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,6 L9,3 z" fill="rgba(56,189,248,.85)"/>
+					</marker>
+					<marker id="a8grug" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,6 L9,3 z" fill="rgba(52,211,153,.85)"/>
+					</marker>
+					<marker id="a8gruy" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,6 L9,3 z" fill="rgba(251,191,36,.85)"/>
+					</marker>
+					<marker id="a8gruo" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+						<path d="M0,0 L0,6 L9,3 z" fill="rgba(251,146,60,.85)"/>
 					</marker>
 				</defs>
 
-				<!-- GRU Cell -->
-				<text x="185" y="17" font-size="11" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="700">GRU Cell</text>
+				<!-- Title -->
+				<text x="230" y="22" font-size="13" fill="rgba(129,140,248,.95)" text-anchor="middle" font-weight="700">GRU Cell — Fluxo de Dados</text>
 
-				<!-- x_t input -->
-				<line x1="80" y1="160" x2="80" y2="145" stroke="rgba(56,189,248,.6)" stroke-width="1.5" marker-end="url(#a8gru)"/>
-				<text x="80" y="172" font-size="9" fill="rgba(56,189,248,.8)" text-anchor="middle">x_t</text>
+				<!-- ── INPUTS ── -->
+				<!-- h_{t-1} from left -->
+				<text x="18" y="172" font-size="11" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="600">h</text>
+				<text x="26" y="178" font-size="8" fill="rgba(52,211,153,.7)">t-1</text>
+				<line x1="38" y1="170" x2="72" y2="170" stroke="rgba(52,211,153,.7)" stroke-width="2" marker-end="url(#a8grug)"/>
 
-				<!-- h_t-1 input -->
-				<line x1="20" y1="100" x2="58" y2="100" stroke="rgba(52,211,153,.6)" stroke-width="1.5" marker-end="url(#a8gru)"/>
-				<text x="10" y="103" font-size="9" fill="rgba(52,211,153,.8)" text-anchor="middle">h_{t-1}</text>
+				<!-- x_t from bottom -->
+				<text x="110" y="298" font-size="11" fill="rgba(56,189,248,.9)" text-anchor="middle" font-weight="600">x_t</text>
+				<line x1="110" y1="288" x2="110" y2="252" stroke="rgba(56,189,248,.7)" stroke-width="2" marker-end="url(#a8grub)"/>
 
-				<!-- Reset gate block -->
-				<rect x="62" y="30" width="70" height="30" rx="6" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.6)" stroke-width="1.5"/>
-				<text x="97" y="49" font-size="9.5" fill="rgba(129,140,248,.9)" text-anchor="middle" font-weight="600">Reset r_t</text>
-				<text x="97" y="75" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">σ</text>
+				<!-- ── RESET GATE ── -->
+				<rect x="75" y="55" width="110" height="52" rx="8" fill="rgba(129,140,248,.15)" stroke="rgba(129,140,248,.7)" stroke-width="2"/>
+				<text x="130" y="78" font-size="12" fill="rgba(129,140,248,.95)" text-anchor="middle" font-weight="700">Reset Gate</text>
+				<text x="130" y="96" font-size="11" fill="rgba(148,163,184,.8)" text-anchor="middle">r_t = σ(…)</text>
+				<!-- h_{t-1} → Reset -->
+				<path d="M75,170 L55,170 L55,81 L74,81" stroke="rgba(52,211,153,.55)" stroke-width="1.5" fill="none" marker-end="url(#a8grug)"/>
+				<!-- x_t → Reset -->
+				<path d="M110,250 L110,200 L110,108" stroke="rgba(56,189,248,.45)" stroke-width="1.5" fill="none"/>
+				<line x1="110" y1="108" x2="110" y2="110" stroke="rgba(56,189,248,.45)" stroke-width="1.5" marker-end="url(#a8grub)"/>
 
-				<!-- Update gate block -->
-				<rect x="152" y="30" width="70" height="30" rx="6" fill="rgba(251,146,60,.15)" stroke="rgba(251,146,60,.6)" stroke-width="1.5"/>
-				<text x="187" y="49" font-size="9.5" fill="rgba(251,146,60,.9)" text-anchor="middle" font-weight="600">Update z_t</text>
-				<text x="187" y="75" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">σ</text>
+				<!-- ── UPDATE GATE ── -->
+				<rect x="200" y="55" width="110" height="52" rx="8" fill="rgba(251,146,60,.15)" stroke="rgba(251,146,60,.7)" stroke-width="2"/>
+				<text x="255" y="78" font-size="12" fill="rgba(251,146,60,.95)" text-anchor="middle" font-weight="700">Update Gate</text>
+				<text x="255" y="96" font-size="11" fill="rgba(148,163,184,.8)" text-anchor="middle">z_t = σ(…)</text>
+				<!-- h_{t-1} → Update -->
+				<path d="M75,170 L55,170 L55,50 L195,50 L195,81 L199,81" stroke="rgba(52,211,153,.45)" stroke-width="1.5" fill="none" marker-end="url(#a8grug)"/>
+				<!-- x_t → Update -->
+				<path d="M230,250 L230,108" stroke="rgba(56,189,248,.45)" stroke-width="1.5" fill="none" marker-end="url(#a8grub)"/>
 
-				<!-- Candidate block -->
-				<rect x="62" y="105" width="70" height="30" rx="6" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.6)" stroke-width="1.5"/>
-				<text x="97" y="120" font-size="9" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="600">h̃_t = tanh</text>
-				<text x="97" y="131" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">(r_t ⊙ h_{t-1}, x_t)</text>
+				<!-- ── CANDIDATE h̃_t ── -->
+				<rect x="75" y="185" width="110" height="60" rx="8" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
+				<text x="130" y="208" font-size="12" fill="rgba(52,211,153,.95)" text-anchor="middle" font-weight="700">h̃_t = tanh</text>
+				<text x="130" y="226" font-size="10" fill="rgba(148,163,184,.75)" text-anchor="middle">(r_t ⊙ h_{t-1}, x_t)</text>
+				<!-- Reset → Candidate -->
+				<line x1="130" y1="108" x2="130" y2="184" stroke="rgba(129,140,248,.6)" stroke-width="2" marker-end="url(#a8gru)"/>
+				<!-- h_{t-1} → Candidate -->
+				<line x1="76" y1="170" x2="76" y2="184" stroke="rgba(52,211,153,.6)" stroke-width="1.5" marker-end="url(#a8grug)"/>
 
-				<!-- Interpolation block -->
-				<rect x="260" y="75" width="100" height="40" rx="8" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.6)" stroke-width="1.5"/>
-				<text x="310" y="91" font-size="9.5" fill="rgba(251,191,36,.95)" text-anchor="middle" font-weight="700">h_t = interpolação</text>
-				<text x="310" y="104" font-size="8.5" fill="rgba(148,163,184,.7)" text-anchor="middle">(1-z)⊙h_{t-1} + z⊙h̃_t</text>
+				<!-- ── INTERPOLATION ── -->
+				<rect x="340" y="140" width="140" height="60" rx="10" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.7)" stroke-width="2"/>
+				<text x="410" y="163" font-size="12" fill="rgba(251,191,36,.95)" text-anchor="middle" font-weight="700">h_t = interp.</text>
+				<text x="410" y="181" font-size="10" fill="rgba(148,163,184,.8)" text-anchor="middle">(1-z)⊙h_{t-1} + z⊙h̃_t</text>
+				<!-- Update → Interpolation -->
+				<path d="M255,108 L255,170 L339,170" stroke="rgba(251,146,60,.6)" stroke-width="2" fill="none" marker-end="url(#a8gruo)"/>
+				<!-- Candidate → Interpolation -->
+				<path d="M186,215 L260,215 L260,190 L339,190" stroke="rgba(52,211,153,.6)" stroke-width="2" fill="none" marker-end="url(#a8grug)"/>
+				<!-- h_{t-1} → Interpolation (direct) -->
+				<path d="M38,170 L38,40 L320,40 L320,170 L339,170" stroke="rgba(52,211,153,.35)" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#a8grug)"/>
 
-				<!-- Output -->
-				<line x1="362" y1="95" x2="400" y2="95" stroke="rgba(251,191,36,.7)" stroke-width="1.5" marker-end="url(#a8gru)"/>
-				<rect x="403" y="78" width="60" height="34" rx="7" fill="rgba(52,211,153,.12)" stroke="rgba(52,211,153,.5)" stroke-width="1.5"/>
-				<text x="433" y="95" font-size="10" fill="rgba(52,211,153,.9)" text-anchor="middle" font-weight="600">h_t</text>
-				<text x="433" y="107" font-size="8.5" fill="rgba(148,163,184,.6)" text-anchor="middle">output</text>
+				<!-- ── OUTPUT h_t ── -->
+				<rect x="510" y="148" width="90" height="52" rx="10" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
+				<text x="555" y="172" font-size="13" fill="rgba(52,211,153,.95)" text-anchor="middle" font-weight="700">h_t</text>
+				<text x="555" y="190" font-size="10" fill="rgba(148,163,184,.7)" text-anchor="middle">output</text>
+				<!-- Interp → Output -->
+				<line x1="481" y1="170" x2="509" y2="170" stroke="rgba(251,191,36,.8)" stroke-width="2.5" marker-end="url(#a8gruy)"/>
 
-				<!-- Annotation: only 2 gates! -->
-				<rect x="490" y="55" width="255" height="90" rx="8" fill="rgba(15,23,42,.5)" stroke="rgba(51,65,85,.5)" stroke-width="1"/>
-				<text x="617" y="75" font-size="10" fill="rgba(251,191,36,.9)" text-anchor="middle" font-weight="700">GRU vs LSTM</text>
-				<text x="502" y="95" font-size="9" fill="rgba(226,232,240,.8)">• LSTM: 3 gates, cell state separado</text>
-				<text x="502" y="111" font-size="9" fill="rgba(226,232,240,.8)">• GRU:  2 gates, sem cell state</text>
-				<text x="502" y="127" font-size="9" fill="rgba(52,211,153,.85)">• GRU ≈ 25% menos parâmetros</text>
-				<text x="502" y="143" font-size="9" fill="rgba(56,189,248,.85)">• Performance similar ao LSTM</text>
+				<!-- ── COMPARISON BOX ── -->
+				<rect x="625" y="60" width="220" height="175" rx="10" fill="rgba(15,23,42,.6)" stroke="rgba(51,65,85,.7)" stroke-width="1.5"/>
+				<text x="735" y="85" font-size="12" fill="rgba(251,191,36,.95)" text-anchor="middle" font-weight="700">GRU vs LSTM</text>
+				<line x1="635" y1="93" x2="835" y2="93" stroke="rgba(51,65,85,.6)" stroke-width="1"/>
+				<text x="637" y="114" font-size="11" fill="rgba(226,232,240,.85)">LSTM: 3 gates + cell state c_t</text>
+				<text x="637" y="134" font-size="11" fill="rgba(226,232,240,.85)">GRU: 2 gates, sem cell state</text>
+				<text x="637" y="158" font-size="11" fill="rgba(52,211,153,.9)" font-weight="600">✓ GRU ≈ 25% menos parâmetros</text>
+				<text x="637" y="178" font-size="11" fill="rgba(56,189,248,.9)" font-weight="600">✓ Performance similar ao LSTM</text>
+				<text x="637" y="200" font-size="10" fill="rgba(148,163,184,.7)">Prefira GRU com dados limitados</text>
+				<text x="637" y="218" font-size="10" fill="rgba(148,163,184,.7)">LSTM para sequências muito longas</text>
+
+				<!-- ── LEGEND ── -->
+				<line x1="75" y1="292" x2="110" y2="292" stroke="rgba(129,140,248,.8)" stroke-width="2"/>
+				<text x="116" y="296" font-size="10" fill="rgba(226,232,240,.75)">Reset gate</text>
+				<line x1="200" y1="292" x2="235" y2="292" stroke="rgba(251,146,60,.8)" stroke-width="2"/>
+				<text x="241" y="296" font-size="10" fill="rgba(226,232,240,.75)">Update gate</text>
+				<line x1="340" y1="292" x2="375" y2="292" stroke="rgba(52,211,153,.8)" stroke-width="2"/>
+				<text x="381" y="296" font-size="10" fill="rgba(226,232,240,.75)">Candidato / saída</text>
+				<line x1="490" y1="292" x2="525" y2="292" stroke="rgba(52,211,153,.4)" stroke-width="1.5" stroke-dasharray="5,3"/>
+				<text x="531" y="296" font-size="10" fill="rgba(226,232,240,.75)">Skip (h direto)</text>
 			</svg>
 		</div>
 
@@ -900,6 +1000,149 @@
 			</div>
 		</div>
 
+		<!-- ==================== SECTION: ConvLSTM ==================== -->
+		<div class="section-label">🌐 ConvLSTM — LSTM para Dados Espaciais</div>
+
+		<div class="alert ab"><span class="ai">💡</span><div><strong>Motivação:</strong> LSTM padrão opera sobre vetores 1D. E se a sequência for <em>espacial</em> — como vídeo (sequência de frames), radar meteorológico, ou dados 3D volumétricos? O ConvLSTM substitui as multiplicações matriciais internas por <strong>convoluções</strong>, mantendo a dimensão espacial.</div></div>
+
+		<div class="grid g2">
+		<div>
+			<h3>LSTM vs ConvLSTM</h3>
+			<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin:.5rem 0;">
+				<div style="font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;">LSTM Padrão — opera em vetores</div>
+				<div style="font-family:'Courier New',monospace;font-size:.82rem;color:var(--accent3);line-height:1.9;">
+					f<sub>t</sub> = σ(W<sub>f</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>f</sub>)<br>
+					i<sub>t</sub> = σ(W<sub>i</sub> · [h<sub>t-1</sub>, x<sub>t</sub>] + b<sub>i</sub>)
+				</div>
+				<div style="font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin:.75rem 0 .5rem;">ConvLSTM — substitui "·" por "*" (convolução)</div>
+				<div style="font-family:'Courier New',monospace;font-size:.82rem;color:var(--accent);line-height:1.9;">
+					f<sub>t</sub> = σ(W<sub>f</sub> <strong style="color:var(--warn);">★</strong> [H<sub>t-1</sub>, X<sub>t</sub>] + b<sub>f</sub>)<br>
+					i<sub>t</sub> = σ(W<sub>i</sub> <strong style="color:var(--warn);">★</strong> [H<sub>t-1</sub>, X<sub>t</sub>] + b<sub>i</sub>)
+				</div>
+				<div style="font-size:.75rem;color:var(--muted);margin-top:.5rem;"><strong style="color:var(--warn);">★</strong> = convolução 2D (em vez de produto matricial)</div>
+			</div>
+			<div class="alert ab" style="margin-top:.5rem;"><span class="ai">🔑</span><div style="font-size:.82rem;"><strong>Diferença chave:</strong> x<sub>t</sub> e h<sub>t</sub> são <strong>tensores 3D</strong> (H×W×C) em vez de vetores. Os pesos W são <strong>filtros convolucionais</strong> em vez de matrizes. A localidade espacial é preservada em todos os gates.</div></div>
+		</div>
+		<div>
+			<h3>Quando Usar</h3>
+			<div style="display:flex;flex-direction:column;gap:.6rem;">
+				<div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.85rem;border-left:3px solid var(--accent);">
+					<strong style="color:var(--accent)">🌧️ Previsão de Precipitação</strong>
+					<p style="font-size:.83rem;margin:.3rem 0 0;">Radar meteorológico = sequência de mapas 2D. ConvLSTM aprende como nuvens se movem e evoluem no espaço ao longo do tempo.</p>
+				</div>
+				<div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.85rem;border-left:3px solid var(--accent2);">
+					<strong style="color:var(--accent2)">🎬 Análise de Vídeo</strong>
+					<p style="font-size:.83rem;margin:.3rem 0 0;">Cada frame é um tensor 3D. ConvLSTM captura tanto <em>padrões espaciais</em> (o que está onde) quanto <em>padrões temporais</em> (como as coisas mudam).</p>
+				</div>
+				<div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.85rem;border-left:3px solid var(--accent3);">
+					<strong style="color:var(--accent3)">🧠 Dados Volumétricos</strong>
+					<p style="font-size:.83rem;margin:.3rem 0 0;">Dados médicos 3D (fMRI, CT com dimensão temporal). ConvGRU é a variante simplificada, com 2 gates em vez de 3.</p>
+				</div>
+			</div>
+		</div>
+		</div>
+
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
+			<!-- ConvLSTM unrolled: frames enter from below (↑), states flow horizontally →
+			     Cells at y=22-112 | Frames at y=135-193 | Output right of cell t+1 -->
+			<svg viewBox="0 0 780 230" width="100%" style="min-height:215px;">
+			  <defs>
+			    <marker id="arrowCL"  markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
+			      <path d="M0,0 L0,5 L7,2.5 z" fill="rgba(56,189,248,.85)"/>
+			    </marker>
+			    <marker id="arrowCL2" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto" markerUnits="strokeWidth">
+			      <path d="M0,0 L0,5 L7,2.5 z" fill="rgba(52,211,153,.85)"/>
+			    </marker>
+			    <marker id="arrowCLup" markerWidth="6" markerHeight="8" refX="3" refY="0" orient="270" markerUnits="strokeWidth">
+			      <path d="M0,0 L6,0 L3,8 z" fill="rgba(56,189,248,.7)"/>
+			    </marker>
+			  </defs>
+
+			  <!-- Title -->
+			  <text x="390" y="16" font-size="12" font-weight="700" fill="rgba(56,189,248,.9)" text-anchor="middle">ConvLSTM — Sequência de Frames Espaciais</text>
+
+			  <!-- ── Cell t-1 (x=60-190) ── -->
+			  <rect x="60" y="22" width="130" height="90" rx="8" fill="rgba(129,140,248,.12)" stroke="rgba(129,140,248,.65)" stroke-width="2"/>
+			  <text x="125" y="42" font-size="10" font-weight="700" fill="rgba(226,232,240,.9)" text-anchor="middle">ConvLSTM</text>
+			  <text x="125" y="57" font-size="9" fill="rgba(148,163,184,.8)" text-anchor="middle">t-1</text>
+			  <rect x="70"  y="64" width="47" height="17" rx="3" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.4)" stroke-width="1"/>
+			  <text x="93"  y="76" font-size="8" fill="rgba(52,211,153,.9)" text-anchor="middle">C<tspan font-size="6">t-1</tspan></text>
+			  <rect x="126" y="64" width="47" height="17" rx="3" fill="rgba(56,189,248,.15)" stroke="rgba(56,189,248,.4)" stroke-width="1"/>
+			  <text x="150" y="76" font-size="8" fill="rgba(56,189,248,.9)" text-anchor="middle">H<tspan font-size="6">t-1</tspan></text>
+			  <text x="125" y="107" font-size="8" fill="rgba(129,140,248,.7)" text-anchor="middle">★ conv 2D</text>
+
+			  <!-- State arrows: cell t-1 → cell t -->
+			  <line x1="190" y1="60" x2="278" y2="60" stroke="rgba(56,189,248,.7)"  stroke-width="1.8" marker-end="url(#arrowCL)"/>
+			  <line x1="190" y1="76" x2="278" y2="76" stroke="rgba(52,211,153,.7)" stroke-width="1.8" marker-end="url(#arrowCL2)"/>
+			  <text x="234" y="54" font-size="7" fill="rgba(56,189,248,.65)"  text-anchor="middle">H</text>
+			  <text x="234" y="88" font-size="7" fill="rgba(52,211,153,.65)" text-anchor="middle">C</text>
+
+			  <!-- ── Cell t (x=280-410) ── -->
+			  <rect x="280" y="22" width="130" height="90" rx="8" fill="rgba(129,140,248,.12)" stroke="rgba(129,140,248,.65)" stroke-width="2"/>
+			  <text x="345" y="42" font-size="10" font-weight="700" fill="rgba(226,232,240,.9)" text-anchor="middle">ConvLSTM</text>
+			  <text x="345" y="57" font-size="9" fill="rgba(148,163,184,.8)" text-anchor="middle">t</text>
+			  <rect x="290" y="64" width="47" height="17" rx="3" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.4)" stroke-width="1"/>
+			  <text x="313" y="76" font-size="8" fill="rgba(52,211,153,.9)" text-anchor="middle">C<tspan font-size="6">t</tspan></text>
+			  <rect x="346" y="64" width="47" height="17" rx="3" fill="rgba(56,189,248,.15)" stroke="rgba(56,189,248,.4)" stroke-width="1"/>
+			  <text x="369" y="76" font-size="8" fill="rgba(56,189,248,.9)" text-anchor="middle">H<tspan font-size="6">t</tspan></text>
+			  <text x="345" y="107" font-size="8" fill="rgba(129,140,248,.7)" text-anchor="middle">★ conv 2D</text>
+
+			  <!-- State arrows: cell t → cell t+1 -->
+			  <line x1="410" y1="60" x2="498" y2="60" stroke="rgba(56,189,248,.7)"  stroke-width="1.8" marker-end="url(#arrowCL)"/>
+			  <line x1="410" y1="76" x2="498" y2="76" stroke="rgba(52,211,153,.7)" stroke-width="1.8" marker-end="url(#arrowCL2)"/>
+			  <text x="454" y="54" font-size="7" fill="rgba(56,189,248,.65)"  text-anchor="middle">H</text>
+			  <text x="454" y="88" font-size="7" fill="rgba(52,211,153,.65)" text-anchor="middle">C</text>
+
+			  <!-- ── Cell t+1 (x=500-630) ── -->
+			  <rect x="500" y="22" width="130" height="90" rx="8" fill="rgba(129,140,248,.12)" stroke="rgba(129,140,248,.65)" stroke-width="2"/>
+			  <text x="565" y="42" font-size="10" font-weight="700" fill="rgba(226,232,240,.9)" text-anchor="middle">ConvLSTM</text>
+			  <text x="565" y="57" font-size="9" fill="rgba(148,163,184,.8)" text-anchor="middle">t+1</text>
+			  <rect x="510" y="64" width="47" height="17" rx="3" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.4)" stroke-width="1"/>
+			  <text x="533" y="76" font-size="8" fill="rgba(52,211,153,.9)" text-anchor="middle">C<tspan font-size="6">t+1</tspan></text>
+			  <rect x="566" y="64" width="47" height="17" rx="3" fill="rgba(56,189,248,.15)" stroke="rgba(56,189,248,.4)" stroke-width="1"/>
+			  <text x="589" y="76" font-size="8" fill="rgba(56,189,248,.9)" text-anchor="middle">H<tspan font-size="6">t+1</tspan></text>
+			  <text x="565" y="107" font-size="8" fill="rgba(129,140,248,.7)" text-anchor="middle">★ conv 2D</text>
+
+			  <!-- Output arrow + output box -->
+			  <line x1="630" y1="67" x2="655" y2="67" stroke="rgba(52,211,153,.8)" stroke-width="2" marker-end="url(#arrowCL2)"/>
+			  <rect x="657" y="38" width="90" height="58" rx="6" fill="rgba(52,211,153,.1)" stroke="rgba(52,211,153,.55)" stroke-width="1.5"/>
+			  <text x="702" y="61" font-size="9" font-weight="700" fill="rgba(226,232,240,.9)" text-anchor="middle">Ŷ</text>
+			  <text x="702" y="74" font-size="8" fill="rgba(148,163,184,.7)" text-anchor="middle">H×W×C</text>
+			  <text x="702" y="87" font-size="8" fill="rgba(52,211,153,.8)" text-anchor="middle">mapa espacial</text>
+
+			  <!-- ── Input frames below cells, arrow pointing UP into cell ── -->
+			  <!-- Frame t-1 (center x=125) -->
+			  <line x1="125" y1="134" x2="125" y2="114" stroke="rgba(56,189,248,.65)" stroke-width="1.5" marker-end="url(#arrowCLup)"/>
+			  <rect x="82" y="136" width="85" height="58" rx="5" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>
+			  <text x="125" y="155" font-size="9" fill="rgba(148,163,184,.8)" text-anchor="middle">X<tspan font-size="7">t-1</tspan></text>
+			  <text x="125" y="167" font-size="8" fill="rgba(148,163,184,.55)" text-anchor="middle">H×W×C</text>
+			  <text x="125" y="186" font-size="8" fill="rgba(56,189,248,.7)" text-anchor="middle">frame t-1</text>
+
+			  <!-- Frame t (center x=345) -->
+			  <line x1="345" y1="134" x2="345" y2="114" stroke="rgba(56,189,248,.65)" stroke-width="1.5" marker-end="url(#arrowCLup)"/>
+			  <rect x="302" y="136" width="85" height="58" rx="5" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>
+			  <text x="345" y="155" font-size="9" fill="rgba(148,163,184,.8)" text-anchor="middle">X<tspan font-size="7">t</tspan></text>
+			  <text x="345" y="167" font-size="8" fill="rgba(148,163,184,.55)" text-anchor="middle">H×W×C</text>
+			  <text x="345" y="186" font-size="8" fill="rgba(56,189,248,.7)" text-anchor="middle">frame t</text>
+
+			  <!-- Frame t+1 (center x=565) -->
+			  <line x1="565" y1="134" x2="565" y2="114" stroke="rgba(56,189,248,.65)" stroke-width="1.5" marker-end="url(#arrowCLup)"/>
+			  <rect x="522" y="136" width="85" height="58" rx="5" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>
+			  <text x="565" y="155" font-size="9" fill="rgba(148,163,184,.8)" text-anchor="middle">X<tspan font-size="7">t+1</tspan></text>
+			  <text x="565" y="167" font-size="8" fill="rgba(148,163,184,.55)" text-anchor="middle">H×W×C</text>
+			  <text x="565" y="186" font-size="8" fill="rgba(56,189,248,.7)" text-anchor="middle">frame t+1</text>
+
+			  <!-- Legend row -->
+			  <line x1="8"   y1="217" x2="26"  y2="217" stroke="rgba(56,189,248,.7)"  stroke-width="2"/>
+			  <text x="30"  y="221" font-size="8" fill="rgba(226,232,240,.65)">Hidden state H_t</text>
+			  <line x1="155" y1="217" x2="173" y2="217" stroke="rgba(52,211,153,.7)" stroke-width="2"/>
+			  <text x="177" y="221" font-size="8" fill="rgba(226,232,240,.65)">Cell state C_t</text>
+			  <text x="320" y="221" font-size="8" fill="rgba(129,140,248,.65)">★ = convolução 2D em todos os gates</text>
+			</svg>
+		</div>
+
+		<div class="alert ab"><span class="ai">📌</span><div><strong>ConvGRU:</strong> Variante simplificada com apenas 2 gates (update e reset), sem cell state separado. Mesma ideia do GRU vs LSTM: menos parâmetros, comportamento similar. Usado quando recursos computacionais são limitados ou sequências não muito longas.</div></div>
+
 		<!-- ==================== CLOSING BLOCK ==================== -->
 		<div class="section-label">📋 Resumo do Módulo</div>
 
@@ -911,6 +1154,7 @@
 				<li>LSTM resolve vanishing gradient com cell state que flui via adição (derivada ≈ 1), controlado por 3 gates: forget, input e output.</li>
 				<li>GRU simplifica LSTM para 2 gates (update e reset), sem cell state separado; ~25% menos parâmetros com desempenho similar.</li>
 				<li>Para dependências longas (&gt;20 passos), use LSTM ou GRU. Para datasets pequenos ou recursos limitados, GRU é preferível. RNN simples apenas para sequências curtas.</li>
+				<li><strong>ConvLSTM</strong> substitui as multiplicações matriciais internas do LSTM por convoluções 2D, preservando a estrutura espacial — ideal para vídeos, radar meteorológico e dados volumétricos 3D.</li>
 			</ol>
 		</div>
 

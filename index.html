@@ -167,9 +167,89 @@
   /* ── FOOTER ── */
   footer { text-align: center; padding: 1.8rem; color: var(--muted); font-size: .76rem; border-top: 1px solid var(--border); }
 
+  /* ── MODE SWITCHER ── */
+  .mode-switcher {
+    background: linear-gradient(90deg, rgba(129,140,248,.08) 0%, rgba(56,189,248,.06) 100%);
+    border-bottom: 1px solid rgba(129,140,248,.25);
+    padding: .85rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; flex-wrap: wrap;
+  }
+  .mode-label {
+    font-size: .78rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .1em; white-space: nowrap;
+  }
+  .mode-options { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+  .mode-btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    text-decoration: none; border-radius: .55rem;
+    font-size: .82rem; font-weight: 600;
+    padding: .5rem 1.1rem; border: 1.5px solid;
+    transition: all .2s; white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: rgba(56,189,248,.1); border-color: rgba(56,189,248,.35);
+    color: var(--accent); cursor: default;
+  }
+  .mode-btn.mobile {
+    background: rgba(129,140,248,.15); border-color: rgba(129,140,248,.5);
+    color: var(--accent2);
+  }
+  .mode-btn.mobile:hover {
+    background: rgba(129,140,248,.28); border-color: var(--accent2);
+    transform: translateY(-1px); box-shadow: 0 4px 14px rgba(129,140,248,.2);
+  }
+  .mode-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+
+  /* ── STUDY PROGRESS CHECKLIST ── */
+  .study-checklist {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 1.8rem 2rem; margin-top: 2.5rem;
+  }
+  .study-checklist > h2 {
+    font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .9rem;
+  }
+  .study-progress-bar {
+    height: 7px; background: var(--card); border-radius: 4px; overflow: hidden; margin-bottom: .45rem;
+  }
+  .study-progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent3) 0%, var(--accent) 100%);
+    border-radius: 4px; transition: width .4s ease;
+  }
+  .study-checklist-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: .7rem; margin-top: 1.2rem;
+  }
+  .study-item {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .7rem 1rem; border-radius: .6rem;
+    background: var(--card); border: 1.5px solid var(--border);
+    cursor: pointer; transition: all .2s; user-select: none;
+  }
+  .study-item:hover { border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.04); }
+  .study-item.checked { border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.08); }
+  .study-item-check {
+    width: 20px; height: 20px; border: 2px solid var(--border);
+    border-radius: 4px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .72rem; font-weight: 700; color: transparent; transition: all .2s;
+  }
+  .study-item.checked .study-item-check {
+    background: var(--accent3); border-color: var(--accent3); color: var(--bg);
+  }
+  .study-item-label { font-size: .84rem; flex: 1; line-height: 1.3; }
+  .study-item.checked .study-item-label { color: var(--muted); }
+  .study-item-badge {
+    font-size: .7rem; font-weight: 700; padding: .2rem .55rem;
+    border-radius: .3rem; flex-shrink: 0; background: rgba(255,255,255,.06);
+  }
+
   @media (max-width: 600px) {
     .modules-grid { grid-template-columns: 1fr; }
     .cheat-grid { grid-template-columns: 1fr 1fr; }
+    .mode-switcher { padding: .75rem 1rem; gap: .7rem; }
+    .study-checklist-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -200,6 +280,16 @@
     <div class="stat"><div class="stat-num">Goodfellow</div><div class="stat-label">Bibliografia</div></div>
   </div>
 </header>
+
+<!-- MODE SWITCHER -->
+<div class="mode-switcher">
+  <span class="mode-label">Escolha seu modo de estudo</span>
+  <div class="mode-options">
+    <span class="mode-btn active">🖥️ Desktop — versão completa</span>
+    <div class="mode-divider"></div>
+    <a href="dl_mobile.html" class="mode-btn mobile">📱 Versão Mobile — estudo rápido</a>
+  </div>
+</div>
 
 <main>
 
@@ -556,7 +646,7 @@
         <div class="mod-title">Redes Recorrentes (RNN)</div>
       </div>
     </div>
-    <div class="mod-desc">Motivação para sequências, hidden state, compartilhamento de parâmetros, variantes (many-to-many, one-to-many, many-to-one), BPTT e LSTM.</div>
+    <div class="mod-desc">Motivação para sequências, hidden state, compartilhamento de parâmetros, variantes (many-to-many, one-to-many, many-to-one), BPTT, LSTM, GRU e RNNs bidirecionais.</div>
     <div class="mod-tags">
       <span class="tag">🔥 Crítico</span>
       <span class="tag">Hidden State</span>
@@ -702,11 +792,89 @@
   </div>
 </div>
 
+<!-- MÓDULOS ESTUDADOS -->
+<div class="study-checklist">
+  <h2>✅ Módulos Estudados — Marque seu Progresso</h2>
+  <div class="study-progress-bar">
+    <div class="study-progress-fill" id="desktopProgressFill"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:.3rem 0 0">
+    <span style="font-size:.78rem;color:var(--muted)">Clique para marcar os módulos que você já estudou · progresso sincronizado com a versão mobile</span>
+    <span style="font-size:.85rem;font-weight:700;color:var(--accent3)" id="desktopProgressCount">0 / 10</span>
+  </div>
+  <div class="study-checklist-grid" id="desktopModuleChecklist"></div>
+</div>
+
 </main>
 
 <footer>
   ELE2346 Deep Learning · PUC-Rio · Prof. Patrick Happ · Adaptado de Raul Feitosa<br>
   Referência: Goodfellow, Bengio, Courville — <em>Deep Learning</em> (MIT Press, 2016)
 </footer>
+<script>
+(function() {
+  const DL_MODULES = [
+    {badge:'M0', label:'Pré-Requisitos & Fundamentos',   color:'#fbbf24'},
+    {badge:'M1', label:'Introdução ao Deep Learning',    color:'#38bdf8'},
+    {badge:'M2', label:'Redes Convolucionais (CNN)',      color:'#818cf8'},
+    {badge:'M3', label:'Treinamento CNN',                color:'#34d399'},
+    {badge:'M4', label:'Generalização & Regularização',  color:'#f87171'},
+    {badge:'M5', label:'Algoritmos de Otimização',       color:'#fb923c'},
+    {badge:'M6', label:'Arquiteturas CNN Famosas',       color:'#818cf8'},
+    {badge:'M7', label:'Segmentação Semântica',          color:'#38bdf8'},
+    {badge:'M8', label:'Redes Recorrentes (RNN)',        color:'#fbbf24'},
+    {badge:'M9', label:'Detecção de Objetos & YOLO',     color:'#34d399'},
+  ];
+
+  function renderChecklist() {
+    const grid = document.getElementById('desktopModuleChecklist');
+    if (!grid) return;
+    grid.innerHTML = DL_MODULES.map((m, i) => `
+      <div class="study-item" data-sidx="${i}" onclick="toggleStudyItem(${i})">
+        <div class="study-item-check">✓</div>
+        <div class="study-item-label">${m.label}</div>
+        <span class="study-item-badge" style="color:${m.color}">${m.badge}</span>
+      </div>
+    `).join('');
+  }
+
+  window.toggleStudyItem = function(idx) {
+    const item = document.querySelector(`[data-sidx="${idx}"]`);
+    if (!item) return;
+    item.classList.toggle('checked');
+    saveProgress();
+    updateBar();
+  };
+
+  function updateBar() {
+    const items = document.querySelectorAll('.study-item');
+    const checked = document.querySelectorAll('.study-item.checked').length;
+    const pct = items.length ? (checked / items.length * 100) : 0;
+    document.getElementById('desktopProgressFill').style.width = pct + '%';
+    document.getElementById('desktopProgressCount').textContent = checked + ' / ' + items.length;
+  }
+
+  function saveProgress() {
+    const state = Array.from(document.querySelectorAll('.study-item')).map(
+      el => el.classList.contains('checked')
+    );
+    localStorage.setItem('dl_progress', JSON.stringify(state));
+  }
+
+  function loadProgress() {
+    const state = JSON.parse(localStorage.getItem('dl_progress') || '[]');
+    state.forEach((checked, idx) => {
+      if (checked) {
+        const item = document.querySelector(`[data-sidx="${idx}"]`);
+        if (item) item.classList.add('checked');
+      }
+    });
+    updateBar();
+  }
+
+  renderChecklist();
+  loadProgress();
+})();
+</script>
 </body>
 </html>

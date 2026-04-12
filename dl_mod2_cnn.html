@@ -7,67 +7,92 @@
 	<style>
 		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
 		*{box-sizing:border-box;margin:0;padding:0;}
-		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
-		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
-		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
-		.back-btn:hover{color:var(--accent2);border-color:var(--accent2);}
-		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
-		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;}
+		.top-nav{position:sticky;top:0;background-color:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;gap:1.5rem;z-index:100;}
+		.back-btn{background:none;border:none;color:var(--accent);font-size:1.2rem;cursor:pointer;padding:.5rem;border-radius:6px;transition:background-color .2s;}
+		.back-btn:hover{background-color:var(--card);}
+		.nav-title{font-size:.875rem;font-weight:600;color:var(--accent2);letter-spacing:.05em;}
+		.nav-muted{font-size:.875rem;color:var(--muted);margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
-		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
-		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
-		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
-		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
-		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--accent2);}
-		h4{font-size:1rem;font-weight:600;color:var(--accent2);margin:1rem 0 .4rem;}
-		p{margin-bottom:.7rem;line-height:1.7;}
-		.grid{display:grid;gap:1.25rem;}
+		.mod-badge{display:inline-block;background-color:var(--accent2);color:var(--bg);padding:.4rem .8rem;border-radius:6px;font-size:.75rem;font-weight:700;letter-spacing:.05em;margin-bottom:1rem;}
+		.mod-header-block{margin-bottom:3rem;}
+		.mod-header-block h1{font-size:2.5rem;font-weight:700;margin:.5rem 0 1rem;color:var(--text);line-height:1.2;}
+		.mod-header-block p{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:700px;}
+		.section-label{font-size:.875rem;font-weight:700;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin:2.5rem 0 1.5rem;display:flex;align-items:center;gap:1rem;}
+		.section-label::after{content:'';flex:1;height:1px;background-color:var(--border);}
+		h2{font-size:1.875rem;font-weight:700;margin:2rem 0 1rem;color:var(--accent2);line-height:1.3;}
+		h3{font-size:1.5rem;font-weight:600;margin:1.5rem 0 .75rem;color:var(--accent2);line-height:1.3;}
+		h4{font-size:1.125rem;font-weight:600;margin:1rem 0 .5rem;color:var(--text);}
+		p{margin-bottom:1rem;line-height:1.7;color:var(--text);}
+		ul,ol{padding-left:1.5rem;margin-bottom:1rem;}
+		li{margin-bottom:.4rem;line-height:1.7;}
+		.grid{display:grid;gap:1.5rem;margin:1.5rem 0;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
+		.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+		.card{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:transform .2s ease,box-shadow .2s ease;}
 		.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
-		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
-		.ai{font-size:1.1rem;flex-shrink:0;}
-		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
-		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
-		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
-		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
-		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
-		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
-		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
-		table{width:100%;border-collapse:collapse;}
-		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
-		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
-		tr:last-child td{border-bottom:none;}
-		tr:hover td{background:rgba(255,255,255,.02);}
-		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
-  .qa-item:hover{border-color:var(--accent2);}
-		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
-		.qa-q:hover{background:rgba(255,255,255,.03);}
-		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
-		.qa-item.open .qa-a{display:block;}
-		.qa-item.open .qa-q{color:var(--accent2);}
-		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.cb{border-top:3px solid var(--accent);}
+		.cg{border-top:3px solid var(--accent3);}
+		.co{border-top:3px solid var(--warn);}
+		.cp{border-top:3px solid var(--accent2);}
+		.cr{border-top:3px solid var(--red);}
+		.cy{border-top:3px solid var(--yellow);}
+		.alert{padding:1rem 1.5rem;border-radius:8px;margin:1.5rem 0;border-left:4px solid var(--border);display:flex;gap:.75rem;align-items:flex-start;}
+		.alert.ab,.ab{background-color:rgba(56,189,248,.1);border-left-color:var(--accent);}
+		.alert.ag,.ag{background-color:rgba(52,211,153,.1);border-left-color:var(--accent3);}
+		.alert.ao,.ao{background-color:rgba(251,146,60,.1);border-left-color:var(--warn);}
+		.alert.ar,.ar{background-color:rgba(248,113,113,.1);border-left-color:var(--red);}
+		.alert.ap,.ap{background-color:rgba(129,140,248,.1);border-left-color:var(--accent2);}
+		.alert.ay,.ay{background-color:rgba(251,191,36,.1);border-left-color:var(--yellow);}
+		.ai{font-size:1.1rem;flex-shrink:0;margin-top:.05rem;}
+		.formula{font-family:'Monaco','Menlo','Ubuntu Mono',monospace;background-color:rgba(0,0,0,.3);color:var(--accent3);padding:.5rem .8rem;border-radius:6px;font-size:.9rem;overflow-x:auto;margin:.75rem 0;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .35rem;border-radius:4px;font-family:'Monaco','Menlo','Ubuntu Mono',monospace;font-size:.88em;}
+		.table-wrap{overflow-x:auto;margin:1.5rem 0;}
+		table{width:100%;border-collapse:collapse;background-color:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+		th{background-color:rgba(129,140,248,.1);padding:1rem;text-align:left;font-weight:700;color:var(--accent2);border-bottom:1px solid var(--border);}
+		td{padding:.875rem 1rem;border-bottom:1px solid var(--border);color:var(--text);}
+		tr:hover{background-color:rgba(56,189,248,.05);}
+		.timeline{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.5rem 0;}
+		.timeline-item{position:relative;padding-left:2rem;margin-bottom:1.5rem;border-left:2px solid var(--accent2);padding-bottom:1.5rem;}
+		.timeline-item:last-child{margin-bottom:0;border-left-color:transparent;}
+		.timeline-item::before{content:'';position:absolute;left:-8px;top:0;width:12px;height:12px;border-radius:50%;background-color:var(--accent2);border:2px solid var(--surface);}
+		.timeline-item h4{color:var(--accent2);margin-bottom:.5rem;}
+		.qa-item{background-color:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:1rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+		.qa-item:hover{border-color:var(--accent2);}
+		.qa-q{padding:1.25rem 1.5rem;font-weight:600;color:var(--accent2);display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+		.qa-toggle{font-size:1.25rem;transition:transform .3s ease;}
 		.qa-item.open .qa-toggle{transform:rotate(180deg);}
-		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
-		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
-		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
-		.nav-pill:hover{border-color:var(--accent2);}
-		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-	  .summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
-  .summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
-  .summary-box h3:first-child{margin-top:0;}
-  .summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
-  .summary-box li{margin-bottom:.5rem;}
-</style>
+		.qa-a{display:none;padding:0 1.5rem 1.25rem;color:var(--text);line-height:1.7;border-top:1px solid var(--border);}
+		.qa-item.open .qa-a{display:block;}
+		.summary-box{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+		.summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;line-height:1.3;}
+		.summary-box h3:first-child{margin-top:0;}
+		.summary-box p{line-height:1.8;}
+		.summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+		.summary-box li{margin-bottom:.5rem;color:var(--text);}
+		.checklist li::before{content:'☐ ';color:var(--accent2);font-weight:700;margin-right:.5rem;}
+		.nav-pills{display:flex;justify-content:center;gap:2rem;margin:3rem 0;flex-wrap:wrap;}
+		.nav-pill{color:var(--accent);text-decoration:none;font-weight:600;transition:color .2s;padding:.5rem 1rem;}
+		.nav-pill:hover{color:var(--accent2);}
+		.tag{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:600;margin-top:.5rem;margin-right:.5rem;}
+		.tag.tg,.tg{background-color:rgba(52,211,153,.2);color:var(--accent3);}
+		.tag.tb,.tb{background-color:rgba(56,189,248,.2);color:var(--accent);}
+		.tag.to,.to{background-color:rgba(251,146,60,.2);color:var(--warn);}
+		.tag.tp,.tp{background-color:rgba(129,140,248,.2);color:var(--accent2);}
+		.tag.tr,.tr{background-color:rgba(248,113,113,.2);color:var(--red);}
+		.tag.ty,.ty{background-color:rgba(251,191,36,.2);color:var(--yellow);}
+		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;overflow-x:auto;margin-bottom:1.5rem;}
+		.timeline-svg-wrap{overflow-x:auto;margin:2rem 0;padding:1.5rem;background-color:var(--card);border-radius:12px;border:1px solid var(--border);}
+		.diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin:2rem 0;}
+		.diagram-box{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;justify-content:center;}
+		footer{text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);margin-top:3rem;}
+		@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}.mod-header-block h1{font-size:1.75rem;}.timeline-svg-wrap{overflow-x:auto;}.diagram-grid{grid-template-columns:1fr;}}
+	</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="index.html" class="back-btn">← Voltar</a>
+		<button class="back-btn" onclick="window.location.href='index.html'">← Voltar</button>
 		<span class="nav-title">ELE2346 · Módulo 2</span>
 		<span class="nav-muted">Redes Convolucionais (CNN) — Convolução, Pooling, Feature Maps</span>
 	</div>
@@ -126,6 +151,93 @@
 			<p>O mapa de características será 3×3. Se aplicarmos 32 filtros diferentes, obteremos um tensor 3×3×32 (32 feature maps).</p>
 		</div>
 
+		<!-- Multiple filters → activation volume -->
+		<div class="card" style="border-top:3px solid var(--accent2);margin-top:1rem;">
+			<h4 style="color:var(--accent2);margin-top:0;">Múltiplos Filtros → Volume de Ativação</h4>
+			<p>Uma única camada CONV tipicamente aplica <strong>K filtros diferentes</strong> sobre a mesma entrada. Cada filtro aprende a detectar um padrão diferente (bordas verticais, horizontais, texturas, etc.). O resultado é um <strong>volume 3D</strong>:</p>
+			<div class="formula" style="font-size:.85rem;margin:.75rem 0;">Entrada: H × W × D  →  K filtros  →  Saída: H' × W' × K</div>
+			<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem;">
+				<div style="flex:1;min-width:140px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2);border-radius:8px;padding:.65rem .85rem;font-size:.82rem;">
+					<strong style="color:var(--accent)">Profundidade de entrada (D)</strong><br>
+					<span style="color:var(--muted)">Canais da imagem: 3 (RGB) ou K da camada anterior</span>
+				</div>
+				<div style="flex:1;min-width:140px;background:rgba(129,140,248,.07);border:1px solid rgba(129,140,248,.2);border-radius:8px;padding:.65rem .85rem;font-size:.82rem;">
+					<strong style="color:var(--accent2)">K filtros</strong><br>
+					<span style="color:var(--muted)">Cada filtro h×w×D → produz 1 feature map H'×W'</span>
+				</div>
+				<div style="flex:1;min-width:140px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);border-radius:8px;padding:.65rem .85rem;font-size:.82rem;">
+					<strong style="color:var(--accent3)">Saída: K feature maps</strong><br>
+					<span style="color:var(--muted)">Empilhados → tensor H'×W'×K, a "nova imagem" da rede</span>
+				</div>
+			</div>
+			<div class="alert ab" style="margin-top:.75rem"><span class="ai">💡</span><div style="font-size:.82rem">Cada camada CONV <em>aumenta</em> a profundidade (K cresce) enquanto o espaço H×W <em>encolhe</em> (por stride/pooling). As camadas FC no final "achatam" esse volume em vetor para classificação.</div></div>
+		</div>
+
+		<!-- NUMERICAL CONVOLUTION EXAMPLE -->
+		<div class="section-label">🔢 Convolução Passo a Passo — Exemplo com Números Reais</div>
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem 2rem;margin:1.5rem 0;overflow-x:auto;">
+		  <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;text-align:center;">Filtro 3×3 na posição (0,0) de uma imagem 5×5 — veja <strong style="color:var(--text)">como cada valor do feature map é gerado por multiplicação + soma</strong>.</p>
+		  <div style="display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:center;justify-content:center;">
+
+		    <!-- Input 5x5 -->
+		    <div style="text-align:center;">
+		      <div style="font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Imagem Entrada (5×5)</div>
+		      <div style="display:inline-grid;grid-template-columns:repeat(5,34px);gap:2px;">
+		        <div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">1</div><div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">2</div><div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">1</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">0</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">0</div>
+		        <div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">0</div><div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">1</div><div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">2</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">1</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">0</div>
+		        <div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">0</div><div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">0</div><div style="height:34px;line-height:34px;text-align:center;background:rgba(56,189,248,.22);border:2px solid var(--accent);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent)">1</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">2</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">1</div>
+		        <div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">1</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">0</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">0</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">1</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">2</div>
+		        <div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">2</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">1</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">0</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">0</div><div style="height:34px;line-height:34px;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:.85rem;color:var(--muted)">1</div>
+		      </div>
+		      <div style="font-size:.68rem;color:var(--accent);margin-top:.4rem;">janela na posição (0,0)</div>
+		    </div>
+
+		    <div style="font-size:1.5rem;color:var(--muted);">⊗</div>
+
+		    <!-- Kernel 3x3 -->
+		    <div style="text-align:center;">
+		      <div style="font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Kernel / Filtro (3×3)</div>
+		      <div style="display:inline-grid;grid-template-columns:repeat(3,38px);gap:2px;">
+		        <div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">1</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">0</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">1</div>
+		        <div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">0</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">1</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">0</div>
+		        <div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">1</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">0</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.2);border:1.5px solid var(--accent2);border-radius:4px;font-weight:700;font-size:.85rem;color:var(--accent2)">1</div>
+		      </div>
+		      <div style="font-size:.68rem;color:var(--accent2);margin-top:.4rem;">detecta cantos/diagonais</div>
+		    </div>
+
+		    <div style="font-size:1.5rem;color:var(--muted);">=</div>
+
+		    <!-- Computation -->
+		    <div style="background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;min-width:195px;">
+		      <div style="font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem;">Mult. Elemento × Elemento</div>
+		      <div style="font-family:'Courier New',monospace;font-size:.8rem;line-height:1.9;color:var(--text);">
+		        <span style="color:var(--accent)">1</span>·<span style="color:var(--accent2)">1</span> + <span style="color:var(--accent)">2</span>·<span style="color:var(--accent2)">0</span> + <span style="color:var(--accent)">1</span>·<span style="color:var(--accent2)">1</span> = 2<br>
+		        <span style="color:var(--accent)">0</span>·<span style="color:var(--accent2)">0</span> + <span style="color:var(--accent)">1</span>·<span style="color:var(--accent2)">1</span> + <span style="color:var(--accent)">2</span>·<span style="color:var(--accent2)">0</span> = 1<br>
+		        <span style="color:var(--accent)">0</span>·<span style="color:var(--accent2)">1</span> + <span style="color:var(--accent)">0</span>·<span style="color:var(--accent2)">0</span> + <span style="color:var(--accent)">1</span>·<span style="color:var(--accent2)">1</span> = 1
+		      </div>
+		      <div style="border-top:1px solid var(--border);margin-top:.5rem;padding-top:.5rem;font-family:'Courier New',monospace;font-size:.9rem;font-weight:700;color:var(--accent3);">Σ = 2+1+1 = <span style="font-size:1.2rem;">4</span></div>
+		    </div>
+
+		    <div style="font-size:1.5rem;color:var(--muted);">→</div>
+
+		    <!-- Output 3x3 -->
+		    <div style="text-align:center;">
+		      <div style="font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Feature Map (3×3)</div>
+		      <div style="display:inline-grid;grid-template-columns:repeat(3,40px);gap:2px;">
+		        <div style="height:40px;line-height:40px;text-align:center;background:rgba(52,211,153,.18);border:2px solid var(--accent3);border-radius:4px;font-weight:800;font-size:1rem;color:var(--accent3)">4</div><div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div><div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div>
+		        <div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div><div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div><div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div>
+		        <div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div><div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div><div style="height:40px;line-height:40px;text-align:center;background:var(--card);border:1px dashed var(--border);border-radius:4px;font-size:.78rem;color:var(--muted)">···</div>
+		      </div>
+		      <div style="font-size:.68rem;color:var(--accent3);margin-top:.4rem;">posição (0,0) = 4 ✓</div>
+		    </div>
+		  </div>
+
+		  <!-- Sliding explanation -->
+		  <div style="margin-top:1.4rem;background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.15);border-radius:8px;padding:.75rem 1rem;">
+		    <p style="font-size:.83rem;color:var(--muted);margin:0;text-align:center;"><strong style="color:var(--accent)">Como o filtro desliza:</strong> após calcular a posição (0,0), move <strong>stride=1</strong> pixel para a direita → posição (0,1) → (0,2) → fim da linha → desce para (1,0) → ... → preenche todos os 9 valores do feature map 3×3.</p>
+		  </div>
+		</div>
+
 		<!-- ==================== SECTION 3: CNN Pipeline ==================== -->
 		<div class="section-label">📊 Pipeline Típico de uma CNN</div>
 
@@ -157,6 +269,88 @@
 					<strong>Saída</strong>
 				</div>
 			</div>
+		</div>
+
+		<!-- DIMENSION EVOLUTION -->
+		<div class="section-label">📐 Evolução das Dimensões H×W×C Camada por Camada</div>
+		<p style="margin-bottom:1rem;">Em cada camada a rede transforma o tensor de entrada. Acompanhe as <strong>dimensões exatas</strong> em cada estágio:</p>
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;overflow-x:auto;">
+		  <svg viewBox="0 0 860 215" width="100%" style="min-width:640px;min-height:168px;">
+		    <defs>
+		      <marker id="arrD" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="rgba(148,163,184,.8)"/></marker>
+		    </defs>
+
+		    <!-- Boxes + arrows (8 stages) -->
+		    <!-- Stage 0: Input -->
+		    <rect x="10" y="70" width="80" height="60" rx="7" fill="rgba(251,191,36,.12)" stroke="#fbbf24" stroke-width="1.5"/>
+		    <text x="50" y="97" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">Input</text>
+		    <text x="50" y="112" font-size="10" fill="rgba(226,232,240,.8)" text-anchor="middle">32×32×3</text>
+		    <text x="50" y="125" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">RGB</text>
+
+		    <line x1="90" y1="100" x2="108" y2="100" stroke="rgba(148,163,184,.7)" stroke-width="1.5" marker-end="url(#arrD)"/>
+
+		    <!-- Stage 1: CONV1 -->
+		    <rect x="110" y="55" width="95" height="90" rx="7" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+		    <text x="157" y="82" font-size="10" font-weight="700" fill="#38bdf8" text-anchor="middle">CONV</text>
+		    <text x="157" y="96" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">32 filtros 3×3</text>
+		    <text x="157" y="110" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">pad=1, s=1</text>
+		    <text x="157" y="128" font-size="10" font-weight="600" fill="rgba(226,232,240,.9)" text-anchor="middle">32×32×32</text>
+		    <text x="157" y="141" font-size="9" fill="rgba(52,211,153,.8)" text-anchor="middle">3×3×3×32=864 W</text>
+
+		    <line x1="205" y1="100" x2="223" y2="100" stroke="rgba(148,163,184,.7)" stroke-width="1.5" marker-end="url(#arrD)"/>
+
+		    <!-- Stage 2: ReLU -->
+		    <rect x="225" y="70" width="72" height="60" rx="7" fill="rgba(52,211,153,.1)" stroke="#34d399" stroke-width="1.5"/>
+		    <text x="261" y="97" font-size="10" font-weight="700" fill="#34d399" text-anchor="middle">ReLU</text>
+		    <text x="261" y="112" font-size="10" fill="rgba(226,232,240,.8)" text-anchor="middle">32×32×32</text>
+		    <text x="261" y="125" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">sem W</text>
+
+		    <line x1="297" y1="100" x2="315" y2="100" stroke="rgba(148,163,184,.7)" stroke-width="1.5" marker-end="url(#arrD)"/>
+
+		    <!-- Stage 3: POOL1 -->
+		    <rect x="317" y="70" width="75" height="60" rx="7" fill="rgba(251,146,60,.1)" stroke="#fb923c" stroke-width="1.5"/>
+		    <text x="355" y="97" font-size="10" font-weight="700" fill="#fb923c" text-anchor="middle">MaxPool</text>
+		    <text x="355" y="112" font-size="10" fill="rgba(226,232,240,.8)" text-anchor="middle">16×16×32</text>
+		    <text x="355" y="125" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">÷2 espacial</text>
+
+		    <line x1="392" y1="100" x2="410" y2="100" stroke="rgba(148,163,184,.7)" stroke-width="1.5" marker-end="url(#arrD)"/>
+
+		    <!-- Stage 4: CONV2 -->
+		    <rect x="412" y="55" width="95" height="90" rx="7" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+		    <text x="459" y="82" font-size="10" font-weight="700" fill="#38bdf8" text-anchor="middle">CONV</text>
+		    <text x="459" y="96" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">64 filtros 3×3</text>
+		    <text x="459" y="110" font-size="9" fill="rgba(148,163,184,.7)" text-anchor="middle">pad=1, s=1</text>
+		    <text x="459" y="128" font-size="10" font-weight="600" fill="rgba(226,232,240,.9)" text-anchor="middle">16×16×64</text>
+		    <text x="459" y="141" font-size="9" fill="rgba(52,211,153,.8)" text-anchor="middle">3×3×32×64=18.4k W</text>
+
+		    <line x1="507" y1="100" x2="525" y2="100" stroke="rgba(148,163,184,.7)" stroke-width="1.5" marker-end="url(#arrD)"/>
+
+		    <!-- Stage 5: POOL2 -->
+		    <rect x="527" y="70" width="75" height="60" rx="7" fill="rgba(251,146,60,.1)" stroke="#fb923c" stroke-width="1.5"/>
+		    <text x="565" y="97" font-size="10" font-weight="700" fill="#fb923c" text-anchor="middle">MaxPool</text>
+		    <text x="565" y="112" font-size="10" fill="rgba(226,232,240,.8)" text-anchor="middle">8×8×64</text>
+		    <text x="565" y="125" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">÷2 espacial</text>
+
+		    <line x1="602" y1="100" x2="620" y2="100" stroke="rgba(148,163,184,.7)" stroke-width="1.5" marker-end="url(#arrD)"/>
+
+		    <!-- Stage 6: Flatten -->
+		    <rect x="622" y="70" width="72" height="60" rx="7" fill="rgba(129,140,248,.1)" stroke="#818cf8" stroke-width="1.5"/>
+		    <text x="658" y="97" font-size="10" font-weight="700" fill="#818cf8" text-anchor="middle">Flatten</text>
+		    <text x="658" y="112" font-size="10" fill="rgba(226,232,240,.8)" text-anchor="middle">4096</text>
+		    <text x="658" y="125" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">8×8×64=4096</text>
+
+		    <line x1="694" y1="100" x2="712" y2="100" stroke="rgba(148,163,184,.7)" stroke-width="1.5" marker-end="url(#arrD)"/>
+
+		    <!-- Stage 7: FC + Output -->
+		    <rect x="714" y="65" width="75" height="72" rx="7" fill="rgba(248,113,113,.1)" stroke="#f87171" stroke-width="1.5"/>
+		    <text x="751" y="86" font-size="10" font-weight="700" fill="#f87171" text-anchor="middle">FC+Softmax</text>
+		    <text x="751" y="101" font-size="10" fill="rgba(226,232,240,.8)" text-anchor="middle">N classes</text>
+		    <text x="751" y="115" font-size="9" fill="rgba(148,163,184,.6)" text-anchor="middle">ex: 10 classes</text>
+		    <text x="751" y="129" font-size="9" fill="rgba(251,191,36,.8)" text-anchor="middle">4096×10 W</text>
+
+		    <!-- Label at bottom: observation -->
+		    <text x="430" y="188" font-size="10" fill="rgba(148,163,184,.75)" text-anchor="middle">Espaço (H×W) encolhe nas pools ↓↓ — profundidade (canais) cresce nas conv ↑↑</text>
+		  </svg>
 		</div>
 
 		<!-- ==================== SECTION 4: Parameters ==================== -->
@@ -198,6 +392,31 @@
 			</table>
 		</div>
 
+		<!-- ==================== SECTION: 1x1 Convolution ==================== -->
+		<div class="section-label">🔹 Convolução 1×1 — O "Bottleneck"</div>
+
+		<p>Uma convolução com filtro de tamanho <strong>1×1</strong> parece trivial, mas é extremamente útil em redes profundas. Ela opera sobre um único pixel por vez, mas considera <em>todos os canais de profundidade</em> (D) simultaneamente.</p>
+
+		<div class="grid g2">
+			<div class="card" style="border-top:3px solid var(--accent)">
+				<h4 style="color:var(--accent)">O que faz uma Conv 1×1?</h4>
+				<ul style="margin-left:1.2rem;font-size:.88rem;display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem;">
+					<li><strong>Reduz ou aumenta profundidade</strong> sem mudar H×W: 256 canais → 64 canais</li>
+					<li><strong>Adiciona não-linearidade</strong> (com ReLU a seguir) sem custo espacial</li>
+					<li><strong>Bottleneck:</strong> comprime antes de operações caras (3×3, 5×5)</li>
+				</ul>
+				<div class="formula" style="font-size:.82rem;margin-top:.65rem;">Entrada: 56×56×256
+Conv 1×1 (32 filtros) → 56×56×32
+Conv 3×3 (32 filtros) → 54×54×32  ← muito mais barato!</div>
+			</div>
+			<div class="card" style="border-top:3px solid var(--accent2)">
+				<h4 style="color:var(--accent2)">Por que é importante?</h4>
+				<p style="font-size:.88rem;">Na prática, uma Conv 1×1 com K filtros é equivalente a aplicar K <strong>combinações lineares</strong> diferentes sobre os D canais de entrada — funciona como uma FC layer pixel a pixel.</p>
+				<div class="alert ag" style="margin-top:.65rem"><span class="ai">📌</span><div style="font-size:.8rem">Usada extensivamente em <strong>GoogLeNet/Inception</strong> (bottleneck antes de conv 3×3/5×5) e <strong>ResNet</strong> (blocos bottleneck). Reduz parâmetros drasticamente mantendo expressividade.</div></div>
+				<div style="margin-top:.65rem;font-size:.82rem;color:var(--muted)">Parâmetros de uma Conv 1×1: apenas <code>1 × 1 × D_in × K</code> pesos + K biases</div>
+			</div>
+		</div>
+
 		<!-- ==================== SECTION 5: Max Pooling ==================== -->
 		<div class="section-label">🎯 Max Pooling</div>
 
@@ -218,6 +437,111 @@
 		</div>
 
 		<p><strong>Exemplo:</strong> um mapa 4×4 com max pooling 2×2 se torna 2×2. A informação de localização exata é perdida, mas os padrões importantes permanecem.</p>
+
+		<!-- MAX POOLING VISUAL -->
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem 2rem;margin:1.25rem 0;overflow-x:auto;">
+		  <p style="font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem;">Max Pooling 2×2, Stride=2 — Visualização</p>
+		  <div style="display:flex;flex-wrap:wrap;gap:1.5rem 2rem;align-items:center;justify-content:center;">
+
+		    <!-- Input 4x4 with colored quadrants -->
+		    <div style="text-align:center;">
+		      <div style="font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;">Feature Map (4×4)</div>
+		      <div style="display:inline-grid;grid-template-columns:repeat(4,38px);gap:3px;">
+		        <div style="height:38px;line-height:38px;text-align:center;background:rgba(56,189,248,.18);border:2px solid rgba(56,189,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent)">12</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(56,189,248,.18);border:2px solid rgba(56,189,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent)">20</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.18);border:2px solid rgba(129,140,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent2)">8</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.18);border:2px solid rgba(129,140,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent2)">6</div>
+		        <div style="height:38px;line-height:38px;text-align:center;background:rgba(56,189,248,.18);border:2px solid rgba(56,189,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent)">14</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(56,189,248,.18);border:2px solid rgba(56,189,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent)">16</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.18);border:2px solid rgba(129,140,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent2)">4</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(129,140,248,.18);border:2px solid rgba(129,140,248,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent2)">2</div>
+		        <div style="height:38px;line-height:38px;text-align:center;background:rgba(251,146,60,.18);border:2px solid rgba(251,146,60,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--warn)">8</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(251,146,60,.18);border:2px solid rgba(251,146,60,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--warn)">4</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(52,211,153,.18);border:2px solid rgba(52,211,153,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent3)">18</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(52,211,153,.18);border:2px solid rgba(52,211,153,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent3)">12</div>
+		        <div style="height:38px;line-height:38px;text-align:center;background:rgba(251,146,60,.18);border:2px solid rgba(251,146,60,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--warn)">10</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(251,146,60,.18);border:2px solid rgba(251,146,60,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--warn)">6</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(52,211,153,.18);border:2px solid rgba(52,211,153,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent3)">8</div><div style="height:38px;line-height:38px;text-align:center;background:rgba(52,211,153,.18);border:2px solid rgba(52,211,153,.5);border-radius:4px;font-weight:700;font-size:.88rem;color:var(--accent3)">16</div>
+		      </div>
+		      <div style="font-size:.68rem;color:var(--muted);margin-top:.4rem;">4 regiões 2×2 coloridas</div>
+		    </div>
+
+		    <!-- Arrow with label -->
+		    <div style="text-align:center;">
+		      <div style="font-size:1.5rem;color:var(--muted);">→</div>
+		      <div style="font-size:.7rem;color:var(--muted);margin-top:.2rem;">max<br>de cada<br>região</div>
+		    </div>
+
+		    <!-- Output 2x2 -->
+		    <div style="text-align:center;">
+		      <div style="font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;">Saída (2×2)</div>
+		      <div style="display:inline-grid;grid-template-columns:repeat(2,56px);gap:3px;">
+		        <div style="height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(56,189,248,.18);border:2px solid rgba(56,189,248,.5);border-radius:5px;"><span style="font-weight:800;font-size:1.1rem;color:var(--accent)">20</span><span style="font-size:.62rem;color:rgba(56,189,248,.6)">max(12,20,14,16)</span></div><div style="height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(129,140,248,.18);border:2px solid rgba(129,140,248,.5);border-radius:5px;"><span style="font-weight:800;font-size:1.1rem;color:var(--accent2)">8</span><span style="font-size:.62rem;color:rgba(129,140,248,.6)">max(8,6,4,2)</span></div>
+		        <div style="height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,146,60,.18);border:2px solid rgba(251,146,60,.5);border-radius:5px;"><span style="font-weight:800;font-size:1.1rem;color:var(--warn)">10</span><span style="font-size:.62rem;color:rgba(251,146,60,.6)">max(8,4,10,6)</span></div><div style="height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(52,211,153,.18);border:2px solid rgba(52,211,153,.5);border-radius:5px;"><span style="font-weight:800;font-size:1.1rem;color:var(--accent3)">18</span><span style="font-size:.62rem;color:rgba(52,211,153,.6)">max(18,12,8,16)</span></div>
+		      </div>
+		      <div style="font-size:.68rem;color:var(--muted);margin-top:.4rem;">4×4 → 2×2 (÷2 em cada dim.)</div>
+		    </div>
+
+		    <!-- Takeaway -->
+		    <div style="background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:9px;padding:.8rem 1rem;max-width:200px;font-size:.8rem;line-height:1.6;color:var(--muted);">
+		      <strong style="color:var(--accent3)">Resultado:</strong><br>
+		      Dimensão espacial: 4×4 → <strong style="color:var(--accent3)">2×2</strong> ✓<br>
+		      Profundidade (canais): inalterada<br>
+		      <span style="color:var(--red)">Parâmetros aprendíveis: 0</span>
+		    </div>
+		  </div>
+		</div>
+
+		<!-- AVERAGE POOLING ALERT -->
+		<div class="alert ag" style="margin-top:1rem">
+			<span class="ai">📌</span>
+			<div><strong>Average Pooling vs Max Pooling:</strong> Max pooling retém a ativação mais forte (detecta se uma feature existe), enquanto Average pooling computa a média (captura a presença difusa de features). Max pooling é mais comum em CNNs de classificação; Average pooling (Global Average Pooling) é amplamente usado como alternativa às camadas FC no final de arquiteturas modernas (GoogLeNet, ResNet, etc.).</div>
+		</div>
+
+		<!-- FC vs CONV structural comparison -->
+		<div class="section-label">🔄 FC vs CNN — Comparação Estrutural</div>
+		<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem 2rem;margin:1.25rem 0;overflow-x:auto;">
+		  <svg viewBox="0 0 760 240" width="100%" style="min-width:520px;min-height:180px;">
+		    <!-- Left: FC layer -->
+		    <text x="150" y="20" font-size="12" font-weight="700" fill="rgba(248,113,113,.9)" text-anchor="middle">Camada Fully Connected</text>
+		    <text x="150" y="35" font-size="10" fill="rgba(148,163,184,.7)" text-anchor="middle">cada neurônio vê TUDO</text>
+		    <!-- 4 input nodes -->
+		    <circle cx="60" cy="75" r="14" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/><text x="60" y="79" font-size="9" fill="#e2e8f0" text-anchor="middle">x₁</text>
+		    <circle cx="60" cy="115" r="14" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/><text x="60" y="119" font-size="9" fill="#e2e8f0" text-anchor="middle">x₂</text>
+		    <circle cx="60" cy="155" r="14" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/><text x="60" y="159" font-size="9" fill="#e2e8f0" text-anchor="middle">x₃</text>
+		    <circle cx="60" cy="195" r="14" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/><text x="60" y="199" font-size="9" fill="#e2e8f0" text-anchor="middle">x₄</text>
+		    <!-- 2 output nodes -->
+		    <circle cx="240" cy="95" r="14" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/><text x="240" y="99" font-size="9" fill="#e2e8f0" text-anchor="middle">h₁</text>
+		    <circle cx="240" cy="155" r="14" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/><text x="240" y="159" font-size="9" fill="#e2e8f0" text-anchor="middle">h₂</text>
+		    <!-- All connections (dense) -->
+		    <line x1="74" y1="75" x2="226" y2="95" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <line x1="74" y1="115" x2="226" y2="95" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <line x1="74" y1="155" x2="226" y2="95" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <line x1="74" y1="195" x2="226" y2="95" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <line x1="74" y1="75" x2="226" y2="155" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <line x1="74" y1="115" x2="226" y2="155" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <line x1="74" y1="155" x2="226" y2="155" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <line x1="74" y1="195" x2="226" y2="155" stroke="rgba(248,113,113,.35)" stroke-width="1"/>
+		    <text x="150" y="218" font-size="10" fill="rgba(248,113,113,.8)" text-anchor="middle">4×2 = 8 pesos únicos</text>
+		    <text x="150" y="232" font-size="10" fill="rgba(148,163,184,.7)" text-anchor="middle">não reutiliza, ignora posição</text>
+
+		    <!-- Divider -->
+		    <line x1="375" y1="10" x2="375" y2="240" stroke="rgba(51,65,85,.6)" stroke-width="1" stroke-dasharray="5,4"/>
+
+		    <!-- Right: Conv layer -->
+		    <text x="590" y="20" font-size="12" font-weight="700" fill="rgba(52,211,153,.9)" text-anchor="middle">Camada Convolucional</text>
+		    <text x="590" y="35" font-size="10" fill="rgba(148,163,184,.7)" text-anchor="middle">filtro 1×3 desliza, mesmo peso</text>
+		    <!-- Input strip (6 pixels) -->
+		    <rect x="415" y="62" width="32" height="32" rx="4" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.5"/><text x="431" y="82" font-size="9" fill="#38bdf8" text-anchor="middle">p₁</text>
+		    <rect x="455" y="62" width="32" height="32" rx="4" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.5"/><text x="471" y="82" font-size="9" fill="#38bdf8" text-anchor="middle">p₂</text>
+		    <rect x="495" y="62" width="32" height="32" rx="4" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.5"/><text x="511" y="82" font-size="9" fill="#38bdf8" text-anchor="middle">p₃</text>
+		    <rect x="535" y="62" width="32" height="32" rx="4" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.5"/><text x="551" y="82" font-size="9" fill="#38bdf8" text-anchor="middle">p₄</text>
+		    <rect x="575" y="62" width="32" height="32" rx="4" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.5"/><text x="591" y="82" font-size="9" fill="#38bdf8" text-anchor="middle">p₅</text>
+		    <rect x="615" y="62" width="32" height="32" rx="4" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.5"/><text x="631" y="82" font-size="9" fill="#38bdf8" text-anchor="middle">p₆</text>
+		    <!-- Filter highlight pos 0: p1,p2,p3 -->
+		    <rect x="412" y="59" width="118" height="38" rx="6" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="5,3"/>
+		    <text x="471" y="110" font-size="9" fill="rgba(129,140,248,.8)" text-anchor="middle">posição 0: w₁p₁+w₂p₂+w₃p₃</text>
+		    <!-- Filter highlight pos 1: p2,p3,p4 -->
+		    <rect x="452" y="59" width="118" height="38" rx="6" fill="none" stroke="rgba(129,140,248,.4)" stroke-width="1.5" stroke-dasharray="3,3"/>
+		    <text x="511" y="128" font-size="9" fill="rgba(129,140,248,.5)" text-anchor="middle">posição 1: w₁p₂+w₂p₃+w₃p₄</text>
+		    <!-- Outputs -->
+		    <rect x="430" y="155" width="36" height="30" rx="4" fill="rgba(52,211,153,.15)" stroke="#34d399" stroke-width="1.5"/><text x="448" y="174" font-size="9" fill="#34d399" text-anchor="middle">out₁</text>
+		    <rect x="475" y="155" width="36" height="30" rx="4" fill="rgba(52,211,153,.15)" stroke="#34d399" stroke-width="1.5"/><text x="493" y="174" font-size="9" fill="#34d399" text-anchor="middle">out₂</text>
+		    <rect x="520" y="155" width="36" height="30" rx="4" fill="rgba(52,211,153,.15)" stroke="#34d399" stroke-width="1.5"/><text x="538" y="174" font-size="9" fill="#34d399" text-anchor="middle">out₃</text>
+		    <rect x="565" y="155" width="36" height="30" rx="4" fill="rgba(52,211,153,.15)" stroke="#34d399" stroke-width="1.5"/><text x="583" y="174" font-size="9" fill="#34d399" text-anchor="middle">out₄</text>
+		    <text x="590" y="218" font-size="10" fill="rgba(52,211,153,.8)" text-anchor="middle">apenas 3 pesos (w₁,w₂,w₃)</text>
+		    <text x="590" y="232" font-size="10" fill="rgba(148,163,184,.7)" text-anchor="middle">reutilizados em cada posição</text>
+		  </svg>
+		</div>
 
 		<!-- ==================== SECTION 6: CNN vs FC ==================== -->
 		<div class="section-label">📊 Comparativo: CNN vs Redes Totalmente Conectadas</div>

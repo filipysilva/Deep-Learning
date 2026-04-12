@@ -7,67 +7,92 @@
 	<style>
 		:root{--bg:#0f172a;--surface:#1e293b;--card:#263347;--border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;--warn:#fb923c;--red:#f87171;--yellow:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;}
 		*{box-sizing:border-box;margin:0;padding:0;}
-		body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;}
-		.top-nav{background:rgba(15,23,42,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.7rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100;}
-		.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.82rem;padding:.35rem .75rem;border:1px solid var(--border);border-radius:.5rem;transition:all .2s;}
-		.back-btn:hover{color:var(--warn);border-color:var(--warn);}
-		.nav-title{color:var(--accent2);font-size:.88rem;font-weight:600;}
-		.nav-muted{color:var(--muted);font-size:.8rem;margin-left:auto;}
+		body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;}
+		.top-nav{position:sticky;top:0;background-color:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;gap:1.5rem;z-index:100;}
+		.back-btn{background:none;border:none;color:var(--accent);font-size:1.2rem;cursor:pointer;padding:.5rem;border-radius:6px;transition:background-color .2s;}
+		.back-btn:hover{background-color:var(--card);}
+		.nav-title{font-size:.875rem;font-weight:600;color:var(--accent2);letter-spacing:.05em;}
+		.nav-muted{font-size:.875rem;color:var(--muted);margin-left:auto;}
 		main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
-		.mod-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .85rem;border-radius:999px;margin-bottom:.75rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent);}
-		.mod-header-block{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-		.mod-header-block h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:.5rem;}
-		.mod-header-block p{color:var(--muted);font-size:.95rem;}
-		.section-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin:2.5rem 0 1.2rem;display:flex;align-items:center;gap:.5rem;}
-		.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
-		h2{font-size:1.75rem;font-weight:700;margin:1.5rem 0 .75rem;color:var(--accent2);}
-		h3{font-size:1.3rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--warn);}
-		h4{font-size:1rem;font-weight:600;color:var(--warn);margin:1rem 0 .4rem;}
-		p{margin-bottom:.7rem;line-height:1.7;}
-		.grid{display:grid;gap:1.25rem;}
+		.mod-badge{display:inline-block;background-color:var(--accent2);color:var(--bg);padding:.4rem .8rem;border-radius:6px;font-size:.75rem;font-weight:700;letter-spacing:.05em;margin-bottom:1rem;}
+		.mod-header-block{margin-bottom:3rem;}
+		.mod-header-block h1{font-size:2.5rem;font-weight:700;margin:.5rem 0 1rem;color:var(--text);line-height:1.2;}
+		.mod-header-block p{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:700px;}
+		.section-label{font-size:.875rem;font-weight:700;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin:2.5rem 0 1.5rem;display:flex;align-items:center;gap:1rem;}
+		.section-label::after{content:'';flex:1;height:1px;background-color:var(--border);}
+		h2{font-size:1.875rem;font-weight:700;margin:2rem 0 1rem;color:var(--accent2);line-height:1.3;}
+		h3{font-size:1.5rem;font-weight:600;margin:1.5rem 0 .75rem;color:var(--warn);line-height:1.3;}
+		h4{font-size:1.125rem;font-weight:600;margin:1rem 0 .5rem;color:var(--text);}
+		p{margin-bottom:1rem;line-height:1.7;color:var(--text);}
+		ul,ol{padding-left:1.5rem;margin-bottom:1rem;}
+		li{margin-bottom:.4rem;line-height:1.7;}
+		.grid{display:grid;gap:1.5rem;margin:1.5rem 0;}
 		.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 		.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-		.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform .2s;}
+		.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+		.card{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:transform .2s ease,box-shadow .2s ease;}
 		.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
-		.alert{border-radius:10px;padding:.9rem 1.1rem;border-left:4px solid;margin:.75rem 0;display:flex;gap:.65rem;align-items:flex-start;}
-		.ai{font-size:1.1rem;flex-shrink:0;}
-		.ab{background:rgba(56,189,248,.08);border-color:var(--accent);}
-		.ag{background:rgba(52,211,153,.08);border-color:var(--accent3);}
-		.ao{background:rgba(251,146,60,.08);border-color:var(--warn);}
-		.ar{background:rgba(248,113,113,.08);border-color:var(--red);}
-		.formula{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-family:'Courier New',monospace;font-size:.88rem;color:var(--accent3);margin:.65rem 0;overflow-x:auto;}
-		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .3rem;border-radius:4px;font-family:'Courier New',monospace;font-size:.85em;}
-		.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
-		table{width:100%;border-collapse:collapse;}
-		th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:.65rem .9rem;text-align:left;border-bottom:1px solid var(--border);}
-		td{padding:.65rem .9rem;border-bottom:1px solid rgba(51,65,85,.5);vertical-align:top;font-size:.87rem;}
-		tr:last-child td{border-bottom:none;}
-		tr:hover td{background:rgba(255,255,255,.02);}
-		.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;}
-		.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:.85rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
-  .qa-item:hover{border-color:var(--accent2);}
-		.qa-q{padding:.9rem 1.1rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;}
-		.qa-q:hover{background:rgba(255,255,255,.03);}
-		.qa-a{padding:1rem 1.1rem;display:none;border-top:1px solid var(--border);font-size:.88rem;}
-		.qa-item.open .qa-a{display:block;}
-		.qa-item.open .qa-q{color:var(--warn);}
-		.qa-toggle{font-size:1rem;transition:transform .2s;flex-shrink:0;}
+		.cb{border-top:3px solid var(--accent);}
+		.cg{border-top:3px solid var(--accent3);}
+		.co{border-top:3px solid var(--warn);}
+		.cp{border-top:3px solid var(--accent2);}
+		.cr{border-top:3px solid var(--red);}
+		.cy{border-top:3px solid var(--yellow);}
+		.alert{padding:1rem 1.5rem;border-radius:8px;margin:1.5rem 0;border-left:4px solid var(--border);display:flex;gap:.75rem;align-items:flex-start;}
+		.alert.ab,.ab{background-color:rgba(56,189,248,.1);border-left-color:var(--accent);}
+		.alert.ag,.ag{background-color:rgba(52,211,153,.1);border-left-color:var(--accent3);}
+		.alert.ao,.ao{background-color:rgba(251,146,60,.1);border-left-color:var(--warn);}
+		.alert.ar,.ar{background-color:rgba(248,113,113,.1);border-left-color:var(--red);}
+		.alert.ap,.ap{background-color:rgba(129,140,248,.1);border-left-color:var(--accent2);}
+		.alert.ay,.ay{background-color:rgba(251,191,36,.1);border-left-color:var(--yellow);}
+		.ai{font-size:1.1rem;flex-shrink:0;margin-top:.05rem;}
+		.formula{font-family:'Monaco','Menlo','Ubuntu Mono',monospace;background-color:rgba(0,0,0,.3);color:var(--accent3);padding:.5rem .8rem;border-radius:6px;font-size:.9rem;overflow-x:auto;margin:.75rem 0;}
+		code{background:rgba(56,189,248,.12);color:var(--accent);padding:.1rem .35rem;border-radius:4px;font-family:'Monaco','Menlo','Ubuntu Mono',monospace;font-size:.88em;}
+		.table-wrap{overflow-x:auto;margin:1.5rem 0;}
+		table{width:100%;border-collapse:collapse;background-color:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+		th{background-color:rgba(129,140,248,.1);padding:1rem;text-align:left;font-weight:700;color:var(--accent2);border-bottom:1px solid var(--border);}
+		td{padding:.875rem 1rem;border-bottom:1px solid var(--border);color:var(--text);}
+		tr:hover{background-color:rgba(56,189,248,.05);}
+		.timeline{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.5rem 0;}
+		.timeline-item{position:relative;padding-left:2rem;margin-bottom:1.5rem;border-left:2px solid var(--accent2);padding-bottom:1.5rem;}
+		.timeline-item:last-child{margin-bottom:0;border-left-color:transparent;}
+		.timeline-item::before{content:'';position:absolute;left:-8px;top:0;width:12px;height:12px;border-radius:50%;background-color:var(--accent2);border:2px solid var(--surface);}
+		.timeline-item h4{color:var(--accent2);margin-bottom:.5rem;}
+		.qa-item{background-color:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:1rem;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+		.qa-item:hover{border-color:var(--accent2);}
+		.qa-q{padding:1.25rem 1.5rem;font-weight:600;color:var(--accent2);display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+		.qa-toggle{font-size:1.25rem;transition:transform .3s ease;}
 		.qa-item.open .qa-toggle{transform:rotate(180deg);}
-		footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
-		.nav-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem;}
-		.nav-pill{display:inline-flex;align-items:center;color:var(--muted);text-decoration:none;font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:.4rem;transition:all .2s;}
-		.nav-pill:hover{border-color:var(--warn);}
-		@media(max-width:600px){.g2,.g3{grid-template-columns:1fr;}}
-	  .summary-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
-  .summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;}
-  .summary-box h3:first-child{margin-top:0;}
-  .summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
-  .summary-box li{margin-bottom:.5rem;}
-</style>
+		.qa-a{display:none;padding:0 1.5rem 1.25rem;color:var(--text);line-height:1.7;border-top:1px solid var(--border);}
+		.qa-item.open .qa-a{display:block;}
+		.summary-box{background-color:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:2rem 0;}
+		.summary-box h3{color:var(--accent2);margin-top:1.5rem;margin-bottom:1rem;line-height:1.3;}
+		.summary-box h3:first-child{margin-top:0;}
+		.summary-box p{line-height:1.8;}
+		.summary-box ul,.summary-box ol{margin-left:1.5rem;margin-bottom:1rem;}
+		.summary-box li{margin-bottom:.5rem;color:var(--text);}
+		.checklist li::before{content:'☐ ';color:var(--accent2);font-weight:700;margin-right:.5rem;}
+		.nav-pills{display:flex;justify-content:center;gap:2rem;margin:3rem 0;flex-wrap:wrap;}
+		.nav-pill{color:var(--accent);text-decoration:none;font-weight:600;transition:color .2s;padding:.5rem 1rem;}
+		.nav-pill:hover{color:var(--accent2);}
+		.tag{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:600;margin-top:.5rem;margin-right:.5rem;}
+		.tag.tg,.tg{background-color:rgba(52,211,153,.2);color:var(--accent3);}
+		.tag.tb,.tb{background-color:rgba(56,189,248,.2);color:var(--accent);}
+		.tag.to,.to{background-color:rgba(251,146,60,.2);color:var(--warn);}
+		.tag.tp,.tp{background-color:rgba(129,140,248,.2);color:var(--accent2);}
+		.tag.tr,.tr{background-color:rgba(248,113,113,.2);color:var(--red);}
+		.tag.ty,.ty{background-color:rgba(251,191,36,.2);color:var(--yellow);}
+		.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;overflow-x:auto;margin-bottom:1.5rem;}
+		.timeline-svg-wrap{overflow-x:auto;margin:2rem 0;padding:1.5rem;background-color:var(--card);border-radius:12px;border:1px solid var(--border);}
+		.diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;margin:2rem 0;}
+		.diagram-box{background-color:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;justify-content:center;}
+		footer{text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);margin-top:3rem;}
+		@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}.mod-header-block h1{font-size:1.75rem;}.timeline-svg-wrap{overflow-x:auto;}.diagram-grid{grid-template-columns:1fr;}}
+	</style>
 </head>
 <body>
 	<div class="top-nav">
-		<a href="index.html" class="back-btn">← Voltar</a>
+		<button class="back-btn" onclick="window.location.href='index.html'">← Voltar</button>
 		<span class="nav-title">ELE2346 · Módulo 5</span>
 		<span class="nav-muted">Otimização — SGD, Momentum, Adam, Learning Rate</span>
 	</div>
@@ -77,6 +102,34 @@
 			<div class="mod-badge">Módulo 5</div>
 			<h1>Otimização</h1>
 			<p>Algoritmos para atualizar pesos minimizando loss. De SGD simples a otimizadores modernos como Adam.</p>
+		</div>
+
+		<!-- ==================== SECTION: SGD Baseline ==================== -->
+		<div class="section-label">🏃 SGD — Stochastic Gradient Descent</div>
+
+		<div class="grid g2">
+			<div>
+				<p><strong>SGD</strong> é o algoritmo base de otimização em Deep Learning. A ideia é simples: a cada iteração, calcule o gradiente da loss em relação a <em>um mini-batch</em> (subconjunto aleatório dos dados) e atualize os pesos na direção oposta ao gradiente.</p>
+				<div class="formula" style="font-size:.85rem;">θ ← θ - α · ∇L(θ; x_batch, y_batch)
+
+α = learning rate (passo)
+∇L = gradiente da loss no mini-batch</div>
+				<p style="margin-top:.75rem;">O "S" de <em>Stochastic</em> refere-se ao uso de mini-batches aleatórios em vez do dataset inteiro (Gradient Descent puro). Isso torna cada passo mais ruidoso mas muito mais rápido — e o ruído às vezes até ajuda a escapar de mínimos locais rasos.</p>
+			</div>
+			<div>
+				<div class="card" style="border-top:3px solid var(--warn)">
+					<h4>SGD puro na prática</h4>
+					<ul>
+						<li><strong>Mini-batch size:</strong> tipicamente 32–256 amostras</li>
+						<li><strong>Learning rate:</strong> hiperparâmetro mais crítico — muito alto diverge, muito baixo converge lento</li>
+						<li><strong>Época (epoch):</strong> uma passagem completa por todos os dados de treino</li>
+					</ul>
+					<div class="alert ao" style="margin-top:.75rem">
+						<span class="ai">⚠️</span>
+						<div style="font-size:.82rem">SGD puro funciona, mas tem limitações sérias que motivaram todos os otimizadores modernos. Veja a seguir.</div>
+					</div>
+				</div>
+			</div>
 		</div>
 
 		<!-- ==================== SECTION 1: SGD Problems ==================== -->
@@ -223,76 +276,76 @@
 		<div class="section-label">📈 Trajetórias de Convergência</div>
 
 		<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:.75rem 0;overflow-x:auto;text-align:center;">
-			<svg viewBox="0 0 700 400" width="100%" style="min-height:400px;">
+			<svg viewBox="0 0 700 400" width="100%" style="min-height:380px;">
 				<defs>
-					<style>
-						.contour-line { stroke: rgba(148,163,184,.3); stroke-width: 0.8; }
-						.sgd-path { stroke: rgba(248,113,113,.85); stroke-width: 2.2; fill: none; stroke-linecap: round; }
-						.momentum-path { stroke: rgba(129,140,248,.85); stroke-width: 2.2; fill: none; stroke-linecap: round; }
-						.adam-path { stroke: rgba(52,211,153,.85); stroke-width: 2.2; fill: none; stroke-linecap: round; }
-						.minimum { fill: rgba(251,146,60,.95); }
-						.start-point { fill: rgba(226,232,240,.9); }
-						.svg-text { font-family: monospace; font-size: 11px; fill: rgba(226,232,240,.85); }
-						.axis-label { font-size: 12px; fill: rgba(148,163,184,.8); }
-					</style>
+				  <style>
+				    .contour-line  { fill: none; stroke: rgba(148,163,184,.22); stroke-width: 1; }
+				    .minimum       { fill: rgba(251,146,60,.9); stroke: rgba(251,146,60,.4); stroke-width: 2; }
+				    .start-point   { fill: rgba(251,146,60,.8); }
+				    .sgd-path      { stroke: rgba(248,113,113,.85); stroke-width: 2;   fill: none; stroke-dasharray: 4,2; stroke-linecap: round; stroke-linejoin: round; }
+				    .momentum-path { stroke: rgba(129,140,248,.9);  stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+				    .adam-path     { stroke: rgba(52,211,153,.9);   stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+				    .axis-label    { font-size: 11px; fill: rgba(148,163,184,.85); font-family: sans-serif; }
+				    .svg-text      { font-size: 11px; fill: rgba(226,232,240,.85); font-family: sans-serif; }
+				  </style>
 				</defs>
 
-				<!-- Contour lines (représentant la loss surface) -->
-				<g class="contour-line">
-					<circle cx="350" cy="200" r="20"></circle>
-					<circle cx="350" cy="200" r="40"></circle>
-					<circle cx="350" cy="200" r="65"></circle>
-					<circle cx="350" cy="200" r="90"></circle>
-					<circle cx="350" cy="200" r="115"></circle>
-				</g>
-
-				<!-- Minimum point -->
-				<circle cx="350" cy="200" r="8" class="minimum"></circle>
-				<text x="365" y="205" class="svg-text" style="font-weight:600;fill:rgba(251,146,60,.95);">Mínimo</text>
-
-				<!-- SGD Path (noisy, zigzag) -->
-				<path d="M100,80 L110,95 L105,110 L120,125 L115,140 L135,155 L130,170 L150,185 L145,195 L155,205 L160,210 L175,215 L195,205 L210,215 L230,205 L248,213 L265,204 L280,212 L298,203 L315,210 L330,203 L340,201 L350,200" class="sgd-path"></path>
-				<circle cx="100" cy="80" r="5" class="start-point"></circle>
-
-				<!-- Momentum Path (faster, smoother) -->
-				<path d="M100,280 Q150,260 200,240 Q260,200 300,200 Q330,200 345,200" class="momentum-path"></path>
-				<circle cx="100" cy="280" r="5" class="start-point"></circle>
-
-				<!-- Adam Path (adaptive, steady) -->
-				<path d="M320,100 Q340,130 350,160 Q355,180 350,200" class="adam-path"></path>
-				<circle cx="320" cy="100" r="5" class="start-point"></circle>
-
 				<!-- Axes -->
-				<line x1="50" y1="350" x2="680" y2="350" stroke="rgba(148,163,184,.5)" stroke-width="1.5"></line>
-				<line x1="50" y1="50" x2="50" y2="350" stroke="rgba(148,163,184,.5)" stroke-width="1.5"></line>
+				<line x1="45" y1="355" x2="450" y2="355" stroke="rgba(148,163,184,.5)" stroke-width="1.5"/>
+				<line x1="45" y1="30"  x2="45"  y2="355" stroke="rgba(148,163,184,.5)" stroke-width="1.5"/>
+				<text x="340" y="372" class="axis-label" text-anchor="middle">θ₁ (Parâmetro 1)</text>
+				<text x="22"  y="40"  class="axis-label">θ₂</text>
 
-				<!-- Axis labels -->
-				<text x="680" y="365" class="axis-label">θ₁ (Parâmetro 1)</text>
-				<text x="20" y="50" class="axis-label">θ₂</text>
+				<!-- Contour lines — ELLIPTICAL (anisotropic landscape, vale estreito) -->
+				<!-- Mínimo em (230,195); elipses: rx grande (θ₁), ry pequeno (θ₂) -->
+				<ellipse cx="230" cy="195" rx="26"  ry="12"  class="contour-line"/>
+				<ellipse cx="230" cy="195" rx="62"  ry="28"  class="contour-line"/>
+				<ellipse cx="230" cy="195" rx="102" ry="46"  class="contour-line"/>
+				<ellipse cx="230" cy="195" rx="145" ry="65"  class="contour-line"/>
+				<ellipse cx="230" cy="195" rx="186" ry="88"  class="contour-line"/>
+				<!-- Inner highlight (bright innermost ring) -->
+				<ellipse cx="230" cy="195" rx="26" ry="12" fill="none" stroke="rgba(251,146,60,.18)" stroke-width="2.5"/>
 
-				<!-- Legend -->
-				<g style="opacity:.95">
-					<text x="420" y="60" style="font-size:13px;font-weight:600;fill:rgba(148,163,184,.9);">Legenda:</text>
+				<!-- Ponto mínimo -->
+				<circle cx="230" cy="195" r="6" class="minimum"/>
+				<line x1="235" y1="200" x2="270" y2="235" stroke="rgba(251,146,60,.4)" stroke-width="1" stroke-dasharray="3,2"/>
+				<text x="273" y="239" font-size="10" font-weight="600" fill="rgba(251,146,60,.95)">Mínimo</text>
 
-					<line x1="420" y1="80" x2="450" y2="80" class="sgd-path"></line>
-					<text x="465" y="85" class="svg-text">SGD (oscilante)</text>
+				<!-- Label: vale estreito -->
+				<text x="230" y="155" text-anchor="middle" font-size="8.5" fill="rgba(148,163,184,.5)" font-family="sans-serif" font-style="italic">← vale estreito →</text>
 
-					<line x1="420" y1="110" x2="450" y2="110" class="momentum-path"></line>
-					<text x="465" y="115" class="svg-text">Momentum (rápido)</text>
+				<!-- ── SGD: ziguezague dramático perpendicular ao vale ── -->
+				<!-- Oscila fortemente em θ₂ enquanto avança lentamente em θ₁ -->
+				<path d="M62,82
+				  L85,142 L108,100 L128,148 L145,112 L158,145 L170,118
+				  L180,142 L190,121 L200,140 L210,124 L218,137 L224,127
+				  L228,132 L230,195" class="sgd-path"/>
+				<circle cx="62" cy="82" r="5" class="start-point"/>
 
-					<line x1="420" y1="140" x2="450" y2="140" class="adam-path"></line>
-					<text x="465" y="145" class="svg-text">Adam (adaptativo)</text>
+				<!-- ── Momentum: curva suave, passa pelo vale sem oscilar muito ── -->
+				<path d="M62,305 C90,282 130,260 166,240 C196,222 215,210 225,200 Q228,197 230,195" class="momentum-path"/>
+				<circle cx="62" cy="305" r="5" class="start-point"/>
 
-					<circle cx="435" cy="170" r="4" class="start-point"></circle>
-					<text x="465" y="175" class="svg-text">Início</text>
-				</g>
+				<!-- ── Adam: descida eficiente do canto superior-direito ── -->
+				<path d="M416,80 C390,108 355,138 320,162 C290,181 260,191 243,194 Q236,195 230,195" class="adam-path"/>
+				<circle cx="416" cy="80" r="5" class="start-point"/>
 
-				<!-- Annotations -->
-				<g style="opacity:.7">
-					<text x="160" y="50" style="font-size:10px;fill:rgba(248,113,113,.8);font-weight:600;">Muitos ziguezagues</text>
-					<text x="240" y="230" style="font-size:10px;fill:rgba(129,140,248,.8);font-weight:600;">Converge rápido</text>
-					<text x="360" y="75" style="font-size:10px;fill:rgba(52,211,153,.8);font-weight:600;">Adaptativo</text>
-				</g>
+				<!-- Anotações -->
+				<text x="66"  y="68"  font-size="10" font-weight="600" fill="rgba(248,113,113,.85)">SGD — oscila no vale</text>
+				<text x="66"  y="320" font-size="10" font-weight="600" fill="rgba(129,140,248,.85)">Momentum — converge rápido</text>
+				<text x="350" y="68"  font-size="10" font-weight="600" fill="rgba(52,211,153,.85)">Adam — adaptativo</text>
+
+				<!-- Legenda — lado direito, bem separada da área do gráfico -->
+				<rect x="478" y="48" width="208" height="148" rx="6" fill="rgba(15,23,42,.6)" stroke="rgba(51,65,85,.5)" stroke-width="1"/>
+				<text x="494" y="70" style="font-size:12px;font-weight:600;fill:rgba(148,163,184,.9);">Legenda:</text>
+				<line x1="494" y1="90"  x2="522" y2="90"  class="sgd-path"/>
+				<text x="532" y="95"  class="svg-text">SGD (oscilante)</text>
+				<line x1="494" y1="118" x2="522" y2="118" class="momentum-path"/>
+				<text x="532" y="123" class="svg-text">Momentum (rápido)</text>
+				<line x1="494" y1="146" x2="522" y2="146" class="adam-path"/>
+				<text x="532" y="151" class="svg-text">Adam (adaptativo)</text>
+				<circle cx="508" cy="173" r="4" class="start-point"/>
+				<text x="532" y="178" class="svg-text">Início</text>
 			</svg>
 		</div>
 
